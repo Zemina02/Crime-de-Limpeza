@@ -12,6 +12,7 @@ namespace StarterAssets
 		public Vector2 look;
 		public bool jump;
 		public bool sprint;
+		public bool use;
 
 		[Header("Movement Settings")]
 		public bool analogMovement;
@@ -42,6 +43,14 @@ namespace StarterAssets
 		public void OnSprint(InputValue value)
 		{
 			SprintInput(value.isPressed);
+						Debug.Log("Sprint: " + sprint);
+
+		}
+
+		public void OnUse(InputValue value)
+		{
+			UseInput(value.isPressed);
+			Debug.Log("Use: " + use);
 		}
 #endif
 
@@ -66,6 +75,11 @@ namespace StarterAssets
 			sprint = newSprintState;
 		}
 		
+		public void UseInput(bool newUseState)
+		{	
+			use = newUseState;
+		}
+
 		private void OnApplicationFocus(bool hasFocus)
 		{
 			SetCursorState(cursorLocked);
