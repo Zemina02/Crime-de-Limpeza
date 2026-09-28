@@ -126,6 +126,9 @@ namespace StarterAssets
 			JumpAndGravity();
 			GroundedCheck();
 			Move();
+		}
+		private void FixedUpdate()
+		{
 			UsingItem();
 		}
 
@@ -261,11 +264,6 @@ namespace StarterAssets
 		private void UsingItem()
 		{
 			_pickupItemsScript.PickUpItems();
-		}
-
-		private void UsingHands()
-		{
-
 		}
 
 		private static float ClampAngle(float lfAngle, float lfMin, float lfMax)
