@@ -71,8 +71,10 @@ namespace StarterAssets
     {
         [Header("Pickup")]
         public Transform empty;
+        [Tooltip("Space in front of the camera where the object can be held")]
         public LayerMask interactLayer;
         public float pickupRange = 3f;
+        public float leaveRange = 5f;
 
         [Header("Physics Hold")]
         public float holdDistance = 2.5f;
@@ -83,6 +85,7 @@ namespace StarterAssets
 
         private Rigidbody targetRb;
         private StarterAssetsInputs _input;
+        private Quaternion savedRotation;
 
         private void Start()
         {
@@ -141,6 +144,10 @@ namespace StarterAssets
                     // Evita que o objeto comece com velocidade louca
                     targetRb.linearVelocity = Vector3.zero;
                     targetRb.angularVelocity = Vector3.zero;
+
+                    // memoriza a rotação atual do objeto para manter a orientação
+                    savedRotation = targetRb.rotation;
+
                 }
             }
         }
@@ -154,7 +161,7 @@ namespace StarterAssets
             // Ponto onde queremos que o objeto fique
             Vector3 targetPosition =
                 cam.transform.position +
-                cam.transform.forward * holdDistance;   
+                cam.transform.forward * holdDistance;
 
             // Distância entre o objeto e o ponto desejado
             Vector3 positionError =
@@ -175,6 +182,12 @@ namespace StarterAssets
             force = Vector3.ClampMagnitude(force, maxForce);
 
             targetRb.AddForce(force, ForceMode.Force);
+            targetRb.MoveRotation(savedRotation);
+
+            if ((targetRb.position - cam.transform.position).sqrMagnitude > leaveRange)
+            {
+                ReleaseObject();
+            }
         }
 
         private void ReleaseObject()
