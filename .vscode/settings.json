@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Crime-de-Limpeza.slnx"
+    "dotnet.defaultSolution": "Crime de Limpeza.slnx"
 }
