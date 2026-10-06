@@ -131,15 +131,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 420776b722f3f5a4cbc5364e24730a6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::StarterAssets.PickItemsScript
-  empty: {fileID: 929978456}
+  empty: {fileID: 0}
   interactLayer:
     serializedVersion: 2
     m_Bits: 8
-  pickupRange: 3
+  pickupRange: 2.5
+  leaveRange: 20
   holdDistance: 2.5
-  springStrength: 80
+  springStrength: 120
   damping: 15
-  maxForce: 100
+  maxForce: 120
 --- !u!114 &106177671
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1419,15 +1420,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 420776b722f3f5a4cbc5364e24730a6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::StarterAssets.PickItemsScript
-  empty: {fileID: 381238605}
+  empty: {fileID: 0}
   interactLayer:
     serializedVersion: 2
     m_Bits: 8
-  pickupRange: 3
+  pickupRange: 2.5
+  leaveRange: 20
   holdDistance: 2.5
-  springStrength: 80
+  springStrength: 120
   damping: 15
-  maxForce: 100
+  maxForce: 120
 --- !u!114 &1538604316 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1322753380729825397, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
