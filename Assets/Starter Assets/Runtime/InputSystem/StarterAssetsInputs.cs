@@ -43,14 +43,14 @@ namespace StarterAssets
 		public void OnSprint(InputValue value)
 		{
 			SprintInput(value.isPressed);
-						Debug.Log("Sprint: " + sprint);
+						//Debug.Log("Sprint: " + sprint);
 
 		}
 
 		public void OnUse(InputValue value)
 		{
 			UseInput(value.isPressed);
-			Debug.Log("Use: " + use);
+			//Debug.Log("Use: " + use);
 		}
 #endif
 

@@ -58,6 +58,9 @@ namespace StarterAssets
 		// cinemachine
 		private float _cinemachineTargetPitch;
 
+		//Animator
+		private Animator animator;
+
 		// player
 		private float _speed;
 		private float _rotationVelocity;
@@ -105,6 +108,8 @@ namespace StarterAssets
 			_controller = GetComponent<CharacterController>();
 			_input = GetComponent<StarterAssetsInputs>();
 			_pickupItemsScript = GetComponent<PickItemsScript>();
+			animator = GetComponent<Animator>();
+
 
 			if (_pickupItemsScript == null)
 			{
@@ -176,6 +181,32 @@ namespace StarterAssets
 			// note: Vector2's == operator uses approximation so is not floating point error prone, and is cheaper than magnitude
 			// if there is no input, set the target speed to 0
 			if (_input.move == Vector2.zero) targetSpeed = 0.0f;
+				
+			switch(_input.move.y)
+			{
+				
+				case var _ when _input.move.y > 0.0f:
+					animator.SetBool("isMoving", true);
+					animator.SetFloat("BackwardsWalkSpeed", _input.move.y);
+					//animator.SetBool("isWalkingBack", false);
+
+					break;
+				case var _ when _input.move.y < 0.0f:
+					animator.SetBool("isMoving", true);
+					animator.SetFloat("BackwardsWalkSpeed", _input.move.y);
+					
+					// animator.SetBool("isWalkingBack", true);
+
+					break;
+				default:
+					animator.SetBool("isMoving", false);
+					animator.SetFloat("BackwardsWalkSpeed", _input.move.y);
+					//animator.SetBool("isWalkingBack", false);
+
+					break;
+			}
+						//Debug.Log("move: " + _input.move);
+
 
 			// a reference to the players current horizontal velocity
 			float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
