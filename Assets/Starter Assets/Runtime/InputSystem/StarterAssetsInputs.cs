@@ -13,6 +13,7 @@ namespace StarterAssets
 		public bool jump;
 		public bool sprint;
 		public bool use;
+		public bool[] items_hotbar;
 
 		[Header("Movement Settings")]
 		public bool analogMovement;
@@ -68,6 +69,11 @@ namespace StarterAssets
 		public void JumpInput(bool newJumpState)
 		{
 			jump = newJumpState;
+		}
+
+		public void ItemsHotbarInput(bool[] newItemsHotbarState)
+		{
+			items_hotbar = newItemsHotbarState;
 		}
 
 		public void SprintInput(bool newSprintState)

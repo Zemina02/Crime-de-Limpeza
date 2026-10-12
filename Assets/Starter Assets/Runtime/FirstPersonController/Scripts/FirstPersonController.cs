@@ -80,6 +80,8 @@ namespace StarterAssets
 		private PickItemsScript _pickupItemsScript;
 		private GameObject _mainCamera;
 
+		private GameObject _itemInHand;
+
 		private const float _threshold = 0.01f;
 
 		private bool IsCurrentDeviceMouse
