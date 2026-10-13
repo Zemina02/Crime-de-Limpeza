@@ -33,10 +33,6 @@ namespace StarterAssets
 		[Tooltip("Time required to pass before entering the fall state. Useful for walking down stairs")]
 		public float FallTimeout = 0.15f;
 
-		[Header("Item held")]
-		[Tooltip("Item the character is holding")]
-		public GameObject HeldItem = null;
-
 		[Header("Player Grounded")]
 		[Tooltip("If the character is grounded or not. Not part of the CharacterController built in grounded check")]
 		public bool Grounded = true;
@@ -79,8 +75,20 @@ namespace StarterAssets
 		private StarterAssetsInputs _input;
 		private PickItemsScript _pickupItemsScript;
 		private GameObject _mainCamera;
+		private bool previousSlot1;
+		private bool previousSlot2;
 
-		private GameObject _itemInHand;
+		[Header("Inventory")]
+		[SerializeField] private GameObject handItemObject;
+		[SerializeField] private GameObject axeItemObject;
+
+		private enum Item
+		{
+			Hand,
+			Axe
+		}
+		private Item currentItem = Item.Hand;
+		private bool hasAxe = false;
 
 		private const float _threshold = 0.01f;
 
@@ -126,6 +134,7 @@ namespace StarterAssets
 
 			_jumpTimeoutDelta = JumpTimeout;
 			_fallTimeoutDelta = FallTimeout;
+			EquipItem(Item.Hand);
 		}
 
 		private void Update()
@@ -133,6 +142,7 @@ namespace StarterAssets
 			JumpAndGravity();
 			GroundedCheck();
 			Move();
+			Inventory();
 		}
 		private void FixedUpdate()
 		{
@@ -172,7 +182,21 @@ namespace StarterAssets
 				transform.Rotate(Vector3.up * _rotationVelocity);
 			}
 		}
+		public void CollectItem(InventoryItem item)
+		{
+			if (item == null || hasAxe)
+				return;
 
+			hasAxe = true;
+
+			// Remove the item from the ground.
+			item.gameObject.SetActive(false);
+
+			// Automatically equip the axe.
+			EquipItem(Item.Axe);
+
+			Debug.Log("Axe collected!");
+		}
 		private void Move()
 		{
 			// set target speed based on move speed, sprint speed and if sprint is pressed
@@ -183,10 +207,10 @@ namespace StarterAssets
 			// note: Vector2's == operator uses approximation so is not floating point error prone, and is cheaper than magnitude
 			// if there is no input, set the target speed to 0
 			if (_input.move == Vector2.zero) targetSpeed = 0.0f;
-				
-			switch(_input.move.y)
+
+			switch (_input.move.y)
 			{
-				
+
 				case var _ when _input.move.y > 0.0f:
 					animator.SetBool("isMoving", true);
 					animator.SetFloat("BackwardsWalkSpeed", _input.move.y);
@@ -196,7 +220,7 @@ namespace StarterAssets
 				case var _ when _input.move.y < 0.0f:
 					animator.SetBool("isMoving", true);
 					animator.SetFloat("BackwardsWalkSpeed", _input.move.y);
-					
+
 					// animator.SetBool("isWalkingBack", true);
 
 					break;
@@ -207,7 +231,7 @@ namespace StarterAssets
 
 					break;
 			}
-						//Debug.Log("move: " + _input.move);
+			//Debug.Log("move: " + _input.move);
 
 
 			// a reference to the players current horizontal velocity
@@ -244,6 +268,72 @@ namespace StarterAssets
 
 			// move the player
 			_controller.Move(inputDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
+		}
+
+
+		private void Inventory()
+		{
+			if (_input == null)
+				return;
+			 //Debug.Log($"Slot1: {_input.slot1}, Slot2: {_input.slot2}");
+			if (_input.slot1 && !previousSlot1)
+			{
+				EquipItem(Item.Hand);
+				Debug.Log("Slot 1: Hands");
+			}
+
+			if (_input.slot2 && !previousSlot2)
+			{
+				Debug.Log("Slot 2 pressed");
+				if (hasAxe)
+				{
+					EquipItem(Item.Axe);
+					Debug.Log("Slot 2: Axe");
+				}
+				else
+				{
+					Debug.Log("Ainda não tens o machado!");
+				}
+			}
+
+			previousSlot1 = _input.slot1;
+			previousSlot2 = _input.slot2;
+		}
+
+
+		private void EquipItem(Item item)
+		{
+			currentItem = item;
+
+			if (handItemObject != null)
+			{
+				handItemObject.SetActive(currentItem == Item.Hand);
+			}
+
+			if (axeItemObject != null)
+			{
+				axeItemObject.SetActive(currentItem == Item.Axe);
+			}
+
+			Debug.Log("Equipped item: " + currentItem);
+		}
+
+
+		private void UsingItem()
+		{
+			if (_pickupItemsScript == null)
+				return;
+
+			_pickupItemsScript.HandleInteract();
+
+			if (currentItem == Item.Hand)
+			{
+				_pickupItemsScript.HandleHandUse();
+			}
+			else
+			{
+				_pickupItemsScript.ReleaseHeldObject();
+			}
 		}
 
 		private void JumpAndGravity()
@@ -294,10 +384,6 @@ namespace StarterAssets
 			}
 		}
 
-		private void UsingItem()
-		{
-			_pickupItemsScript.PickUpItems();
-		}
 
 		private static float ClampAngle(float lfAngle, float lfMin, float lfMax)
 		{

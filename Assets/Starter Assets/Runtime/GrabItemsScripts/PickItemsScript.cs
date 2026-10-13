@@ -32,14 +32,33 @@ namespace StarterAssets
         private SpringJoint grabJoint;
         private Rigidbody grabTargetRb;
         private GameObject grabTargetObject;
+        private bool interactWasPressed;
+
+        
 
         private void Start()
         {
             _input = GetComponent<StarterAssetsInputs>();
         }
 
-        public void PickUpItems()
+        public void HandleInteract()
         {
+            if (_input == null)
+                return;
+
+            // Só interage no momento em que a tecla é pressionada.
+            if (_input.interact && !interactWasPressed)
+            {
+                TryCollectItem();
+            }
+
+            interactWasPressed = _input.interact;
+        }
+        public void HandleHandUse()
+        {
+            if (_input == null)
+                return;
+
             if (_input.use && targetRb == null)
                 TryPickup();
 
@@ -50,7 +69,7 @@ namespace StarterAssets
                 ReleaseObject();
         }
 
-        private void TryPickup()
+        private void TryCollectItem()
         {
             Camera cam = Camera.main;
             if (cam == null) return;
@@ -62,6 +81,34 @@ namespace StarterAssets
             if (!Physics.Raycast(
                 ray, out RaycastHit hit, pickupRange, interactLayer))
                 return;
+
+            InventoryItem item = hit.collider.GetComponentInParent<InventoryItem>();
+
+            if (item == null) return;
+
+            FirstPersonController player =
+                GetComponent<FirstPersonController>();
+
+            if (player != null)
+            {
+                player.CollectItem(item);
+            }
+        }
+        
+
+        private void TryPickup()
+        {
+            Camera cam = Camera.main;
+            if (cam == null) return;
+
+            Ray ray = cam.ScreenPointToRay(
+                new Vector3(Screen.width / 2f, Screen.height / 2f)
+            );
+
+            if (!Physics.Raycast(
+             ray, out RaycastHit hit, pickupRange, interactLayer))
+                return;
+
 
             Rigidbody rb = hit.collider.GetComponentInParent<Rigidbody>();
             if (rb == null) return;
@@ -207,6 +254,13 @@ namespace StarterAssets
             }
 
             targetRb = null;
+        }
+        public void ReleaseHeldObject()
+        {
+            if (targetRb != null)
+            {
+                ReleaseObject();
+            }
         }
     }
 }

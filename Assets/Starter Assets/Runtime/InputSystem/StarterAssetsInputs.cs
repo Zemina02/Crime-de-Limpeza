@@ -13,7 +13,10 @@ namespace StarterAssets
 		public bool jump;
 		public bool sprint;
 		public bool use;
-		public bool[] items_hotbar;
+		public int items_hotbar;
+		public bool interact;
+		public bool slot1;
+		public bool slot2;
 
 		[Header("Movement Settings")]
 		public bool analogMovement;
@@ -39,6 +42,7 @@ namespace StarterAssets
 		public void OnJump(InputValue value)
 		{
 			JumpInput(value.isPressed);
+			Debug.Log("Jump: " + jump);
 		}
 
 		public void OnSprint(InputValue value)
@@ -52,6 +56,22 @@ namespace StarterAssets
 		{
 			UseInput(value.isPressed);
 			//Debug.Log("Use: " + use);
+		}
+		public void OnInteract(InputValue value)
+		{
+			InteractInput(value.isPressed);
+		}
+
+		public void OnSlot1(InputValue value)
+		{
+			Slot1Input(value.isPressed);
+			Debug.Log("Slot1: " + slot1);
+		}
+
+		public void OnSlot2(InputValue value)
+		{
+			Slot2Input(value.isPressed);
+			Debug.Log("Slot2: " + slot2);
 		}
 #endif
 
@@ -71,9 +91,14 @@ namespace StarterAssets
 			jump = newJumpState;
 		}
 
-		public void ItemsHotbarInput(bool[] newItemsHotbarState)
+		public void Slot1Input(bool newSlot1State)
 		{
-			items_hotbar = newItemsHotbarState;
+			slot1 = newSlot1State;
+		}
+
+		public void Slot2Input(bool newSlot2State)
+		{
+			slot2 = newSlot2State;
 		}
 
 		public void SprintInput(bool newSprintState)
@@ -84,6 +109,10 @@ namespace StarterAssets
 		public void UseInput(bool newUseState)
 		{	
 			use = newUseState;
+		}
+		public void InteractInput(bool newInteractState)
+		{
+			interact = newInteractState;
 		}
 
 		private void OnApplicationFocus(bool hasFocus)

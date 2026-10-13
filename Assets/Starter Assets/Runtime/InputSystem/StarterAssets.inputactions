@@ -52,9 +52,27 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Items_Hotbar",
+                    "name": "Slot1",
+                    "type": "Button",
+                    "id": "9728c85e-47fd-4186-87e9-c205225f4543",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Slot2",
                     "type": "Button",
                     "id": "73fb9d8d-d018-485a-a255-a02fa0fc5160",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "7438d543-3dab-4766-b04d-411cd754475a",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -251,23 +269,34 @@
                 },
                 {
                     "name": "",
-                    "id": "0be7c173-07e9-4683-9fde-5d1feaf1c8c8",
-                    "path": "<Keyboard>/#(1)",
+                    "id": "8468f11c-51e9-4f3e-9278-28dcd78d2313",
+                    "path": "<Keyboard>/2",
                     "interactions": "",
                     "processors": "",
                     "groups": ";KeyboardMouse",
-                    "action": "Items_Hotbar",
+                    "action": "Slot2",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "8468f11c-51e9-4f3e-9278-28dcd78d2313",
-                    "path": "<Keyboard>/#(2)",
+                    "id": "6426fcff-3405-403e-a462-2ed1f850ff59",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": ";KeyboardMouse",
-                    "action": "Items_Hotbar",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0be7c173-07e9-4683-9fde-5d1feaf1c8c8",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";KeyboardMouse",
+                    "action": "Slot1",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
