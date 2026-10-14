@@ -74,6 +74,7 @@ namespace StarterAssets
 		private CharacterController _controller;
 		private StarterAssetsInputs _input;
 		private PickItemsScript _pickupItemsScript;
+		private Dismebrar _dismembrarScript;
 		private GameObject _mainCamera;
 		private bool previousSlot1;
 		private bool previousSlot2;
@@ -118,6 +119,7 @@ namespace StarterAssets
 			_controller = GetComponent<CharacterController>();
 			_input = GetComponent<StarterAssetsInputs>();
 			_pickupItemsScript = GetComponent<PickItemsScript>();
+			_dismembrarScript = GetComponent<Dismebrar>();
 			animator = GetComponent<Animator>();
 
 
@@ -284,7 +286,6 @@ namespace StarterAssets
 
 			if (_input.slot2 && !previousSlot2)
 			{
-				Debug.Log("Slot 2 pressed");
 				if (hasAxe)
 				{
 					EquipItem(Item.Axe);
@@ -319,22 +320,38 @@ namespace StarterAssets
 		}
 
 
+
 		private void UsingItem()
 		{
 			if (_pickupItemsScript == null)
+			{
+				Debug.LogError(
+					"PickItemsScript não encontrado no jogador: " + gameObject.name
+				);
 				return;
+			}
 
+			// Interação com itens do mundo.
 			_pickupItemsScript.HandleInteract();
 
 			if (currentItem == Item.Hand)
 			{
 				_pickupItemsScript.HandleHandUse();
 			}
-			else
+			else if (currentItem == Item.Axe)
 			{
-				_pickupItemsScript.ReleaseHeldObject();
+				if (_dismembrarScript == null)
+				{
+					Debug.LogError(
+						"Dismebrar não encontrado no jogador: " + gameObject.name
+					);
+					return;
+				}
+
+				_dismembrarScript.Dismember();
 			}
 		}
+
 
 		private void JumpAndGravity()
 		{

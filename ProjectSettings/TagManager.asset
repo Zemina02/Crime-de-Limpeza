@@ -6,6 +6,11 @@ TagManager:
   tags:
   - CinemachineTarget
   - Detective
+  - Larm
+  - Rarm
+  - Head
+  - Lleg
+  - Rleg
   layers:
   - Default
   - TransparentFX
@@ -16,7 +21,7 @@ TagManager:
   - Inventory
   - Detective
   - Item
-  - 
+  - body
   - 
   - 
   - 

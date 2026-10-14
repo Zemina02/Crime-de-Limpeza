@@ -53,30 +53,30 @@
                 },
                 {
                     "name": "Slot1",
-                    "type": "Button",
+                    "type": "Value",
                     "id": "9728c85e-47fd-4186-87e9-c205225f4543",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": false
+                    "initialStateCheck": true
                 },
                 {
                     "name": "Slot2",
-                    "type": "Button",
+                    "type": "Value",
                     "id": "73fb9d8d-d018-485a-a255-a02fa0fc5160",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": false
+                    "initialStateCheck": true
                 },
                 {
                     "name": "Interact",
-                    "type": "Button",
+                    "type": "Value",
                     "id": "7438d543-3dab-4766-b04d-411cd754475a",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": false
+                    "initialStateCheck": true
                 }
             ],
             "bindings": [

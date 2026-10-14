@@ -236,7 +236,7 @@ namespace StarterAssets
             grabTargetRb.MovePosition(desiredPosition);
         }
 
-        private void ReleaseObject()
+        public void ReleaseObject()
         {
             if (holdingRagdoll)
             {
@@ -254,13 +254,6 @@ namespace StarterAssets
             }
 
             targetRb = null;
-        }
-        public void ReleaseHeldObject()
-        {
-            if (targetRb != null)
-            {
-                ReleaseObject();
-            }
         }
     }
 }

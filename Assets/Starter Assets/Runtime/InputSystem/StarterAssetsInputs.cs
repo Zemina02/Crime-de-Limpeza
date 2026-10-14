@@ -65,13 +65,13 @@ namespace StarterAssets
 		public void OnSlot1(InputValue value)
 		{
 			Slot1Input(value.isPressed);
-			Debug.Log("Slot1: " + slot1);
+			// Debug.Log("Slot1: " + slot1);
 		}
 
 		public void OnSlot2(InputValue value)
 		{
 			Slot2Input(value.isPressed);
-			Debug.Log("Slot2: " + slot2);
+			// Debug.Log("Slot2: " + slot2);
 		}
 #endif
 
