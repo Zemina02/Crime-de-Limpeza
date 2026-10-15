@@ -18,6 +18,7 @@ public class RoundManager : MonoBehaviour
     [Header("Players")]
     public GameObject cleanupPlayer;
     public GameObject detectivePlayer;
+    public GameObject dronePlayer;
 
     [Header("Camera")]
     public CinemachineCamera vcam;
@@ -34,6 +35,10 @@ public class RoundManager : MonoBehaviour
     private float timer;
     public RoundState currentState;
 
+    // false = Cleaner
+    // true = Drone
+    private bool controllingDrone = false;
+
     void Awake()
     {
         Instance = this;
@@ -47,10 +52,20 @@ public class RoundManager : MonoBehaviour
 
     void Update()
     {
-        if (currentState == RoundState.RoundEnd) return;
+        if (currentState == RoundState.RoundEnd)
+            return;
 
         timer -= Time.deltaTime;
         timerText.text = Mathf.Ceil(timer).ToString();
+
+        // Troca Cleaner <-> Drone
+        // Apenas durante CleanupPhase
+        if (currentState == RoundState.CleanupPhase &&
+            Keyboard.current != null &&
+            Keyboard.current.tabKey.wasPressedThisFrame)
+        {
+            SwitchCleanupPlayer();
+        }
 
         if (timer <= 0)
         {
@@ -69,12 +84,55 @@ public class RoundManager : MonoBehaviour
         timer = cleanupTime;
 
         cleanupPlayer.SetActive(true);
+        dronePlayer.SetActive(true);
         detectivePlayer.SetActive(false);
 
+        controllingDrone = false;
+
         EnableMovement(cleanupPlayer);
+        DisableDroneMovement();
         DisableMovement(detectivePlayer);
 
         vcam.Follow = cleanupPlayer.transform.Find("PlayerCameraRoot");
+    }
+
+    // ---------------- SWITCH CLEANER / DRONE ----------------
+
+    public void SwitchCleanupPlayer()
+    {
+        if (currentState != RoundState.CleanupPhase)
+            return;
+
+        controllingDrone = !controllingDrone;
+
+        if (controllingDrone)
+        {
+            // Cleaner fica visível mas deixa de responder
+            DisableMovement(cleanupPlayer);
+
+            // Drone passa a responder
+            EnableDroneMovement();
+
+            Transform droneCameraRoot =
+                dronePlayer.transform.Find("YawPivot/PlayerCameraRoot");
+
+            if (droneCameraRoot != null)
+                vcam.Follow = droneCameraRoot;
+        }
+        else
+        {
+            // Drone fica visível mas deixa de responder
+            DisableDroneMovement();
+
+            // Cleaner volta a responder
+            EnableMovement(cleanupPlayer);
+
+            Transform cleanupCameraRoot =
+                cleanupPlayer.transform.Find("PlayerCameraRoot");
+
+            if (cleanupCameraRoot != null)
+                vcam.Follow = cleanupCameraRoot;
+        }
     }
 
     // ---------------- DETECTIVE PHASE ----------------
@@ -84,47 +142,84 @@ public class RoundManager : MonoBehaviour
         currentState = RoundState.DetectivePhase;
         timer = detectiveTime;
 
-        cleanupPlayer.SetActive(true);   // fica visível
-        detectivePlayer.SetActive(true); // detetive entra em jogo
+        cleanupPlayer.SetActive(true);
+        dronePlayer.SetActive(true);
+        detectivePlayer.SetActive(true);
 
-        DisableMovement(cleanupPlayer);  // cleanup fica parado
-        EnableMovement(detectivePlayer); // detetive anda
+        DisableMovement(cleanupPlayer);
+        DisableDroneMovement();
 
-        vcam.Follow = detectivePlayer.transform.Find("PlayerCameraRoot");
+        EnableMovement(detectivePlayer);
+
+        vcam.Follow =
+            detectivePlayer.transform.Find("PlayerCameraRoot");
     }
 
-    // ---------------- MOVEMENT CONTROL ----------------
+    // ---------------- NORMAL PLAYER CONTROL ----------------
 
     void DisableMovement(GameObject player)
-{
-    var cc = player.GetComponent<CharacterController>();
-    if (cc != null) cc.enabled = false;
+    {
+        var cc = player.GetComponent<CharacterController>();
+        if (cc != null)
+            cc.enabled = false;
 
-    var fpc = player.GetComponent<FirstPersonController>();
-    if (fpc != null) fpc.enabled = false;
+        var fpc = player.GetComponent<FirstPersonController>();
+        if (fpc != null)
+            fpc.enabled = false;
 
-    var inputs = player.GetComponent<StarterAssetsInputs>();
-    if (inputs != null) inputs.enabled = false;
+        var inputs = player.GetComponent<StarterAssetsInputs>();
+        if (inputs != null)
+            inputs.enabled = false;
 
-    var pi = player.GetComponent<PlayerInput>();
-    if (pi != null) pi.enabled = false;
-}
-
+        var pi = player.GetComponent<PlayerInput>();
+        if (pi != null)
+            pi.enabled = false;
+    }
 
     void EnableMovement(GameObject player)
-{
-    var cc = player.GetComponent<CharacterController>();
-    if (cc != null) cc.enabled = true;
+    {
+        var cc = player.GetComponent<CharacterController>();
+        if (cc != null)
+            cc.enabled = true;
 
-    var fpc = player.GetComponent<FirstPersonController>();
-    if (fpc != null) fpc.enabled = true;
+        var fpc = player.GetComponent<FirstPersonController>();
+        if (fpc != null)
+            fpc.enabled = true;
 
-    var inputs = player.GetComponent<StarterAssetsInputs>();
-    if (inputs != null) inputs.enabled = true;
+        var inputs = player.GetComponent<StarterAssetsInputs>();
+        if (inputs != null)
+            inputs.enabled = true;
 
-    var pi = player.GetComponent<PlayerInput>();
-    if (pi != null) pi.enabled = true;
-}
+        var pi = player.GetComponent<PlayerInput>();
+        if (pi != null)
+            pi.enabled = true;
+    }
+
+    // ---------------- DRONE CONTROL ----------------
+
+    void DisableDroneMovement()
+    {
+        if (dronePlayer == null)
+            return;
+
+        var droneController =
+            dronePlayer.GetComponent<DroneFlightController>();
+
+        if (droneController != null)
+            droneController.enabled = false;
+    }
+
+    void EnableDroneMovement()
+    {
+        if (dronePlayer == null)
+            return;
+
+        var droneController =
+            dronePlayer.GetComponent<DroneFlightController>();
+
+        if (droneController != null)
+            droneController.enabled = true;
+    }
 
     // ---------------- END ROUND ----------------
 
@@ -135,9 +230,18 @@ public class RoundManager : MonoBehaviour
 
     public void EndRound(bool detectiveWon)
     {
+        if (currentState == RoundState.RoundEnd) return;
+        
         currentState = RoundState.RoundEnd;
 
+        DisableMovement(cleanupPlayer);
+        DisableDroneMovement();
+        DisableMovement(detectivePlayer);
+
         winScreen.SetActive(true);
-        winText.text = detectiveWon ? "Detetive venceu!" : "Cleanup Crew venceu!";
+
+        winText.text = detectiveWon
+            ? "Detetive venceu!"
+            : "Cleanup Crew venceu!";
     }
 }
