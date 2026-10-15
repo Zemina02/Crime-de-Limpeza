@@ -84,7 +84,8 @@ namespace StarterAssets
 
             InventoryItem item = hit.collider.GetComponentInParent<InventoryItem>();
 
-            if (item == null) return;
+            if (item == null) { Debug.Log("No inventory item found."); return; }
+            else { Debug.Log("Inventory item found: " + item.name); }
 
             FirstPersonController player =
                 GetComponent<FirstPersonController>();
