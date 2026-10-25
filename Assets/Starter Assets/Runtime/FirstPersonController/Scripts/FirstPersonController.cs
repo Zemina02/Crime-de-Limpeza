@@ -76,6 +76,7 @@ namespace StarterAssets
 		private PickItemsScript _pickupItemsScript;
 		private Dismebrar _dismembrarScript;
 		private GameObject _mainCamera;
+		private PlayerInteraction _playerinteraction;
 		private bool previousSlot1;
 		private bool previousSlot2;
 
@@ -121,6 +122,7 @@ namespace StarterAssets
 			_pickupItemsScript = GetComponent<PickItemsScript>();
 			_dismembrarScript = GetComponent<Dismebrar>();
 			animator = GetComponent<Animator>();
+			_playerinteraction = GetComponent<PlayerInteraction>();
 
 
 			if (_pickupItemsScript == null)
@@ -332,7 +334,7 @@ namespace StarterAssets
 			}
 
 			// Interação com itens do mundo.
-			_pickupItemsScript.HandleInteract();
+			_playerinteraction.HandleInteract();
 
 			if (currentItem == Item.Hand)
 			{

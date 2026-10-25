@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 
 namespace StarterAssets
@@ -5,7 +6,6 @@ namespace StarterAssets
     public class PickItemsScript : MonoBehaviour
     {
         [Header("Pickup")]
-        public Transform empty;
         public LayerMask interactLayer;
         public float pickupRange = 3f;
         public float leaveRange = 5f;
@@ -18,8 +18,6 @@ namespace StarterAssets
 
         [Header("Ragdoll Hold")]
         [Tooltip("Top-level transform containing all ragdoll bones.")]
-        public Transform ragdollRoot;
-
         public float ragdollSpring = 800f;
         public float ragdollDamper = 80f;
         public float ragdollMaxDistance = 0.01f;
@@ -32,7 +30,6 @@ namespace StarterAssets
         private SpringJoint grabJoint;
         private Rigidbody grabTargetRb;
         private GameObject grabTargetObject;
-        private bool interactWasPressed;
 
         
 
@@ -41,19 +38,7 @@ namespace StarterAssets
             _input = GetComponent<StarterAssetsInputs>();
         }
 
-        public void HandleInteract()
-        {
-            if (_input == null)
-                return;
-
-            // Só interage no momento em que a tecla é pressionada.
-            if (_input.interact && !interactWasPressed)
-            {
-                TryCollectItem();
-            }
-
-            interactWasPressed = _input.interact;
-        }
+        
         public void HandleHandUse()
         {
             if (_input == null)
@@ -67,33 +52,6 @@ namespace StarterAssets
 
             if (!_input.use && targetRb != null)
                 ReleaseObject();
-        }
-
-        private void TryCollectItem()
-        {
-            Camera cam = Camera.main;
-            if (cam == null) return;
-
-            Ray ray = cam.ScreenPointToRay(
-                new Vector3(Screen.width / 2f, Screen.height / 2f)
-            );
-
-            if (!Physics.Raycast(
-                ray, out RaycastHit hit, pickupRange, interactLayer))
-                return;
-
-            InventoryItem item = hit.collider.GetComponentInParent<InventoryItem>();
-
-            if (item == null) { Debug.Log("No inventory item found."); return; }
-            else { Debug.Log("Inventory item found: " + item.name); }
-
-            FirstPersonController player =
-                GetComponent<FirstPersonController>();
-
-            if (player != null)
-            {
-                player.CollectItem(item);
-            }
         }
         
 
@@ -115,11 +73,23 @@ namespace StarterAssets
             if (rb == null) return;
 
             targetRb = rb;
+            Transform current;
+            current = targetRb.transform;
+            bool isRagdollPart = false;
 
-            bool isRagdollPart =
-                ragdollRoot != null &&
-                (rb.transform == ragdollRoot ||
-                 rb.transform.IsChildOf(ragdollRoot));
+            while (current != null)
+            {
+                if (current.GetComponentInParent<Bodypart>())
+                {
+                    isRagdollPart = true;
+                    break;
+                }
+                else
+                {
+                    current = current.parent;
+                }
+            }
+
 
             if (isRagdollPart)
             {

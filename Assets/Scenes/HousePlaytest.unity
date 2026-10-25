@@ -27499,8 +27499,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd15b632638056442aa145ec00ec90cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
-  playerCamera: {fileID: 2564507858086747302}
   interactionDistance: 3
+  interactLayer:
+    serializedVersion: 2
+    m_Bits: 320
 --- !u!43 &1182514658
 Mesh:
   m_ObjectHideFlags: 0
@@ -44313,7 +44315,7 @@ GameObject:
   - component: {fileID: 3043114877895742463}
   - component: {fileID: 999701889178036021}
   - component: {fileID: 3043114877895742464}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Closet_02_Door_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44916,7 +44918,7 @@ GameObject:
   - component: {fileID: 2474577087259679554}
   - component: {fileID: 410814884943490952}
   - component: {fileID: 2474577087259679555}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Nightstand_02_Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44935,7 +44937,7 @@ GameObject:
   - component: {fileID: 2474577085684153508}
   - component: {fileID: 410814885850941550}
   - component: {fileID: 2474577085684153509}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Nightstand_02_Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45000,7 +45002,7 @@ GameObject:
   - component: {fileID: 2067403480876690657}
   - component: {fileID: 4275063708060702763}
   - component: {fileID: 4275063708060702764}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Closet_02_Door_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45458,7 +45460,7 @@ GameObject:
   - component: {fileID: 3725084058971956539}
   - component: {fileID: 3725084058971956540}
   - component: {fileID: 3725084058971956541}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Nightstand_02 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45478,7 +45480,7 @@ GameObject:
   - component: {fileID: 3725084059611103965}
   - component: {fileID: 3725084059611103966}
   - component: {fileID: 3725084059611103967}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Nightstand_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49925,7 +49927,7 @@ GameObject:
   - component: {fileID: 9004525513472015835}
   - component: {fileID: 9004525513472015836}
   - component: {fileID: 9004525513472015837}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Toilet_03_Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
