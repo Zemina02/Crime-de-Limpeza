@@ -10,11 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 38e2896f9502f404ba8fadfc05093d82, type: 3}
-  m_Name: Axe
+  m_Name: Hands
   m_EditorClassIdentifier: Unity.StarterAssets::ItemData
-  itemId: 1
-  itemName: Axe
-  icon: {fileID: 1548040546, guid: eea38d1a4d0331342b72483a7384e363, type: 3}
-  heldPrefab: {fileID: 339942085059644342, guid: fff7c641aa7c24e4a8446eea135e300e, type: 3}
+  itemId: 0
+  itemName: Hands
+  icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  heldPrefab: {fileID: 0}
   canBeEquipped: 1
   maxStack: 1
+  action: {fileID: 11400000, guid: c549678f36643d243a2665d8aaf387ea, type: 2}

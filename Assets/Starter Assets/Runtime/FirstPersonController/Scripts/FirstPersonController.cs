@@ -73,24 +73,21 @@ namespace StarterAssets
 #endif
 		private CharacterController _controller;
 		private StarterAssetsInputs _input;
-		private PickItemsScript _pickupItemsScript;
-		private Dismebrar _dismembrarScript;
 		private GameObject _mainCamera;
-		private PlayerInteraction _playerinteraction;
-		private bool previousSlot1;
-		private bool previousSlot2;
 
-		[Header("Inventory")]
+		/* [Header("Inventory")]
 		[SerializeField] private GameObject handItemObject;
-		[SerializeField] private GameObject axeItemObject;
+		[SerializeField] private GameObject axeItemObject; */
 
-		private enum Item
+		/* private enum Item
 		{
 			Hand,
 			Axe
-		}
-		private Item currentItem = Item.Hand;
-		private bool hasAxe = false;
+		} */
+
+		//private Item currentItem = Item.Hand;
+
+		// private bool hasAxe = false;
 
 		private const float _threshold = 0.01f;
 
@@ -119,16 +116,7 @@ namespace StarterAssets
 		{
 			_controller = GetComponent<CharacterController>();
 			_input = GetComponent<StarterAssetsInputs>();
-			_pickupItemsScript = GetComponent<PickItemsScript>();
-			_dismembrarScript = GetComponent<Dismebrar>();
 			animator = GetComponent<Animator>();
-			_playerinteraction = GetComponent<PlayerInteraction>();
-
-
-			if (_pickupItemsScript == null)
-			{
-				Debug.LogError("PickItemsScript is missing from " + gameObject.name);
-			}
 
 #if ENABLE_INPUT_SYSTEM
 			_playerInput = GetComponent<PlayerInput>();
@@ -138,7 +126,8 @@ namespace StarterAssets
 
 			_jumpTimeoutDelta = JumpTimeout;
 			_fallTimeoutDelta = FallTimeout;
-			EquipItem(Item.Hand);
+			//EquipItem(Item.Hand);
+
 		}
 
 		private void Update()
@@ -146,11 +135,9 @@ namespace StarterAssets
 			JumpAndGravity();
 			GroundedCheck();
 			Move();
-			Inventory();
 		}
 		private void FixedUpdate()
 		{
-			UsingItem();
 		}
 
 		private void LateUpdate()
@@ -186,21 +173,7 @@ namespace StarterAssets
 				transform.Rotate(Vector3.up * _rotationVelocity);
 			}
 		}
-		public void CollectItem(InventoryItem item)
-		{
-			if (item == null || hasAxe)
-				return;
 
-			hasAxe = true;
-
-			// Remove the item from the ground.
-			item.gameObject.SetActive(false);
-
-			// Automatically equip the axe.
-			EquipItem(Item.Axe);
-
-			Debug.Log("Axe collected!");
-		}
 		private void Move()
 		{
 			// set target speed based on move speed, sprint speed and if sprint is pressed
@@ -274,88 +247,8 @@ namespace StarterAssets
 			_controller.Move(inputDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
 		}
 
-
-		private void Inventory()
-		{
-			if (_input == null)
-				return;
-			 //Debug.Log($"Slot1: {_input.slot1}, Slot2: {_input.slot2}");
-			if (_input.slot1 && !previousSlot1)
-			{
-				EquipItem(Item.Hand);
-				Debug.Log("Slot 1: Hands");
-			}
-
-			if (_input.slot2 && !previousSlot2)
-			{
-				if (hasAxe)
-				{
-					EquipItem(Item.Axe);
-					Debug.Log("Slot 2: Axe");
-				}
-				else
-				{
-					Debug.Log("Ainda não tens o machado!");
-				}
-			}
-
-			previousSlot1 = _input.slot1;
-			previousSlot2 = _input.slot2;
-		}
-
-
-		private void EquipItem(Item item)
-		{
-			currentItem = item;
-
-			if (handItemObject != null)
-			{
-				handItemObject.SetActive(currentItem == Item.Hand);
-			}
-
-			if (axeItemObject != null)
-			{
-				axeItemObject.SetActive(currentItem == Item.Axe);
-			}
-
-			Debug.Log("Equipped item: " + currentItem);
-		}
-
-
-
-		private void UsingItem()
-		{
-			if (_pickupItemsScript == null)
-			{
-				Debug.LogError(
-					"PickItemsScript não encontrado no jogador: " + gameObject.name
-				);
-				return;
-			}
-
-			// Interação com itens do mundo.
-			_playerinteraction.HandleInteract();
-
-			if (currentItem == Item.Hand)
-			{
-				_pickupItemsScript.HandleHandUse();
-			}
-			else if (currentItem == Item.Axe)
-			{
-				if (_dismembrarScript == null)
-				{
-					Debug.LogError(
-						"Dismebrar não encontrado no jogador: " + gameObject.name
-					);
-					return;
-				}
-
-				_dismembrarScript.Dismember();
-			}
-		}
-
-
 		private void JumpAndGravity()
+		
 		{
 			if (Grounded)
 			{
@@ -402,7 +295,6 @@ namespace StarterAssets
 				_verticalVelocity += Gravity * Time.deltaTime;
 			}
 		}
-
 
 		private static float ClampAngle(float lfAngle, float lfMin, float lfMax)
 		{

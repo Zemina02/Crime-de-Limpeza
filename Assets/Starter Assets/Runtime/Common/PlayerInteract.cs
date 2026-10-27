@@ -7,11 +7,10 @@ namespace StarterAssets
     public class PlayerInteraction : MonoBehaviour
     {
         public float interactionDistance = 3f;
-
         public LayerMask interactLayer;
-
         private StarterAssetsInputs _input;
         private bool interactWasPressed;
+
 
         private void Start()
         {
@@ -39,7 +38,6 @@ namespace StarterAssets
                 }
             }
         }
-
         public void HandleInteract()
         {
             if (_input == null)
@@ -78,17 +76,14 @@ namespace StarterAssets
         private void TryCollectItem(RaycastHit hit)
         {
 
-            InventoryItem item = hit.collider.GetComponentInParent<InventoryItem>();
+            InventoryItem pickup = hit.collider.GetComponentInParent<InventoryItem>();
 
-            if (item == null) { Debug.Log("No inventory item found."); return; }
-            else { Debug.Log("Inventory item found: " + item.name); }
-
-            FirstPersonController player =
-                GetComponent<FirstPersonController>();
-
-            if (player != null)
+            if (pickup != null)
             {
-                player.CollectItem(item);
+                PlayerInventory inventory =
+                    gameObject.GetComponent<PlayerInventory>();
+
+                pickup.TryCollect(inventory);
             }
         }
     }

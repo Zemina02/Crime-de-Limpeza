@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 5414426458331654340}
   - component: {fileID: 261297879532640521}
   - component: {fileID: 3327584976108284526}
-  m_Layer: 0
+  - component: {fileID: -5403385927418395667}
+  m_Layer: 6
   m_Name: machadoinventario
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.88, y: 2.4, z: 1.15}
-  m_LocalScale: {x: 0.069089025, y: 0.069089025, z: 0.069089025}
+  m_LocalScale: {x: 0.14603347, y: 0.14603347, z: 0.14603347}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1550415147067849313}
@@ -115,6 +116,20 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+--- !u!114 &-5403385927418395667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 339942085059644342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15ef45eb85aaeb3479b0062962bff989, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.StarterAssets::StarterAssets.InventoryItem
+  itemData: {fileID: 11400000, guid: d78bf8a7495fb2f4ca40adfd25425d69, type: 2}
+  quantity: 1
 --- !u!1 &2735611349936905481
 GameObject:
   m_ObjectHideFlags: 0
@@ -127,7 +142,7 @@ GameObject:
   - component: {fileID: 934777767517538222}
   - component: {fileID: 8976507652694234599}
   - component: {fileID: 4729571603116032637}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: head
   m_TagString: Untagged
   m_Icon: {fileID: 0}

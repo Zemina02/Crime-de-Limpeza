@@ -38,6 +38,18 @@ namespace StarterAssets
             _input = GetComponent<StarterAssetsInputs>();
         }
 
+        private void Update()
+        {
+            if (_input == null)
+                return;
+
+            // Libertar o objeto quando o botão deixa de estar pressionado,
+            // mesmo que as mãos já não sejam o item selecionado.
+            if (targetRb != null && !_input.use)
+            {
+                ReleaseObject();
+            }
+        }
         
         public void HandleHandUse()
         {

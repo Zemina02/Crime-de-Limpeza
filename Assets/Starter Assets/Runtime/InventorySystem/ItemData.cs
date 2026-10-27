@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewItem", menuName = "Inventory/Item")]
@@ -9,4 +10,5 @@ public class ItemData : ScriptableObject
     public GameObject heldPrefab;
     public bool canBeEquipped = true;
     public int maxStack = 1;
+    public ItemAction action;
 }
