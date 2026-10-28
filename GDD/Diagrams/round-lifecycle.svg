@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="1510" viewBox="0 0 980 1510" role="img" aria-labelledby="title desc">
+  <title id="title">Round Lifecycle</title>
+  <desc id="desc">A simple black-and-white flowchart showing the Cleanup Team phase, Detective phase, and both round outcomes.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker>
+    <style>
+      text{font-family:Consolas,"Courier New",monospace;fill:#111}
+      .text{font-size:21px}
+      .small{font-size:18px}
+      .flow{fill:none;stroke:#111;stroke-width:2;marker-end:url(#arrow)}
+      .line{fill:none;stroke:#111;stroke-width:2}
+      .shape{fill:#fff;stroke:#111;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="980" height="1510" fill="#fff"/>
+  <text x="55" y="62" font-size="28" font-weight="700">ROUND LIFECYCLE</text>
+
+  <ellipse class="shape" cx="470" cy="125" rx="130" ry="34"/>
+  <text class="text" x="470" y="132" text-anchor="middle">Round starts</text>
+  <path class="flow" d="M470 159 V205"/>
+
+  <rect class="shape" x="300" y="205" width="340" height="62"/>
+  <text class="text" x="470" y="244" text-anchor="middle">Cleanup Team phase</text>
+  <path class="flow" d="M470 267 V315"/>
+
+  <rect class="shape" x="285" y="315" width="370" height="62"/>
+  <text class="text" x="470" y="354" text-anchor="middle">Cleanup timer expires</text>
+  <path class="flow" d="M470 377 V425"/>
+
+  <rect class="shape" x="340" y="425" width="260" height="62"/>
+  <text class="text" x="470" y="464" text-anchor="middle">Detective phase</text>
+  <path class="flow" d="M470 487 V535"/>
+
+  <polygon class="shape" points="470,535 755,610 470,685 185,610"/>
+  <text class="text" x="470" y="618" text-anchor="middle">Has the detective found the target?</text>
+
+  <path class="flow" d="M185 610 H115 V795 H205"/>
+  <text class="small" x="145" y="590" text-anchor="middle">Yes</text>
+  <ellipse class="shape" cx="325" cy="795" rx="120" ry="34"/>
+  <text class="text" x="325" y="802" text-anchor="middle">Detective wins</text>
+
+  <path class="flow" d="M755 610 H835 V765"/>
+  <text class="small" x="800" y="590" text-anchor="middle">No</text>
+  <polygon class="shape" points="835,735 1045,825 835,915 625,825"/>
+  <text class="text" x="835" y="832" text-anchor="middle">Has time run out?</text>
+
+  <path class="flow" d="M835 915 V1000 H755"/>
+  <text class="small" x="865" y="950">Yes</text>
+  <ellipse class="shape" cx="630" cy="1000" rx="155" ry="34"/>
+  <text class="text" x="630" y="1007" text-anchor="middle">Cleanup Team wins</text>
+
+  <path class="flow" d="M625 825 H460 V1150"/>
+  <text class="small" x="540" y="805" text-anchor="middle">No</text>
+  <rect class="shape" x="440" y="1150" width="280" height="62"/>
+  <text class="text" x="580" y="1189" text-anchor="middle">Keep searching</text>
+  <path class="flow" d="M440 1181 H70 V610 H185"/>
+</svg>

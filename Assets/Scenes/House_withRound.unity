@@ -15046,6 +15046,10 @@ MonoBehaviour:
   springStrength: 120
   damping: 15
   maxForce: 120
+  ragdollRoot: {fileID: 0}
+  ragdollSpring: 800
+  ragdollDamper: 80
+  ragdollMaxDistance: 0.01
 --- !u!114 &478336067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15161,6 +15165,10 @@ MonoBehaviour:
   jump: 0
   sprint: 0
   use: 0
+  items_hotbar: 0
+  interact: 0
+  slot1: 0
+  slot2: 0
   analogMovement: 0
   cursorLocked: 1
   cursorInputForLook: 1
@@ -15184,7 +15192,6 @@ MonoBehaviour:
   Gravity: -15
   JumpTimeout: 0.1
   FallTimeout: 0.15
-  HeldItem: {fileID: 0}
   Grounded: 1
   GroundedOffset: -0.14
   GroundedRadius: 0.5
@@ -15194,6 +15201,8 @@ MonoBehaviour:
   CinemachineCameraTarget: {fileID: 670866737}
   TopClamp: 90
   BottomClamp: -90
+  handItemObject: {fileID: 0}
+  axeItemObject: {fileID: 0}
 --- !u!114 &478336070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41208,6 +41217,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoundManager
   cleanupPlayer: {fileID: 2092761230}
   detectivePlayer: {fileID: 478336064}
+  dronePlayer: {fileID: 0}
   vcam: {fileID: 1265292608}
   timerText: {fileID: 2053779228}
   winScreen: {fileID: 1978554931}
@@ -102685,6 +102695,10 @@ MonoBehaviour:
   springStrength: 120
   damping: 15
   maxForce: 120
+  ragdollRoot: {fileID: 0}
+  ragdollSpring: 800
+  ragdollDamper: 80
+  ragdollMaxDistance: 0.01
 --- !u!114 &2092761232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -102800,6 +102814,10 @@ MonoBehaviour:
   jump: 0
   sprint: 0
   use: 0
+  items_hotbar: 0
+  interact: 0
+  slot1: 0
+  slot2: 0
   analogMovement: 0
   cursorLocked: 1
   cursorInputForLook: 1
@@ -102823,7 +102841,6 @@ MonoBehaviour:
   Gravity: -15
   JumpTimeout: 0.1
   FallTimeout: 0.15
-  HeldItem: {fileID: 0}
   Grounded: 1
   GroundedOffset: -0.14
   GroundedRadius: 0.5
@@ -102833,6 +102850,8 @@ MonoBehaviour:
   CinemachineCameraTarget: {fileID: 1888865717}
   TopClamp: 90
   BottomClamp: -90
+  handItemObject: {fileID: 0}
+  axeItemObject: {fileID: 0}
 --- !u!114 &2092761235
 MonoBehaviour:
   m_ObjectHideFlags: 0

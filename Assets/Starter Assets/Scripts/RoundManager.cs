@@ -93,7 +93,7 @@ public class RoundManager : MonoBehaviour
         DisableDroneMovement();
         DisableMovement(detectivePlayer);
 
-        vcam.Follow = cleanupPlayer.transform.Find("PlayerCameraRoot");
+        SetCameraTarget(cleanupPlayer, "cameraroot");
     }
 
     // ---------------- SWITCH CLEANER / DRONE ----------------
@@ -113,11 +113,7 @@ public class RoundManager : MonoBehaviour
             // Drone passa a responder
             EnableDroneMovement();
 
-            Transform droneCameraRoot =
-                dronePlayer.transform.Find("YawPivot/PlayerCameraRoot");
-
-            if (droneCameraRoot != null)
-                vcam.Follow = droneCameraRoot;
+            SetCameraTarget(dronePlayer, "PlayerCameraRoot");
         }
         else
         {
@@ -127,11 +123,7 @@ public class RoundManager : MonoBehaviour
             // Cleaner volta a responder
             EnableMovement(cleanupPlayer);
 
-            Transform cleanupCameraRoot =
-                cleanupPlayer.transform.Find("PlayerCameraRoot");
-
-            if (cleanupCameraRoot != null)
-                vcam.Follow = cleanupCameraRoot;
+            SetCameraTarget(cleanupPlayer, "cameraroot");
         }
     }
 
@@ -151,48 +143,74 @@ public class RoundManager : MonoBehaviour
 
         EnableMovement(detectivePlayer);
 
-        vcam.Follow =
-            detectivePlayer.transform.Find("PlayerCameraRoot");
+        SetCameraTarget(detectivePlayer, "PlayerCameraRoot");
     }
 
     // ---------------- NORMAL PLAYER CONTROL ----------------
 
     void DisableMovement(GameObject player)
     {
-        var cc = player.GetComponent<CharacterController>();
+
+        var cc = player.GetComponentInChildren<CharacterController>(true);
         if (cc != null)
             cc.enabled = false;
 
-        var fpc = player.GetComponent<FirstPersonController>();
+        var fpc = player.GetComponentInChildren<FirstPersonController>(true);
         if (fpc != null)
             fpc.enabled = false;
 
-        var inputs = player.GetComponent<StarterAssetsInputs>();
+        var inputs = player.GetComponentInChildren<StarterAssetsInputs>(true);
         if (inputs != null)
             inputs.enabled = false;
 
-        var pi = player.GetComponent<PlayerInput>();
+        var pi = player.GetComponentInChildren<PlayerInput>(true);
         if (pi != null)
             pi.enabled = false;
     }
 
     void EnableMovement(GameObject player)
     {
-        var cc = player.GetComponent<CharacterController>();
+        if (player == null)
+        {
+            Debug.LogError("RoundManager: jogador não atribuído ao ativar movimento.");
+            return;
+        }
+
+        var cc = player.GetComponentInChildren<CharacterController>(true);
         if (cc != null)
             cc.enabled = true;
 
-        var fpc = player.GetComponent<FirstPersonController>();
+        var fpc = player.GetComponentInChildren<FirstPersonController>(true);
         if (fpc != null)
             fpc.enabled = true;
 
-        var inputs = player.GetComponent<StarterAssetsInputs>();
+        var inputs = player.GetComponentInChildren<StarterAssetsInputs>(true);
         if (inputs != null)
             inputs.enabled = true;
 
-        var pi = player.GetComponent<PlayerInput>();
+        var pi = player.GetComponentInChildren<PlayerInput>(true);
         if (pi != null)
             pi.enabled = true;
+    }
+
+    void SetCameraTarget(GameObject player, string targetName)
+    {
+        if (vcam == null || player == null)
+        {
+            Debug.LogError("RoundManager: câmara ou jogador não atribuídos.");
+            return;
+        }
+
+        foreach (Transform child in player.GetComponentsInChildren<Transform>(true))
+        {
+            if (child.name == targetName)
+            {
+                vcam.Follow = child;
+                return;
+            }
+        }
+
+        Debug.LogWarning("RoundManager: não encontrei '" + targetName + "' em " + player.name + ".");
     }
 
     // ---------------- DRONE CONTROL ----------------
@@ -245,3 +263,278 @@ public class RoundManager : MonoBehaviour
             : "Cleanup Crew venceu!";
     }
 }
+
+/*
+using UnityEngine;
+using UnityEngine.InputSystem;
+using TMPro;
+using Unity.Cinemachine;
+using StarterAssets;
+
+public enum RoundState
+{
+    CleanupPhase,
+    DetectivePhase,
+    RoundEnd
+}
+
+public class RoundManager : MonoBehaviour
+{
+    public static RoundManager Instance;
+
+    [Header("Players")]
+    public GameObject cleanupPlayer;
+    public GameObject detectivePlayer;
+    public GameObject dronePlayer;
+
+    [Header("Camera")]
+    public CinemachineCamera vcam;
+
+    [Header("Camera Roots (opcional: se vazio, procura por nome)")]
+    public Transform cleanupCameraRoot;
+    public Transform detectiveCameraRoot;
+    public Transform droneCameraRoot;
+
+    [Header("Scripts extra (ex.: Dismebrar, PlayerInteraction)")]
+    public Behaviour[] cleanupExtraScripts;
+    public Behaviour[] detectiveExtraScripts;
+
+    [Header("UI")]
+    public TMP_Text timerText;
+    public GameObject winScreen;
+    public TMP_Text winText;
+
+    [Header("Timers")]
+    public float cleanupTime = 90f;
+    public float detectiveTime = 90f;
+
+    private float timer;
+    public RoundState currentState;
+
+    // false = Cleaner, true = Drone
+    private bool controllingDrone = false;
+
+    void Awake()
+    {
+        Instance = this;
+    }
+
+    void Start()
+    {
+        winScreen.SetActive(false);
+        StartCleanupPhase();
+    }
+
+    void Update()
+    {
+        if (currentState == RoundState.RoundEnd)
+            return;
+
+        timer -= Time.deltaTime;
+        timerText.text = Mathf.Ceil(Mathf.Max(timer, 0f)).ToString();
+
+        if (currentState == RoundState.CleanupPhase &&
+            Keyboard.current != null &&
+            Keyboard.current.tabKey.wasPressedThisFrame)
+        {
+            SwitchCleanupPlayer();
+        }
+
+        if (timer <= 0)
+        {
+            if (currentState == RoundState.CleanupPhase)
+                StartDetectivePhase();
+            else if (currentState == RoundState.DetectivePhase)
+                EndRound(false);
+        }
+    }
+
+    // ---------------- CLEANUP PHASE ----------------
+
+    public void StartCleanupPhase()
+    {
+        currentState = RoundState.CleanupPhase;
+        timer = cleanupTime;
+
+        cleanupPlayer.SetActive(true);
+        dronePlayer.SetActive(true);
+        detectivePlayer.SetActive(false);
+
+        controllingDrone = false;
+
+        EnableMovement(cleanupPlayer);
+        SetExtras(cleanupExtraScripts, true);
+
+        DisableDroneMovement();
+
+        DisableMovement(detectivePlayer);
+        SetExtras(detectiveExtraScripts, false);
+
+        vcam.Follow = ResolveRoot(cleanupCameraRoot, cleanupPlayer);
+    }
+
+    // ---------------- SWITCH CLEANER / DRONE ----------------
+
+    public void SwitchCleanupPlayer()
+    {
+        if (currentState != RoundState.CleanupPhase)
+            return;
+
+        controllingDrone = !controllingDrone;
+
+        if (controllingDrone)
+        {
+            DisableMovement(cleanupPlayer);
+            SetExtras(cleanupExtraScripts, false);
+
+            EnableDroneMovement();
+
+            Transform root = ResolveRoot(droneCameraRoot, dronePlayer);
+            if (root != null) vcam.Follow = root;
+        }
+        else
+        {
+            DisableDroneMovement();
+
+            EnableMovement(cleanupPlayer);
+            SetExtras(cleanupExtraScripts, true);
+
+            Transform root = ResolveRoot(cleanupCameraRoot, cleanupPlayer);
+            if (root != null) vcam.Follow = root;
+        }
+    }
+
+    // ---------------- DETECTIVE PHASE ----------------
+
+    public void StartDetectivePhase()
+    {
+        currentState = RoundState.DetectivePhase;
+        timer = detectiveTime;
+
+        cleanupPlayer.SetActive(true);
+        dronePlayer.SetActive(true);
+        detectivePlayer.SetActive(true);
+
+        DisableMovement(cleanupPlayer);
+        SetExtras(cleanupExtraScripts, false);
+        DisableDroneMovement();
+
+        EnableMovement(detectivePlayer);
+        SetExtras(detectiveExtraScripts, true);
+
+        vcam.Follow = ResolveRoot(detectiveCameraRoot, detectivePlayer);
+    }
+
+    // ---------------- HELPERS ----------------
+
+    // Usa o root atribuído; se estiver vazio, procura "PlayerCameraRoot" / "cameraroot"
+    // em qualquer filho do jogador.
+    Transform ResolveRoot(Transform assigned, GameObject player)
+    {
+        if (assigned != null)
+            return assigned;
+
+        if (player == null)
+            return null;
+
+        foreach (var t in player.GetComponentsInChildren<Transform>(true))
+        {
+            string n = t.name.ToLower();
+            if (n == "playercameraroot" || n == "cameraroot")
+                return t;
+        }
+
+        Debug.LogWarning("RoundManager: não encontrei o camera root de " + player.name);
+        return null;
+    }
+
+    void SetExtras(Behaviour[] list, bool on)
+    {
+        if (list == null) return;
+        foreach (var b in list)
+            if (b != null) b.enabled = on;
+    }
+
+    // ---------------- NORMAL PLAYER CONTROL ----------------
+    // GetComponentInChildren também apanha o próprio objeto, por isso funciona
+    // quer o jogador seja a raiz (personagem) quer o filho (Orc Idle).
+
+    void DisableMovement(GameObject player)
+    {
+        var cc = player.GetComponentInChildren<CharacterController>(true);
+        if (cc != null) cc.enabled = false;
+
+        var fpc = player.GetComponentInChildren<FirstPersonController>(true);
+        if (fpc != null) fpc.enabled = false;
+
+        var inputs = player.GetComponentInChildren<StarterAssetsInputs>(true);
+        if (inputs != null) inputs.enabled = false;
+
+        var pi = player.GetComponentInChildren<PlayerInput>(true);
+        if (pi != null) pi.enabled = false;
+    }
+
+    void EnableMovement(GameObject player)
+    {
+        var cc = player.GetComponentInChildren<CharacterController>(true);
+        if (cc != null) cc.enabled = true;
+
+        var fpc = player.GetComponentInChildren<FirstPersonController>(true);
+        if (fpc != null) fpc.enabled = true;
+
+        var inputs = player.GetComponentInChildren<StarterAssetsInputs>(true);
+        if (inputs != null) inputs.enabled = true;
+
+        var pi = player.GetComponentInChildren<PlayerInput>(true);
+        if (pi != null) pi.enabled = true;
+    }
+
+    // ---------------- DRONE CONTROL ----------------
+
+    void DisableDroneMovement()
+    {
+        if (dronePlayer == null) return;
+
+        var d = dronePlayer.GetComponentInChildren<DroneFlightController>(true);
+        if (d != null) d.enabled = false;
+    }
+
+    void EnableDroneMovement()
+    {
+        if (dronePlayer == null) return;
+
+        var d = dronePlayer.GetComponentInChildren<DroneFlightController>(true);
+        if (d != null) d.enabled = true;
+    }
+
+    // ---------------- END ROUND ----------------
+
+    public void DetectiveFoundObject()
+    {
+        EndRound(true);
+    }
+
+    public void EndRound(bool detectiveWon)
+    {
+        if (currentState == RoundState.RoundEnd) return;
+
+        currentState = RoundState.RoundEnd;
+
+        DisableMovement(cleanupPlayer);
+        SetExtras(cleanupExtraScripts, false);
+        DisableDroneMovement();
+        DisableMovement(detectivePlayer);
+        SetExtras(detectiveExtraScripts, false);
+
+        // Liberta o rato para se poder clicar em botões do ecrã de vitória
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        winScreen.SetActive(true);
+
+        winText.text = detectiveWon
+            ? "Detetive venceu!"
+            : "Cleanup Crew venceu!";
+    }
+}
+*/

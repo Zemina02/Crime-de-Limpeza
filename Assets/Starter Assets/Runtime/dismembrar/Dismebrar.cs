@@ -36,12 +36,11 @@ public class Dismebrar : MonoBehaviour
             if (_input == null)
                 return;
 
-            if (_input.use && !useWasPressed)
+            if (_input.use)
             {
                 TryDismember();
             }
 
-            useWasPressed = _input.use;
         }
 
 

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1180" viewBox="0 0 1100 1180" role="img" aria-labelledby="title desc">
+  <title id="title">Drone Control Loop</title>
+  <desc id="desc">A simple monospaced flowchart with geometric outlines around drone actions and decisions.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker>
+  </defs>
+  <rect width="1100" height="1180" fill="#fff"/>
+  <g fill="#111" font-family="Consolas, 'Courier New', monospace" font-size="20" text-anchor="middle">
+    <text x="550" y="58" font-size="27" font-weight="700">DRONE CONTROL LOOP</text>
+
+    <ellipse cx="550" cy="120" rx="220" ry="30" fill="none" stroke="#111" stroke-width="2"/>
+    <text x="550" y="127">Switch from Cleaner to Drone</text>
+    <text x="550" y="175">|</text><text x="550" y="205">v</text>
+
+    <rect x="285" y="220" width="530" height="66" fill="none" stroke="#111" stroke-width="2"/>
+    <text x="550" y="248">Pilot the drone</text>
+    <text x="550" y="274" font-size="16">Keyboard to move · Mouse to look</text>
+    <text x="550" y="315">|</text><text x="550" y="345">v</text>
+
+    <rect x="320" y="360" width="460" height="62" fill="none" stroke="#111" stroke-width="2"/>
+    <text x="550" y="398">Scout the house</text>
+    <text x="550" y="450">|</text><text x="550" y="480">v</text>
+
+    <polygon points="550,495 790,565 550,635 310,565" fill="none" stroke="#111" stroke-width="2"/>
+    <text x="550" y="572">Is an eligible object in reach?</text>
+
+    <path d="M310 565 H195 V700" fill="none" stroke="#111" stroke-width="2"/>
+    <text x="250" y="548">No</text>
+    <path d="M790 565 H905 V700" fill="none" stroke="#111" stroke-width="2"/>
+    <text x="850" y="548">Yes</text>
+
+    <rect x="55" y="700" width="280" height="62" fill="none" stroke="#111" stroke-width="2"/>
+    <text x="195" y="738">Keep scouting</text>
+    <path d="M195 700 V390 H320" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="765" y="700" width="280" height="62" fill="none" stroke="#111" stroke-width="2"/>
+    <text x="905" y="738">Aim at the object</text>
+    <text x="905" y="790">|</text><text x="905" y="820">v</text>
+
+    <rect x="765" y="835" width="280" height="62" fill="none" stroke="#111" stroke-width="2"/>
+    <text x="905" y="873">Interact or move it</text>
+    <text x="905" y="925">|</text><text x="905" y="955">v</text>
+
+    <polygon points="905,970 1060,1030 905,1090 750,1030" fill="none" stroke="#111" stroke-width="2"/>
+    <text x="905" y="1037">Continue with drone?</text>
+    <path d="M750 1030 H650 V390 H780" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="700" y="1010">Yes</text>
+    <path d="M905 1090 V1120" fill="none" stroke="#111" stroke-width="2"/>
+    <text x="935" y="1110">No</text>
+    <ellipse cx="905" cy="1135" rx="190" ry="28" fill="none" stroke="#111" stroke-width="2"/>
+    <text x="905" y="1142">Switch back to Cleaner</text>
+  </g>
+</svg>

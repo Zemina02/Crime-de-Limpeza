@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1690" viewBox="0 0 1120 1690" role="img" aria-labelledby="title desc">
+  <title id="title">Detective Core Loop</title>
+  <desc id="desc">A simple black-and-white flowchart showing only the Detective Team's search and its possible outcomes.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker>
+    <style>
+      text{font-family:Consolas,"Courier New",monospace;fill:#111}
+      .text{font-size:21px}
+      .small{font-size:18px}
+      .flow{fill:none;stroke:#111;stroke-width:2;marker-end:url(#arrow)}
+      .shape{fill:#fff;stroke:#111;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1120" height="1690" fill="#fff"/>
+  <text x="55" y="62" font-size="28" font-weight="700">DETECTIVE CORE LOOP</text>
+
+  <ellipse class="shape" cx="560" cy="125" rx="190" ry="34"/>
+  <text class="text" x="560" y="132" text-anchor="middle">Detective phase begins</text>
+  <path class="flow" d="M560 159 V205"/>
+
+  <rect class="shape" x="320" y="205" width="480" height="62"/>
+  <text class="text" x="560" y="244" text-anchor="middle">Enter or search a room</text>
+  <path class="flow" d="M560 267 V315"/>
+
+  <rect class="shape" x="320" y="315" width="480" height="62"/>
+  <text class="text" x="560" y="354" text-anchor="middle">Observe the environment</text>
+  <path class="flow" d="M560 377 V425"/>
+
+  <rect class="shape" x="260" y="425" width="600" height="62"/>
+  <text class="text" x="560" y="464" text-anchor="middle">Choose an object or area to investigate</text>
+  <path class="flow" d="M560 487 V535"/>
+
+  <polygon class="shape" points="560,535 870,615 560,695 250,615"/>
+  <text class="text" x="560" y="622" text-anchor="middle">Is the target in sight and within range?</text>
+
+  <path class="flow" d="M250 615 H145 V800 H320"/>
+  <text class="small" x="185" y="595" text-anchor="middle">No</text>
+  <rect class="shape" x="320" y="770" width="480" height="62"/>
+  <text class="text" x="560" y="809" text-anchor="middle">Continue searching</text>
+  <path class="flow" d="M560 832 V890"/>
+
+  <path class="flow" d="M870 615 H975 V800 H800"/>
+  <text class="small" x="935" y="595" text-anchor="middle">Yes</text>
+  <rect class="shape" x="320" y="875" width="480" height="62"/>
+  <text class="text" x="560" y="914" text-anchor="middle">Try to pick up the target</text>
+  <path class="flow" d="M560 937 V985"/>
+
+  <polygon class="shape" points="560,985 800,1055 560,1125 320,1055"/>
+  <text class="text" x="560" y="1062" text-anchor="middle">Was the target found?</text>
+
+  <path class="flow" d="M320 1055 H230 V800 H320"/>
+  <text class="small" x="270" y="1035" text-anchor="middle">No</text>
+
+  <path class="flow" d="M800 1055 H930 V1185 H800"/>
+  <text class="small" x="860" y="1035" text-anchor="middle">Yes</text>
+  <ellipse class="shape" cx="610" cy="1185" rx="190" ry="34"/>
+  <text class="text" x="610" y="1192" text-anchor="middle">Detective Team wins</text>
+
+  <path class="flow" d="M560 832 V1265"/>
+  <text class="small" x="590" y="1238">Search continues</text>
+  <polygon class="shape" points="560,1265 800,1335 560,1405 320,1335"/>
+  <text class="text" x="560" y="1342" text-anchor="middle">Is there time left?</text>
+
+  <path class="flow" d="M320 1335 H180 V235 H320"/>
+  <text class="small" x="245" y="1315" text-anchor="middle">Yes</text>
+
+  <path class="flow" d="M800 1335 H930 V1485"/>
+  <text class="small" x="860" y="1315" text-anchor="middle">No</text>
+  <ellipse class="shape" cx="930" cy="1525" rx="170" ry="36"/>
+  <text class="text" x="930" y="1532" text-anchor="middle">Investigation failed</text>
+</svg>

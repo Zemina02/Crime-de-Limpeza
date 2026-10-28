@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1200" viewBox="0 0 1120 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Cleanup Team Core Loop</title>
+  <desc id="desc">A simple monospaced flowchart showing the Cleanup Team loop, with a switch control connection between Cleaner and Drone.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker>
+    <marker id="arrowStart" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="#111"/></marker>
+    <style>
+      text{font-family:Consolas,"Courier New",monospace;fill:#111}
+      .label{font-size:22px}
+      .small{font-size:18px}
+      .flow{fill:none;stroke:#111;stroke-width:2;marker-end:url(#arrow)}
+      .connector{fill:none;stroke:#111;stroke-width:2}
+      .node{fill:#fff;stroke:#111;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1120" height="1200" fill="#fff"/>
+  <text x="70" y="62" font-size="28" font-weight="700">CLEANUP TEAM CORE LOOP</text>
+
+  <ellipse class="node" cx="560" cy="125" rx="190" ry="34"/>
+  <text class="label" x="560" y="133" text-anchor="middle">Cleanup phase begins</text>
+
+  <path class="flow" d="M560 159 V205"/>
+  <rect class="node" x="360" y="205" width="400" height="62"/>
+  <text class="label" x="560" y="244" text-anchor="middle">Explore the house</text>
+
+  <path class="flow" d="M560 267 V315"/>
+  <polygon class="node" points="560,315 790,385 560,455 330,385"/>
+  <text class="label" x="560" y="393" text-anchor="middle">Choose how to explore</text>
+
+  <path class="flow" d="M330 385 H250 V480"/>
+  <path class="flow" d="M790 385 H870 V480"/>
+
+  <rect class="node" x="115" y="480" width="270" height="62"/>
+  <text class="label" x="250" y="519" text-anchor="middle">Cleaner</text>
+  <rect class="node" x="735" y="480" width="270" height="62"/>
+  <text class="label" x="870" y="519" text-anchor="middle">Drone</text>
+
+  <rect class="node" x="438" y="486" width="244" height="50" rx="25"/>
+  <text class="small" x="560" y="507" text-anchor="middle">Switch control</text>
+  <text class="small" x="560" y="528" text-anchor="middle">(Tab)</text>
+  <path class="connector" d="M385 511 H438" marker-start="url(#arrowStart)" marker-end="url(#arrow)"/>
+  <path class="connector" d="M682 511 H735" marker-start="url(#arrowStart)" marker-end="url(#arrow)"/>
+
+  <path class="flow" d="M250 542 V610"/>
+  <path class="flow" d="M870 542 V610"/>
+  <rect class="node" x="105" y="610" width="290" height="60"/>
+  <text class="label" x="250" y="648" text-anchor="middle">Explore on foot</text>
+  <rect class="node" x="725" y="610" width="290" height="60"/>
+  <text class="label" x="870" y="648" text-anchor="middle">Scout the area</text>
+  <path class="flow" d="M870 670 V704"/>
+  <rect class="node" x="725" y="704" width="290" height="60"/>
+  <text class="label" x="870" y="742" text-anchor="middle">Move objects</text>
+  <path class="connector" d="M250 670 V795"/>
+  <path class="connector" d="M870 764 V795"/>
+  <path class="flow" d="M250 795 H560 V850"/>
+  <path class="connector" d="M560 795 H870"/>
+
+  <polygon class="node" points="560,850 770,915 560,980 350,915"/>
+  <text class="label" x="560" y="923" text-anchor="middle">Is there time left?</text>
+
+  <path class="flow" d="M350 915 H250 V1040"/>
+  <text class="small" x="300" y="946" text-anchor="middle">Yes</text>
+  <path class="flow" d="M770 915 H870 V1040"/>
+  <text class="small" x="820" y="946" text-anchor="middle">No</text>
+
+  <ellipse class="node" cx="250" cy="1080" rx="155" ry="34"/>
+  <text class="label" x="250" y="1088" text-anchor="middle">Explore more</text>
+  <rect class="node" x="675" y="1045" width="390" height="70"/>
+  <text class="label" x="870" y="1074" text-anchor="middle">Detective phase</text>
+  <text class="label" x="870" y="1101" text-anchor="middle">begins</text>
+
+  <path class="flow" d="M250 1046 V235 H360"/>
+</svg>
