@@ -17,6 +17,11 @@ namespace StarterAssets
             _input = GetComponent<StarterAssetsInputs>();
         }
 
+        private void Update()
+        {
+            HandleInteract();
+        }
+
         void InteractWithMap(RaycastHit hit)
         {
             if (_input)
@@ -85,11 +90,6 @@ namespace StarterAssets
 
                 pickup.TryCollect(inventory);
             }
-        }
-
-        private void Update()
-        {
-            HandleInteract();
         }
     }
 }
