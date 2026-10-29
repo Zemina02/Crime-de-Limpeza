@@ -86,5 +86,10 @@ namespace StarterAssets
                 pickup.TryCollect(inventory);
             }
         }
+
+        private void Update()
+        {
+            HandleInteract();
+        }
     }
 }

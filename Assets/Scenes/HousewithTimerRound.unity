@@ -18115,7 +18115,7 @@ MonoBehaviour:
   timerText: {fileID: 244639781}
   winScreen: {fileID: 244639780}
   winText: {fileID: 244639779}
-  cleanupTime: 30
+  cleanupTime: 100
   detectiveTime: 30
   currentState: 0
 --- !u!1 &775581703
@@ -24509,6 +24509,67 @@ Transform:
   - {fileID: 434655044}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &891456771
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 891456773}
+  - component: {fileID: 891456772}
+  m_Layer: 0
+  m_Name: BloodManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &891456772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891456771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3b074bf8b9d04c46b65e8bd57e1d8e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BloodSplatter
+  autoOnPartSpawn: 1
+  heightOffset: 0.1
+  customParticlePrefab: {fileID: 0}
+  minParticles: 30
+  maxParticles: 50
+  sprayAngle: 50
+  particleSpeed: {x: 2, y: 5}
+  particleSize: {x: 0.05, y: 0.12}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  minStains: 8
+  maxStainsPerSplat: 14
+  scatterRadius: 1.3
+  stainSize: {x: 0.1, y: 0.25}
+  maxStainsInScene: 250
+  stainColor: {r: 0.45, g: 0.02, b: 0.02, a: 0.9}
+--- !u!4 &891456773
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891456771}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &900399636
 GameObject:
   m_ObjectHideFlags: 0
@@ -28229,10 +28290,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd15b632638056442aa145ec00ec90cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
-  interactionDistance: 3
+  interactionDistance: 5
   interactLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 321
 --- !u!43 &1182514658
 Mesh:
   m_ObjectHideFlags: 0
@@ -37271,6 +37332,75 @@ Transform:
   - {fileID: 304234782}
   m_Father: {fileID: 884773397}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1682276013
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 100000, guid: 428ff4211032ac247ada0b3350894e11, type: 3}
+      propertyPath: m_Name
+      value: Crate_07
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 428ff4211032ac247ada0b3350894e11, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 428ff4211032ac247ada0b3350894e11, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 428ff4211032ac247ada0b3350894e11, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 428ff4211032ac247ada0b3350894e11, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -11.052
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 428ff4211032ac247ada0b3350894e11, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.537
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 428ff4211032ac247ada0b3350894e11, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.886
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 428ff4211032ac247ada0b3350894e11, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5000001
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 428ff4211032ac247ada0b3350894e11, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.5000001
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 428ff4211032ac247ada0b3350894e11, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.49999988
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 428ff4211032ac247ada0b3350894e11, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.4999999
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 428ff4211032ac247ada0b3350894e11, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 428ff4211032ac247ada0b3350894e11, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 428ff4211032ac247ada0b3350894e11, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 428ff4211032ac247ada0b3350894e11, type: 3}
 --- !u!1 &1682445775
 GameObject:
   m_ObjectHideFlags: 0
@@ -40050,6 +40180,7 @@ GameObject:
   - component: {fileID: 1794008332}
   - component: {fileID: 1794008333}
   - component: {fileID: 1794008334}
+  - component: {fileID: 1794008335}
   m_Layer: 10
   m_Name: Mopcontroller
   m_TagString: Untagged
@@ -40126,6 +40257,24 @@ MonoBehaviour:
   sweepSpeed: 6
   blendSpeed: 10
   dropForce: 1.5
+--- !u!114 &1794008335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794008331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e8b0db839a579c4d897a16d146859eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BroomCleaner
+  broom: {fileID: 0}
+  bristlePoint: {fileID: 0}
+  reach: 1.3
+  cleanRadius: 0.5
+  verticalTolerance: 2
+  cleanSpeed: 0.8
 --- !u!1 &1800052730
 GameObject:
   m_ObjectHideFlags: 0
@@ -47856,7 +48005,7 @@ GameObject:
   - component: {fileID: 718017399831629124}
   - component: {fileID: 3319749190071056782}
   - component: {fileID: 4492677697831207650}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_01_Door_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47875,7 +48024,7 @@ GameObject:
   - component: {fileID: 718017400346092474}
   - component: {fileID: 3319749189511763824}
   - component: {fileID: 4492677698344365088}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_01_Door_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47894,7 +48043,7 @@ GameObject:
   - component: {fileID: 718017399201689576}
   - component: {fileID: 3319749190848322338}
   - component: {fileID: 4492677699281117262}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_01_Door_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48869,7 +49018,7 @@ GameObject:
   - component: {fileID: 217923593648801180}
   - component: {fileID: 2657914412652687702}
   - component: {fileID: 4603298270748496004}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Fridge_01_Door_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49888,7 +50037,7 @@ GameObject:
   - component: {fileID: 8018439601429406647}
   - component: {fileID: 5234254912880056189}
   - component: {fileID: 8018439601429406648}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Fridge_01_Door_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50428,7 +50577,7 @@ GameObject:
   - component: {fileID: 7104552555260094620}
   - component: {fileID: 5007026014414429270}
   - component: {fileID: 7104552555260094621}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_10_Door_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50447,7 +50596,7 @@ GameObject:
   - component: {fileID: 7104552555896078225}
   - component: {fileID: 5007026013911616347}
   - component: {fileID: 7104552555896078226}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_10_Door_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50466,7 +50615,7 @@ GameObject:
   - component: {fileID: 7104552554504484897}
   - component: {fileID: 5007026014665411819}
   - component: {fileID: 7104552554504484898}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_10_Door_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51083,7 +51232,7 @@ GameObject:
   - component: {fileID: 9004525514106248769}
   - component: {fileID: 9004525514106248770}
   - component: {fileID: 9004525514106248771}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Toilet_03_Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51103,7 +51252,7 @@ GameObject:
   - component: {fileID: 9004525513472015835}
   - component: {fileID: 9004525513472015836}
   - component: {fileID: 9004525513472015837}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Toilet_03_Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51773,7 +51922,7 @@ GameObject:
   - component: {fileID: 5605693740699458189}
   - component: {fileID: 7651505301083221575}
   - component: {fileID: 8819375543851586857}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_01_Door_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51792,7 +51941,7 @@ GameObject:
   - component: {fileID: 5605693741263991923}
   - component: {fileID: 7651505300573995193}
   - component: {fileID: 8819375544415337431}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_01_Door_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51811,7 +51960,7 @@ GameObject:
   - component: {fileID: 5605693740203210785}
   - component: {fileID: 7651505301457308907}
   - component: {fileID: 8819375545704675205}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_01_Door_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52732,7 +52881,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ad3b9752144872c4f8830866b1543908, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ToiletLid
+  m_EditorClassIdentifier: Unity.StarterAssets::ToiletLid
   rotationSpeed: 120
 --- !u!23 &9004525514106248769
 MeshRenderer:
@@ -52830,7 +52979,7 @@ GameObject:
   - component: {fileID: 4892146727126275593}
   - component: {fileID: 7205920820364010179}
   - component: {fileID: 9151436207552250647}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_10_Door_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52871,7 +53020,7 @@ GameObject:
   - component: {fileID: 4892146727696187652}
   - component: {fileID: 7205920819929363918}
   - component: {fileID: 9151436207988970524}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_10_Door_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52912,7 +53061,7 @@ GameObject:
   - component: {fileID: 4892146726271043252}
   - component: {fileID: 7205920820649603710}
   - component: {fileID: 9151436209380561836}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_10_Door_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53018,3 +53167,5 @@ SceneRoots:
   - {fileID: 1846645874}
   - {fileID: 406091600}
   - {fileID: 1012464391}
+  - {fileID: 1682276013}
+  - {fileID: 891456773}

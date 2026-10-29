@@ -1,0 +1,72 @@
+using UnityEngine;
+
+/// <summary>
+/// Põe este script no objeto da vassoura (o mesmo que tem o BroomController).
+/// Enquanto a vassoura estiver a varrer, limpa as manchas de sangue que estão
+/// dentro de um raio à frente do jogador (ou à volta do ponto das cerdas).
+/// </summary>
+public class BroomCleaner : MonoBehaviour
+{
+    [SerializeField] private BroomController broom;
+
+    [Tooltip("Opcional: um objeto vazio na ponta das cerdas. Se vazio, usa um ponto no chão à frente da câmara.")]
+    [SerializeField] private Transform bristlePoint;
+
+    [Header("Área de limpeza")]
+    [Tooltip("Distância à frente da câmara (só quando não há Bristle Point)")]
+    [SerializeField] private float reach = 1.3f;
+    [SerializeField] private float cleanRadius = 0.8f;
+    [Tooltip("Diferença máxima de altura entre o ponto de limpeza e a mancha")]
+    [SerializeField] private float verticalTolerance = 2f;
+
+    [Header("Velocidade")]
+    [Tooltip("Por segundo. 0.8 = uma mancha nova demora cerca de 1,25 s a desaparecer.")]
+    [SerializeField] private float cleanSpeed = 0.8f;
+
+    private void Awake()
+    {
+        if (broom == null)
+            broom = GetComponent<BroomController>();
+    }
+
+    private void Update()
+    {
+        if (broom == null || !broom.IsSweeping) return;
+
+        Vector3 center;
+        if (bristlePoint != null)
+        {
+            center = bristlePoint.position;
+        }
+        else
+        {
+            Camera cam = Camera.main;
+            if (cam == null) return;
+
+            Vector3 flatForward = cam.transform.forward;
+            flatForward.y = 0f;
+            flatForward.Normalize();
+
+            center = cam.transform.position + flatForward * reach;
+        }
+
+        float amount = cleanSpeed * Time.deltaTime;
+        float radiusSqr = cleanRadius * cleanRadius;
+        var stains = BloodStain.All;
+
+        for (int i = stains.Count - 1; i >= 0; i--)
+        {
+            BloodStain s = stains[i];
+            if (s == null) continue;
+
+            Vector3 p = s.transform.position;
+            float dx = p.x - center.x;
+            float dz = p.z - center.z;
+
+            if (dx * dx + dz * dz > radiusSqr) continue;
+            if (Mathf.Abs(p.y - center.y) > verticalTolerance) continue;
+
+            s.Clean(amount);
+        }
+    }
+}
