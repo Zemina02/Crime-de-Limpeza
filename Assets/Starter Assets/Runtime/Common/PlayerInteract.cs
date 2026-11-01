@@ -17,6 +17,11 @@ namespace StarterAssets
             _input = GetComponent<StarterAssetsInputs>();
         }
 
+        private void Update()
+        {
+            HandleInteract();
+        }
+
         void InteractWithMap(RaycastHit hit)
         {
             if (_input)
@@ -87,9 +92,6 @@ namespace StarterAssets
             }
         }
 
-        private void Update()
-        {
-            HandleInteract();
-        }
+        
     }
 }
