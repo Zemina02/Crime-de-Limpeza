@@ -9,7 +9,7 @@ namespace StarterAssets
 )]
 public class HandUseAction : ItemAction
 {
-    public override void Use(GameObject user)
+    public override void Use(GameObject user, ItemData data)
     {
         PickItemsScript pickup = user.GetComponent<PickItemsScript>();
 

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38e2896f9502f404ba8fadfc05093d82, type: 3}
+  m_Name: BUcket
+  m_EditorClassIdentifier: Unity.StarterAssets::ItemData
+  itemId: 2
+  itemName: Bucket
+  icon: {fileID: -1159368043, guid: 9efcafc13533fae44bdcf51538c63dbe, type: 3}
+  heldPrefab: {fileID: 2244722748892537113, guid: 03dd538c02c05b0499385cbb386eb6ff, type: 3}
+  prefab: {fileID: 2244722748892537113, guid: be4a7c39fedbea14c82198f490b9491f, type: 3}
+  canBeEquipped: 1
+  maxStack: 1
+  action: {fileID: 11400000, guid: 575a35eed8fe3d740b7dd7a1fba79b0b, type: 2}

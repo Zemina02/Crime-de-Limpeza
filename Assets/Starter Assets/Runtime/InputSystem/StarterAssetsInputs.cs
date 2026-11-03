@@ -17,6 +17,7 @@ namespace StarterAssets
 		public bool interact;
 		public bool slot1;
 		public bool slot2;
+		public bool drop;
 
 		[Header("Movement Settings")]
 		public bool analogMovement;
@@ -55,7 +56,13 @@ namespace StarterAssets
 		public void OnUse(InputValue value)
 		{
 			UseInput(value.isPressed);
-			//Debug.Log("Use: " + use);
+			Debug.Log("Use: " + use);
+		}
+		public void OnDrop(InputValue value)
+		{
+			DropInput(value.isPressed);
+			Debug.Log("G pressed");
+
 		}
 		public void OnInteract(InputValue value)
 		{
@@ -109,6 +116,10 @@ namespace StarterAssets
 		public void UseInput(bool newUseState)
 		{	
 			use = newUseState;
+		}
+		public void DropInput(bool newDropstate)
+		{
+			drop = newDropstate;
 		}
 		public void InteractInput(bool newInteractState)
 		{
