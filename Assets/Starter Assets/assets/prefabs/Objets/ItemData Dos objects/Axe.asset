@@ -16,6 +16,8 @@ MonoBehaviour:
   itemName: Axe
   icon: {fileID: 1548040546, guid: eea38d1a4d0331342b72483a7384e363, type: 3}
   heldPrefab: {fileID: 339942085059644342, guid: fff7c641aa7c24e4a8446eea135e300e, type: 3}
+  prefab: {fileID: 5146956444161263260, guid: 8b53e0716148c124cb7664bcfbdd0973, type: 3}
   canBeEquipped: 1
   maxStack: 1
+  water: 0
   action: {fileID: 11400000, guid: 04d0d36937d8a444cbebdac30215b086, type: 2}

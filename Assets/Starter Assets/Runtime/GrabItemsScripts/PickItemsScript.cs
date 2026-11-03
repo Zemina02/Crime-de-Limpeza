@@ -69,6 +69,7 @@ namespace StarterAssets
 
         private void TryPickup()
         {
+            //mais tarde é necessario talvez mudar isto, problemas de camara para multijogador prob...
             Camera cam = Camera.main;
             if (cam == null) return;
 

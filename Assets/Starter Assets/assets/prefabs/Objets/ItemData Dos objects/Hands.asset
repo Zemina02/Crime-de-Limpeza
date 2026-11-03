@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::ItemData
   itemId: 0
   itemName: Hands
-  icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  icon: {fileID: 119453679, guid: df95f866f82966046a866fea0ddf89e5, type: 3}
   heldPrefab: {fileID: 0}
   canBeEquipped: 1
   maxStack: 1

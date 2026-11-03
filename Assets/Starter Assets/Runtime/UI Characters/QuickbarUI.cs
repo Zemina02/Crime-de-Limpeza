@@ -11,7 +11,7 @@ namespace StarterAssets
         private void Start()
         {
             if (inventory == null)
-                inventory = FindFirstObjectByType<PlayerInventory>();
+                inventory = GetComponent<PlayerInventory>();
 
             Refresh();
         }

@@ -9,7 +9,7 @@ namespace StarterAssets
 )]
 public class AxeDismemberAction : ItemAction
 {
-    public override void Use(GameObject user)
+    public override void Use(GameObject user, ItemData data)
     {
         Dismebrar dismember = user.GetComponent<Dismebrar>();
 
