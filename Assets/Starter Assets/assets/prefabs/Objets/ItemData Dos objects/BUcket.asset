@@ -15,7 +15,6 @@ MonoBehaviour:
   itemId: 2
   itemName: Bucket
   icon: {fileID: -1159368043, guid: 9efcafc13533fae44bdcf51538c63dbe, type: 3}
-  heldPrefab: {fileID: 2244722748892537113, guid: 03dd538c02c05b0499385cbb386eb6ff, type: 3}
   prefab: {fileID: 2244722748892537113, guid: be4a7c39fedbea14c82198f490b9491f, type: 3}
   canBeEquipped: 1
   maxStack: 1
