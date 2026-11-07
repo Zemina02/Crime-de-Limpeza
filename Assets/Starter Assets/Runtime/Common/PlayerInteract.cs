@@ -41,6 +41,13 @@ namespace StarterAssets
                 {
                     lid.ToggleLid();
                 }
+                CrateOpen crate =
+                    hit.collider.GetComponentInParent<CrateOpen>();
+
+                if (crate != null)
+                {
+                    crate.ToggleCrate();
+                }
             }
         }
         public void HandleInteract()
