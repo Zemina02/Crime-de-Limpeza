@@ -40618,6 +40618,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1978508137314639752, guid: 722f4279b5a860b438fc8497a6d3aa55, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1775008321}
+    - targetCorrespondingSourceObject: {fileID: 1978508137314639752, guid: 722f4279b5a860b438fc8497a6d3aa55, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1775008332}
   m_SourcePrefab: {fileID: 100100000, guid: 722f4279b5a860b438fc8497a6d3aa55, type: 3}
 --- !u!1 &1775008299 stripped
 GameObject:
@@ -40641,6 +40644,22 @@ MonoBehaviour:
   itemHolder: {fileID: 1416819362}
   startingItem: {fileID: 11400000, guid: f351a12b49215534b8e2694581a47d48, type: 2}
   playerInteraction: {fileID: 0}
+--- !u!114 &1775008332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1775008299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd15b632638056442aa145ec00ec90cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.StarterAssets::StarterAssets.PlayerInteraction
+  interactionDistance: 5
+  interactLayer:
+    serializedVersion: 2
+    m_Bits: 321
 --- !u!1 &1794008331
 GameObject:
   m_ObjectHideFlags: 0
