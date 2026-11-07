@@ -91,5 +91,7 @@ namespace StarterAssets
                 pickup.TryCollect(inventory);
             }
         }
+
+        
     }
 }
