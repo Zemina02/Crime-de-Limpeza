@@ -1,11 +1,10 @@
-
 using UnityEngine;
 
 namespace StarterAssets
 {
     public class InventoryItem : MonoBehaviour
     {
-        [SerializeField] private ItemData itemData;
+        [SerializeField] public ItemData itemData;
         [SerializeField, Min(1)] private int quantity = 1;
 
         public ItemData ItemData => itemData;
@@ -16,10 +15,9 @@ namespace StarterAssets
             if (inventory == null || itemData == null)
                 return false;
 
-            if (!inventory.AddItem(itemData, quantity))
+            if (!inventory.AddItem(itemData, quantity, gameObject))
                 return false;
 
-            gameObject.SetActive(false);
             return true;
         }
     }
