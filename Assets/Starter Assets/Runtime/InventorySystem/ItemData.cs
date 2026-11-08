@@ -7,7 +7,7 @@ public class ItemData : ScriptableObject
     public string itemId;
     public string itemName;
     public Sprite icon;
-    public GameObject prefab;
+    public GameObject heldPrefab;
     public bool canBeEquipped = true;
     public int maxStack = 1;
     public ItemAction action;

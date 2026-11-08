@@ -77,15 +77,6 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
-                },
-                {
-                    "name": "Drop",
-                    "type": "Value",
-                    "id": "230239bc-e0f1-49ad-81a0-668c6d783f19",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": true
                 }
             ],
             "bindings": [
@@ -262,17 +253,6 @@
                     "processors": "",
                     "groups": ";KeyboardMouse",
                     "action": "Slot1",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "a443b6cb-4c39-4ec3-a1a5-0bb172d81f5a",
-                    "path": "<Keyboard>/g",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";KeyboardMouse",
-                    "action": "Drop",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

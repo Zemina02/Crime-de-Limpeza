@@ -185,15 +185,30 @@ namespace StarterAssets
 			// if there is no input, set the target speed to 0
 			if (_input.move == Vector2.zero) targetSpeed = 0.0f;
 
-			// Check movement directions
-			bool movingForwardBackward = Mathf.Abs(_input.move.y) > 0.01f;
-			bool movingSideways = Mathf.Abs(_input.move.x) > 0.01f;
+			switch (_input.move.y)
+			{
 
-			animator.SetBool("isMoving", movingForwardBackward);
-			animator.SetBool("isWalkingsideways", movingSideways);
+				case var _ when _input.move.y > 0.0f:
+					animator.SetBool("isMoving", true);
+					animator.SetFloat("BackwardsWalkSpeed", _input.move.y);
+					//animator.SetBool("isWalkingBack", false);
 
-			animator.SetFloat("BackwardsWalkSpeed", _input.move.y);
-			animator.SetFloat("sidewalk", _input.move.x);
+					break;
+				case var _ when _input.move.y < 0.0f:
+					animator.SetBool("isMoving", true);
+					animator.SetFloat("BackwardsWalkSpeed", _input.move.y);
+
+					// animator.SetBool("isWalkingBack", true);
+
+					break;
+				default:
+					animator.SetBool("isMoving", false);
+					animator.SetFloat("BackwardsWalkSpeed", _input.move.y);
+					//animator.SetBool("isWalkingBack", false);
+
+					break;
+			}
+			//Debug.Log("move: " + _input.move);
 
 
 			// a reference to the players current horizontal velocity
