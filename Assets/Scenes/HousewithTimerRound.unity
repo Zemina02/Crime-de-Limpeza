@@ -45822,7 +45822,7 @@ GameObject:
   - component: {fileID: 606890936832876762}
   - component: {fileID: 3425246308146025489}
   - component: {fileID: 3425246308146025490}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Fridge_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45842,7 +45842,7 @@ GameObject:
   - component: {fileID: 615437641476367958}
   - component: {fileID: 3417825365979730589}
   - component: {fileID: 3417825365979730590}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45862,7 +45862,7 @@ GameObject:
   - component: {fileID: 615437641038573915}
   - component: {fileID: 3417825366550693266}
   - component: {fileID: 3417825366550693267}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_10 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45882,7 +45882,7 @@ GameObject:
   - component: {fileID: 615437641760913131}
   - component: {fileID: 3417825365123449378}
   - component: {fileID: 3417825365123449379}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_10 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45982,7 +45982,7 @@ GameObject:
   - component: {fileID: 3043114878991556846}
   - component: {fileID: 999701888191403044}
   - component: {fileID: 3043114878991556847}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Closet_02_Door_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46001,7 +46001,7 @@ GameObject:
   - component: {fileID: 3043114877895742463}
   - component: {fileID: 999701889178036021}
   - component: {fileID: 3043114877895742464}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Closet_02_Door_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46669,7 +46669,7 @@ GameObject:
   - component: {fileID: 2067403481905258480}
   - component: {fileID: 4275063706872621882}
   - component: {fileID: 4275063706872621883}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Closet_02_Door_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46688,7 +46688,7 @@ GameObject:
   - component: {fileID: 2067403480876690657}
   - component: {fileID: 4275063708060702763}
   - component: {fileID: 4275063708060702764}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Closet_02_Door_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47041,7 +47041,7 @@ GameObject:
   - component: {fileID: 1773579274658150197}
   - component: {fileID: 4573954893889307647}
   - component: {fileID: 4573954893889307648}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Toilet_03 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50045,7 +50045,7 @@ GameObject:
   - component: {fileID: 6275040620976381469}
   - component: {fileID: 8138456955667704536}
   - component: {fileID: 8138456955667704537}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_01 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50065,7 +50065,7 @@ GameObject:
   - component: {fileID: 6275040621902910031}
   - component: {fileID: 8138456954650207878}
   - component: {fileID: 8138456954650207879}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_01 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50085,7 +50085,7 @@ GameObject:
   - component: {fileID: 6275040621338393777}
   - component: {fileID: 8138456955159414908}
   - component: {fileID: 8138456955159414909}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51983,7 +51983,7 @@ GameObject:
   - component: {fileID: 8606975053770619692}
   - component: {fileID: 8606975053770619693}
   - component: {fileID: 8606975053770619694}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Closet_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52003,7 +52003,7 @@ GameObject:
   - component: {fileID: 8606975054765656125}
   - component: {fileID: 8606975054765656126}
   - component: {fileID: 8606975054765656127}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Closet_02 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -74,7 +74,7 @@ namespace StarterAssets
                 {
                     TryCollectItem(hit);
                 }
-                else if (hitLayer == LayerMask.NameToLayer("Item"))
+                else
                 {
                     InteractWithMap(hit);
                 }
