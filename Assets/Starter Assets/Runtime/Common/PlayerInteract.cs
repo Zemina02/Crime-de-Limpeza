@@ -41,6 +41,13 @@ namespace StarterAssets
                 {
                     lid.ToggleLid();
                 }
+                CrateOpen crate =
+                    hit.collider.GetComponentInParent<CrateOpen>();
+
+                if (crate != null)
+                {
+                    crate.ToggleCrate();
+                }
             }
         }
         public void HandleInteract()
@@ -67,7 +74,7 @@ namespace StarterAssets
                 {
                     TryCollectItem(hit);
                 }
-                else if (hitLayer == LayerMask.NameToLayer("Item"))
+                else
                 {
                     InteractWithMap(hit);
                 }
