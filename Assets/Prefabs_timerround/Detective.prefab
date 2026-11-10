@@ -776,6 +776,7 @@ GameObject:
   - component: {fileID: 6368728277935474684}
   - component: {fileID: 6800582463033774706}
   - component: {fileID: 6659719158790407324}
+  - component: {fileID: 8179841746580803354}
   m_Layer: 7
   m_Name: Detective
   m_TagString: Detective
@@ -1083,6 +1084,24 @@ MonoBehaviour:
   flashlight: {fileID: 3304017409901749066}
   startOn: 0
   controllerToCheck: {fileID: 7403772836488944882}
+--- !u!114 &8179841746580803354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1978508137314639752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 286288ce64fa30e45b828cf53e2b5ebb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.StarterAssets::StarterAssets.PlayerInventory
+  slotCount: 2
+  slots: []
+  itemHolder: {fileID: 0}
+  startingItem: {fileID: 11400000, guid: f351a12b49215534b8e2694581a47d48, type: 2}
+  playerInteraction: {fileID: 0}
+  quickbarSlotUI: {fileID: 0}
 --- !u!1 &2077400503938547346
 GameObject:
   m_ObjectHideFlags: 0

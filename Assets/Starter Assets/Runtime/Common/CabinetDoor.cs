@@ -11,7 +11,14 @@ public class CabinetDoor : MonoBehaviour
     {
         open = !open;
 
-        door1.SetActive(!open);
-        door2.SetActive(!open);
+        if (door1 != null)
+        {
+            door1.SetActive(!open);
+        }
+
+        if (door2 != null)
+        {
+            door2.SetActive(!open);
+        }
     }
 }
