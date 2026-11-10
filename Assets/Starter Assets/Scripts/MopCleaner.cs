@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 /// <summary>
@@ -89,7 +88,6 @@ public class BroomCleaner : MonoBehaviour
         }
     }
 }
-
 /*using UnityEngine;
 
 /// <summary>

@@ -24,14 +24,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1999385350125968900}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0.09672919, y: -0, z: -0, w: 0.9953107}
+  m_LocalPosition: {x: 0.00000011920929, y: 0.032, z: -1.691}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3476980709407418398}
   m_Father: {fileID: 285278958384238980}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 11.102, y: 0, z: 0}
 --- !u!1 &2373754541894807497
 GameObject:
   m_ObjectHideFlags: 0
@@ -57,7 +57,7 @@ Transform:
   m_GameObject: {fileID: 2373754541894807497}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.185, z: 0.679}
+  m_LocalPosition: {x: 0, y: -0.004, z: 1.957}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -216,7 +216,7 @@ MonoBehaviour:
   droneController: {fileID: 0}
   interactLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 584
   pickupRange: 2.5
   leaveRange: 20
   holdDistance: 2.5
