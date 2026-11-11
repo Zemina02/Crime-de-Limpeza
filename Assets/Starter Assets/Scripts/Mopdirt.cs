@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Põe este script no objeto da vassoura (junto do MopController e do MopCleaner).
+/// Põe este script no objeto da vassoura (junto do BroomController e do BroomCleaner).
 ///
 /// Equilíbrio entre limpar e sujar:
 ///  - Ao limpar sangue, a vassoura vai ficando suja.
