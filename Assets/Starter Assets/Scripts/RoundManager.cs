@@ -6,7 +6,9 @@ using StarterAssets;
 
 public enum RoundState
 {
+    WaitingForCleanupReady,
     CleanupPhase,
+    WaitingForDetectiveReady,
     DetectivePhase,
     RoundEnd
 }
@@ -27,6 +29,8 @@ public class RoundManager : MonoBehaviour
     public TMP_Text timerText;
     public GameObject winScreen;
     public TMP_Text winText;
+    public GameObject ReadyScreen;
+    public TMP_Text ReadyText;
 
     [Header("Timers")]
     public float cleanupTime = 90f;
@@ -47,19 +51,21 @@ public class RoundManager : MonoBehaviour
     void Start()
     {
         winScreen.SetActive(false);
-        StartCleanupPhase();
+        ReadyScreen.SetActive(false);
+
+        ShowCleanupReady();
     }
 
     void Update()
     {
-        if (currentState == RoundState.RoundEnd)
+        if (currentState == RoundState.RoundEnd ||
+            currentState == RoundState.WaitingForCleanupReady ||
+            currentState == RoundState.WaitingForDetectiveReady)
             return;
 
         timer -= Time.deltaTime;
-        timerText.text = Mathf.Ceil(timer).ToString();
+        timerText.text = Mathf.Ceil(Mathf.Max(timer, 0)).ToString();
 
-        // Troca Cleaner <-> Drone
-        // Apenas durante CleanupPhase
         if (currentState == RoundState.CleanupPhase &&
             Keyboard.current != null &&
             Keyboard.current.tabKey.wasPressedThisFrame)
@@ -70,12 +76,79 @@ public class RoundManager : MonoBehaviour
         if (timer <= 0)
         {
             if (currentState == RoundState.CleanupPhase)
-                StartDetectivePhase();
+                ShowDetectiveReady();
+
             else if (currentState == RoundState.DetectivePhase)
                 EndRound(false);
         }
     }
+    // ---------------- READY CHECK ----------------
 
+    void ShowCleanupReady()
+    {
+        currentState = RoundState.WaitingForCleanupReady;
+
+        timer = 0;
+
+        cleanupPlayer.SetActive(true);
+        dronePlayer.SetActive(true);
+        detectivePlayer.SetActive(false);
+
+        DisableMovement(cleanupPlayer);
+        DisableDroneMovement();
+        DisableMovement(detectivePlayer);
+
+        ReadyText.text = "Is the Cleanup Crew ready?";
+
+        ReadyScreen.SetActive(true);
+
+        // Allow the player to click the button
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+
+    void ShowDetectiveReady()
+    {
+        currentState = RoundState.WaitingForDetectiveReady;
+
+        timer = 0;
+
+        cleanupPlayer.SetActive(true);
+        dronePlayer.SetActive(true);
+        detectivePlayer.SetActive(true);
+
+        DisableMovement(cleanupPlayer);
+        DisableDroneMovement();
+        DisableMovement(detectivePlayer);
+
+        ReadyText.text = "Are the Detectives ready?";
+
+        ReadyScreen.SetActive(true);
+
+        // Allow the player to click the button
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+
+    // Called when the Ready button is pressed
+    public void OnReadyButtonPressed()
+    {
+        ReadyScreen.SetActive(false);
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        if (currentState == RoundState.WaitingForCleanupReady)
+        {
+            StartCleanupPhase();
+        }
+        else if (currentState == RoundState.WaitingForDetectiveReady)
+        {
+            StartDetectivePhase();
+        }
+    }
     // ---------------- CLEANUP PHASE ----------------
 
     public void StartCleanupPhase()
@@ -249,13 +322,16 @@ public class RoundManager : MonoBehaviour
     public void EndRound(bool detectiveWon)
     {
         if (currentState == RoundState.RoundEnd) return;
-        
+
         currentState = RoundState.RoundEnd;
 
         DisableMovement(cleanupPlayer);
         DisableDroneMovement();
         DisableMovement(detectivePlayer);
 
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        
         winScreen.SetActive(true);
 
         winText.text = detectiveWon
