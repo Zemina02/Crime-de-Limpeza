@@ -34764,6 +34764,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0b235d0d6b8eb64f832942b411e8f7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BroomWashStation
+  washPerSecond: 0.35
+  heightTolerance: 0.6
 --- !u!136 &523510316
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -35746,6 +35748,7 @@ MonoBehaviour:
   slot1: 0
   slot2: 0
   drop: 0
+  openMenu: 0
   analogMovement: 0
   cursorLocked: 1
   cursorInputForLook: 1
@@ -47373,6 +47376,7 @@ MonoBehaviour:
   slot1: 0
   slot2: 0
   drop: 0
+  openMenu: 0
   analogMovement: 0
   cursorLocked: 1
   cursorInputForLook: 1
@@ -48187,6 +48191,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1529f0213f6b18841b8a25256f3a677e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BroomDirt
+  broom: {fileID: 0}
+  cleaner: {fileID: 0}
+  dirt: 0
+  dirtPerStain: 0.06
+  passiveDryPerSecond: 0
+  smearThreshold: 0.5
+  smearInterval: {x: 1.2, y: 0.35}
+  smearSize: {x: 0.2, y: 0.45}
+  smearAlpha: {x: 0.35, y: 0.8}
+  smearScatter: 0.3
+  smearGraceSeconds: 2
+  minCleanEfficiency: 0.4
+  bristleRenderers: []
+  dirtyColor:
+    r: 0.35
+    g: 0.02
+    b: 0.02
+    a: 1
+  showBar: 1
 --- !u!114 &678405865
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60243,6 +60266,8 @@ MonoBehaviour:
   ReadyText: {fileID: 1413613092}
   cleanupTime: 70
   detectiveTime: 70
+  pauseMenu: {fileID: 1188304990}
+  controlsMenu: {fileID: 1375715973}
   currentState: 0
 --- !u!114 &869951862
 MonoBehaviour:
@@ -77167,6 +77192,11 @@ Transform:
   - {fileID: 403145159}
   m_Father: {fileID: 1393360580}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1188304990 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7084657346926623543, guid: cc631d3d28992d84a8dda9b94e29f786, type: 3}
+  m_PrefabInstance: {fileID: 1977272121847642924}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &1190263720
 Mesh:
   m_ObjectHideFlags: 0
@@ -86340,6 +86370,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1368420311}
   m_Mesh: {fileID: 4300000, guid: 670e9ab602834f049b0dac77d6a298d8, type: 3}
+--- !u!1 &1375715973 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3356671493093290990, guid: cc631d3d28992d84a8dda9b94e29f786, type: 3}
+  m_PrefabInstance: {fileID: 1977272121847642924}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1384500445
 GameObject:
   m_ObjectHideFlags: 0
@@ -132896,32 +132931,32 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3448178380594136548, guid: cc631d3d28992d84a8dda9b94e29f786, type: 3}
       propertyPath: m_fontSize
-      value: 18
-      objectReference: {fileID: 0}
-    - target: {fileID: 3768536678959093056, guid: cc631d3d28992d84a8dda9b94e29f786, type: 3}
-      propertyPath: m_CullTransparentMesh
-      value: 1
+      value: 72
       objectReference: {fileID: 0}
     - target: {fileID: 4431336230344067499, guid: cc631d3d28992d84a8dda9b94e29f786, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 869951861}
-    - target: {fileID: 4431336230344067499, guid: cc631d3d28992d84a8dda9b94e29f786, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4431336230344067499, guid: cc631d3d28992d84a8dda9b94e29f786, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnReadyButtonPressed
-      objectReference: {fileID: 0}
-    - target: {fileID: 4442097998442864628, guid: cc631d3d28992d84a8dda9b94e29f786, type: 3}
-      propertyPath: m_FillCenter
-      value: 1
-      objectReference: {fileID: 0}
+    - target: {fileID: 6024684208059993519, guid: cc631d3d28992d84a8dda9b94e29f786, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 869951861}
+    - target: {fileID: 6602977538054945118, guid: cc631d3d28992d84a8dda9b94e29f786, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 869951861}
     - target: {fileID: 7250980944970726581, guid: cc631d3d28992d84a8dda9b94e29f786, type: 3}
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 7444157322394920579, guid: cc631d3d28992d84a8dda9b94e29f786, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 869951861}
+    - target: {fileID: 7594511033108654622, guid: cc631d3d28992d84a8dda9b94e29f786, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 869951861}
     - target: {fileID: 8703902244023206878, guid: cc631d3d28992d84a8dda9b94e29f786, type: 3}
       propertyPath: m_SizeDelta.x
       value: 300
