@@ -143,7 +143,7 @@ public class RoundManager : MonoBehaviour
 
         EnableMovement(detectivePlayer);
 
-        SetCameraTarget(detectivePlayer, "PlayerCameraRoot");
+        SetCameraTarget(detectivePlayer, "detetivecameraroot");
     }
 
     // ---------------- NORMAL PLAYER CONTROL ----------------

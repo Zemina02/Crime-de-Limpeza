@@ -25,6 +25,9 @@ public class BloodStain : MonoBehaviour
     /// <summary>Até este instante (Time.time) a mancha não pode ser limpa.</summary>
     public float CleanableAfter;
 
+    /// <summary>True se um detetive já viu esta mancha.</summary>
+    public bool Discovered { get; private set; }
+
     private SpriteRenderer sr;
     private float baseAlpha = 1f;
     private float health = 1f;
@@ -46,6 +49,45 @@ public class BloodStain : MonoBehaviour
     private void OnDisable()
     {
         All.Remove(this);
+    }
+
+    /// <summary>
+    /// True se o ponto (no mundo) está por cima da parte VISÍVEL da mancha (usa a transparência
+    /// do sprite). 'leeway' é uma folga em metros à volta do ponto.
+    /// </summary>
+    public bool ContainsWorldPoint(Vector3 worldPoint, float leeway = 0.03f)
+    {
+        if (sr == null || sr.sprite == null) return false;
+
+        Texture2D tex = sr.sprite.texture;
+        Vector3 local = transform.InverseTransformPoint(worldPoint);
+
+        float scale = Mathf.Max(0.01f, transform.lossyScale.x);
+        float l = leeway / scale;
+
+        // O sprite ocupa 1x1 unidade no espaço local, centrado
+        return Visible(tex, local.x, local.y)
+            || (l > 0f && (Visible(tex, local.x + l, local.y) || Visible(tex, local.x - l, local.y) ||
+                           Visible(tex, local.x, local.y + l) || Visible(tex, local.x, local.y - l)));
+    }
+
+    private static bool Visible(Texture2D tex, float x, float y)
+    {
+        if (Mathf.Abs(x) > 0.5f || Mathf.Abs(y) > 0.5f) return false;
+        return tex.GetPixelBilinear(x + 0.5f, y + 0.5f).a >= 0.35f;
+    }
+
+    /// <summary>Marca a mancha como descoberta e muda-lhe a cor (mantém a opacidade).</summary>
+    public void MarkDiscovered(Color tint)
+    {
+        if (Discovered) return;
+        Discovered = true;
+
+        if (sr != null)
+        {
+            Color c = sr.color;
+            sr.color = new Color(tint.r, tint.g, tint.b, c.a);
+        }
     }
 
     /// <summary>Reduz a mancha. Quando chega a zero, desaparece.</summary>
@@ -90,6 +132,19 @@ public class BloodStain : MonoBehaviour
     // O valor é a fração de UMA mancha que foi limpa (0 a 1).
     public static event System.Action<float> OnCleaned;
 
+    // Disparado em qualquer limpeza (mesmo de manchas que não dão pontos).
+    // Usado pela vassoura para ficar suja.
+    public static event System.Action<float> OnCleanedAny;
+
+    /// <summary>False nas manchas deixadas pela vassoura suja (evita ganhar pontos a limpar o que se sujou).</summary>
+    public bool GivesPoints = true;
+
+    /// <summary>Até este instante (Time.time) a mancha não pode ser limpa.</summary>
+    public float CleanableAfter;
+
+    /// <summary>True se um detetive já viu esta mancha.</summary>
+    public bool Discovered { get; private set; }
+
     private SpriteRenderer sr;
     private float baseAlpha = 1f;
     private float health = 1f;
@@ -113,14 +168,29 @@ public class BloodStain : MonoBehaviour
         All.Remove(this);
     }
 
+    /// <summary>Marca a mancha como descoberta e muda-lhe a cor (mantém a opacidade).</summary>
+    public void MarkDiscovered(Color tint)
+    {
+        if (Discovered) return;
+        Discovered = true;
+
+        if (sr != null)
+        {
+            Color c = sr.color;
+            sr.color = new Color(tint.r, tint.g, tint.b, c.a);
+        }
+    }
+
     /// <summary>Reduz a mancha. Quando chega a zero, desaparece.</summary>
     public void Clean(float amount)
     {
         if (health <= 0f) return;
+        if (Time.time < CleanableAfter) return;
 
         float cleaned = Mathf.Min(amount, health);
         health -= amount;
-        OnCleaned?.Invoke(cleaned);
+        OnCleanedAny?.Invoke(cleaned);
+        if (GivesPoints) OnCleaned?.Invoke(cleaned);
 
         if (health <= 0f)
         {
@@ -137,6 +207,7 @@ public class BloodStain : MonoBehaviour
     }
 }*/
 
+<<<<<<< Updated upstream
 /*using System.Collections.Generic;
 using UnityEngine;
 
@@ -194,3 +265,7 @@ public class BloodStain : MonoBehaviour
     }
 }
 */
+=======
+
+
+>>>>>>> Stashed changes
