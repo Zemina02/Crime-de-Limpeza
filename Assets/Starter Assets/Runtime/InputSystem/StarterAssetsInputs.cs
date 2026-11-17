@@ -18,6 +18,7 @@ namespace StarterAssets
 		public bool slot1;
 		public bool slot2;
 		public bool drop;
+		public bool openMenu;
 
 		[Header("Movement Settings")]
 		public bool analogMovement;
@@ -80,6 +81,10 @@ namespace StarterAssets
 			Slot2Input(value.isPressed);
 			// Debug.Log("Slot2: " + slot2);
 		}
+		public void OnOpenMenu(InputValue value)
+		{
+			openMenu = value.isPressed;
+		}
 #endif
 
 
@@ -134,6 +139,10 @@ namespace StarterAssets
 		private void SetCursorState(bool newState)
 		{
 			Cursor.lockState = newState ? CursorLockMode.Locked : CursorLockMode.None;
+		}
+		private void OpenMenuInput(bool newOpenMenuState)
+		{
+			openMenu = newOpenMenuState;
 		}
 	}
 	

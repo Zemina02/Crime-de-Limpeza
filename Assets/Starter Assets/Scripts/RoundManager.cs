@@ -3,12 +3,16 @@ using UnityEngine.InputSystem;
 using TMPro;
 using Unity.Cinemachine;
 using StarterAssets;
+using UnityEngine.SceneManagement;
 
 public enum RoundState
 {
+    WaitingForCleanupReady,
     CleanupPhase,
+    WaitingForDetectiveReady,
     DetectivePhase,
-    RoundEnd
+    RoundEnd,
+    Paused
 }
 
 public class RoundManager : MonoBehaviour
@@ -27,10 +31,18 @@ public class RoundManager : MonoBehaviour
     public TMP_Text timerText;
     public GameObject winScreen;
     public TMP_Text winText;
+    public GameObject ReadyScreen;
+    public TMP_Text ReadyText;
 
     [Header("Timers")]
     public float cleanupTime = 90f;
     public float detectiveTime = 90f;
+
+    [Header("Pause Menu")]
+    public GameObject pauseMenu;
+    public GameObject controlsMenu;
+
+    private RoundState previousState;
 
     private float timer;
     public RoundState currentState;
@@ -46,20 +58,46 @@ public class RoundManager : MonoBehaviour
 
     void Start()
     {
+        Time.timeScale = 1f;
+
+        pauseMenu.SetActive(false);
+        controlsMenu.SetActive(false);
+        
         winScreen.SetActive(false);
-        StartCleanupPhase();
+        ReadyScreen.SetActive(false);
+
+        ShowCleanupReady();
     }
 
     void Update()
     {
-        if (currentState == RoundState.RoundEnd)
+        // Detect ESC during gameplay
+        if (Keyboard.current != null &&
+            Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            if (currentState == RoundState.CleanupPhase ||
+                currentState == RoundState.DetectivePhase)
+            {
+                PauseGame();
+            }
+            else if (currentState == RoundState.Paused)
+            {
+                // ESC closes controls or resumes the game
+                if (controlsMenu.activeSelf)
+                    HideControls();
+                else
+                    ResumeGame();
+            }
+        }
+        if (currentState == RoundState.RoundEnd ||
+            currentState == RoundState.WaitingForCleanupReady ||
+            currentState == RoundState.Paused ||
+            currentState == RoundState.WaitingForDetectiveReady)
             return;
 
         timer -= Time.deltaTime;
-        timerText.text = Mathf.Ceil(timer).ToString();
+        timerText.text = Mathf.Ceil(Mathf.Max(timer, 0)).ToString();
 
-        // Troca Cleaner <-> Drone
-        // Apenas durante CleanupPhase
         if (currentState == RoundState.CleanupPhase &&
             Keyboard.current != null &&
             Keyboard.current.tabKey.wasPressedThisFrame)
@@ -70,12 +108,79 @@ public class RoundManager : MonoBehaviour
         if (timer <= 0)
         {
             if (currentState == RoundState.CleanupPhase)
-                StartDetectivePhase();
+                ShowDetectiveReady();
+
             else if (currentState == RoundState.DetectivePhase)
                 EndRound(false);
         }
     }
+    // ---------------- READY CHECK ----------------
 
+    void ShowCleanupReady()
+    {
+        currentState = RoundState.WaitingForCleanupReady;
+
+        timer = 0;
+
+        cleanupPlayer.SetActive(true);
+        dronePlayer.SetActive(true);
+        detectivePlayer.SetActive(false);
+
+        DisableMovement(cleanupPlayer);
+        DisableDroneMovement();
+        DisableMovement(detectivePlayer);
+
+        ReadyText.text = "Is the Cleanup Crew ready?";
+
+        ReadyScreen.SetActive(true);
+
+        // Allow the player to click the button
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+
+    void ShowDetectiveReady()
+    {
+        currentState = RoundState.WaitingForDetectiveReady;
+
+        timer = 0;
+
+        cleanupPlayer.SetActive(true);
+        dronePlayer.SetActive(true);
+        detectivePlayer.SetActive(true);
+
+        DisableMovement(cleanupPlayer);
+        DisableDroneMovement();
+        DisableMovement(detectivePlayer);
+
+        ReadyText.text = "Are the Detectives ready?";
+
+        ReadyScreen.SetActive(true);
+
+        // Allow the player to click the button
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+
+    // Called when the Ready button is pressed
+    public void OnReadyButtonPressed()
+    {
+        ReadyScreen.SetActive(false);
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        if (currentState == RoundState.WaitingForCleanupReady)
+        {
+            StartCleanupPhase();
+        }
+        else if (currentState == RoundState.WaitingForDetectiveReady)
+        {
+            StartDetectivePhase();
+        }
+    }
     // ---------------- CLEANUP PHASE ----------------
 
     public void StartCleanupPhase()
@@ -249,19 +354,112 @@ public class RoundManager : MonoBehaviour
     public void EndRound(bool detectiveWon)
     {
         if (currentState == RoundState.RoundEnd) return;
-        
+
         currentState = RoundState.RoundEnd;
 
         DisableMovement(cleanupPlayer);
         DisableDroneMovement();
         DisableMovement(detectivePlayer);
 
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        
         winScreen.SetActive(true);
 
         winText.text = detectiveWon
             ? "Detetive venceu!"
             : "Cleanup Crew venceu!";
     }
+
+
+// ---------------- PAUSE MENU ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+public void PauseGame()
+{
+    // Only pause during active gameplay
+    if (currentState != RoundState.CleanupPhase &&
+        currentState != RoundState.DetectivePhase)
+        return;
+
+    // Remember the current round phase
+    previousState = currentState;
+
+    currentState = RoundState.Paused;
+
+    // Disable all player movement
+    DisableMovement(cleanupPlayer);
+    DisableDroneMovement();
+    DisableMovement(detectivePlayer);
+
+    // Show pause menu
+    pauseMenu.SetActive(true);
+    controlsMenu.SetActive(false);
+
+    // Show mouse cursor
+    Cursor.lockState = CursorLockMode.None;
+    Cursor.visible = true;
+
+    // Freeze physics and time-based gameplay
+    Time.timeScale = 0f;
+}
+
+public void ResumeGame()
+{
+    if (currentState != RoundState.Paused)
+        return;
+
+    // Restore normal time
+    Time.timeScale = 1f;
+
+    // Hide menus
+    pauseMenu.SetActive(false);
+    controlsMenu.SetActive(false);
+
+    // Restore previous phase
+    currentState = previousState;
+
+    if (currentState == RoundState.CleanupPhase)
+    {
+        // Restore whichever character was being controlled
+        if (controllingDrone)
+        {
+            EnableDroneMovement();
+        }
+        else
+        {
+            EnableMovement(cleanupPlayer);
+        }
+    }
+    else if (currentState == RoundState.DetectivePhase)
+    {
+        EnableMovement(detectivePlayer);
+    }
+
+    // Lock cursor again
+    Cursor.lockState = CursorLockMode.Locked;
+    Cursor.visible = false;
+}
+
+public void ShowControls()
+{
+    pauseMenu.SetActive(false);
+    controlsMenu.SetActive(true);
+}
+
+public void HideControls()
+{
+    controlsMenu.SetActive(false);
+    pauseMenu.SetActive(true);
+}
+
+public void ExitToMainMenu()
+{
+    // Always restore time before changing scenes
+    Time.timeScale = 1f;
+
+    SceneManager.LoadScene("MainMenu");
+}
+
 }
 
 /*
