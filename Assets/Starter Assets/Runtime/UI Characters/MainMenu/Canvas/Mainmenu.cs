@@ -109,12 +109,12 @@ public class MainMenuManager : MonoBehaviour
 
     public void LoadMap1()
     {
-        SceneManager.LoadScene("House_final");
+        SceneManager.LoadScene("House");
     }
 
     public void LoadMap2()
     {
-        SceneManager.LoadScene("House_Backyard");
+        SceneManager.LoadScene("House_Backyard_final");
     }
 
     public void QuitGame()
