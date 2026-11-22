@@ -15921,6 +15921,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 1419179908}
   door2: {fileID: 701883235}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!64 &112896818
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -16585,6 +16594,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 42774647}
   door2: {fileID: 1743569211}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!64 &121012705
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -69919,6 +69937,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 1147390590}
   door2: {fileID: 1239395803}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!1 &325824006
 GameObject:
   m_ObjectHideFlags: 0
@@ -71642,6 +71669,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 149010990}
   door2: {fileID: 149010990}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!1 &361012642
 GameObject:
   m_ObjectHideFlags: 0
@@ -73724,6 +73760,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 1081459923}
   door2: {fileID: 2004255775}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!43 &407166331
 Mesh:
   m_ObjectHideFlags: 0
@@ -74521,6 +74566,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::ToiletLid
   rotationSpeed: 120
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!64 &440659046
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -74982,6 +75029,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 1986705827}
   door2: {fileID: 26661582}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!64 &448859643
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -77444,6 +77500,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 1940280349}
   door2: {fileID: 1940280349}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!1 &491007892
 GameObject:
   m_ObjectHideFlags: 0
@@ -89471,7 +89536,7 @@ Transform:
   m_GameObject: {fileID: 671281482}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 19.83, z: 49.4}
+  m_LocalPosition: {x: 0, y: 19.83, z: 48.16}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -155525,6 +155590,9 @@ MonoBehaviour:
   cleanupScoreText: {fileID: 0}
   detectiveLabel: Detetives
   cleanupLabel: Cleanup Crew
+  detectiveWinText: Detetive venceu!
+  cleanupWinText: Cleanup Crew venceu!
+  drawText: Empate!
 --- !u!114 &869951861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -304254,6 +304322,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 608188104}
   door2: {fileID: 1048995575}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!43 &1086199758
 Mesh:
   m_ObjectHideFlags: 0
@@ -304546,6 +304623,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 1390318026}
   door2: {fileID: 877144665}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!64 &1093548415
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -356128,6 +356214,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 564786944}
   door2: {fileID: 1187116106}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!64 &1193607347
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -369615,6 +369710,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 1095984103}
   door2: {fileID: 1649896911}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!64 &1440797676
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -370984,6 +371088,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 2136969095}
   door2: {fileID: 756329440}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!1 &1466394842
 GameObject:
   m_ObjectHideFlags: 0
@@ -371983,6 +372096,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 112017080}
   door2: {fileID: 112017080}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!1 &1504046667
 GameObject:
   m_ObjectHideFlags: 0
@@ -372145,6 +372267,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 277365310}
   door2: {fileID: 61809494}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!43 &1513922335
 Mesh:
   m_ObjectHideFlags: 0
@@ -590533,7 +590664,7 @@ GameObject:
   - component: {fileID: 3114586227493281116}
   - component: {fileID: 2060080416429216505}
   - component: {fileID: 4283511968541730355}
-  - component: {fileID: 8382057704562335358}
+  - component: {fileID: 4283511968541730356}
   m_Layer: 0
   m_Name: SM_Swings_03
   m_TagString: Untagged
@@ -592689,6 +592820,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 6808452877898801918}
   door2: {fileID: 9151436208797670507}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!33 &3417825365804828971
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -592733,6 +592873,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 6808452876511684148}
   door2: {fileID: 9151436207377062049}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!1 &3418697306575834466
 GameObject:
   m_ObjectHideFlags: 0
@@ -592795,6 +592944,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 4603298270077078081}
   door2: {fileID: 6026717266184219754}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!23 &3452849909774072777
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -593265,6 +593423,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 4095921862269605714}
   door2: {fileID: 4095921862269605714}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!33 &3702221124490824030
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -594322,6 +594489,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 1580744534284265258}
   door2: {fileID: 1580744534284265258}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!1 &4195449330987490632
 GameObject:
   m_ObjectHideFlags: 0
@@ -594575,6 +594751,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &4283511968541730356
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2338189544119060454}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4470348044247072144, guid: 31abe05d6c627b0448365beaec7697cc, type: 3}
 --- !u!64 &4288069456446232083
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -594732,6 +594930,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 3406741588019295848}
   door2: {fileID: 3406741588019295848}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!1 &4326891463268106421
 GameObject:
   m_ObjectHideFlags: 0
@@ -597312,27 +597519,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1881563264}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &6020623892284994137
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8234899739550489522}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.0992393, y: 2.0360844, z: 2.445681}
-  m_Center: {x: -0.03512764, y: 1.0089937, z: 0.0000011920929}
 --- !u!1 &6026717266184219754
 GameObject:
   m_ObjectHideFlags: 0
@@ -599101,6 +599287,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 2870872984906373448}
   door2: {fileID: 1251111863433635414}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!1 &7082774801119079029
 GameObject:
   m_ObjectHideFlags: 0
@@ -600333,6 +600528,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 3075904410752639046}
   door2: {fileID: 2027880539894505304}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!33 &7940467728368154118
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -600805,6 +601009,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 3824367783510265031}
   door2: {fileID: 8155851765159680782}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!33 &8138456955566557492
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -600849,6 +601062,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 3824367784934201620}
   door2: {fileID: 8155851766969487069}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!4 &8147515585474109974
 Transform:
   m_ObjectHideFlags: 0
@@ -600960,8 +601182,8 @@ GameObject:
   - component: {fileID: 8720073897748021512}
   - component: {fileID: 5668966053462560429}
   - component: {fileID: 7586526735801432679}
-  - component: {fileID: 6020623892284994137}
   - component: {fileID: 2923415029921736989}
+  - component: {fileID: 8720073897748021513}
   m_Layer: 0
   m_Name: SM_Alcove_01
   m_TagString: Untagged
@@ -600980,13 +601202,8 @@ GameObject:
   - component: {fileID: 8757423819451414186}
   - component: {fileID: 5631545750719379727}
   - component: {fileID: 7621131034161958341}
-  - component: {fileID: 9079863701339591033}
-  - component: {fileID: 9079863701339590982}
-  - component: {fileID: 9079863701339590983}
-  - component: {fileID: 9079863701339590980}
-  - component: {fileID: 9079863701339590981}
-  - component: {fileID: 9079863701339590978}
   - component: {fileID: 9079863701339590979}
+  - component: {fileID: 9079863701339591034}
   m_Layer: 0
   m_Name: SM_Playground_02
   m_TagString: Untagged
@@ -601286,27 +601503,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1783801050688455236}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &8382057704562335358
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2338189544119060454}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 3.0670362, y: 2.5263565, z: 1.2077563}
-  m_Center: {x: 0, y: 1.2631835, z: 0.0000012218952}
 --- !u!23 &8392198492420614179
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -601776,6 +601972,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 144255568}
   m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
+--- !u!64 &8720073897748021513
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8234899739550489522}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -1746623698574543475, guid: 0a1bf957c3fed784d9d4fea3de9f14b6, type: 3}
 --- !u!4 &8757423819451414186
 Transform:
   m_ObjectHideFlags: 0
@@ -602038,6 +602256,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.StarterAssets::CabinetDoor
   door1: {fileID: 5088370468928313921}
   door2: {fileID: 5088370468928313921}
+  mode: 0
+  door1OpenEuler: {x: 0, y: -100, z: 0}
+  door1OpenOffset: {x: 0, y: 0, z: 0}
+  door2OpenEuler: {x: 0, y: 100, z: 0}
+  door2OpenOffset: {x: 0, y: 0, z: 0}
+  rotationSpeed: 120
+  slideSpeed: 0.6
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!23 &9004525514017508295
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -602100,6 +602327,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::ToiletLid
   rotationSpeed: 120
+  blockWhenObstructed: 1
+  tolerance: 0.004
 --- !u!64 &9004525514017508297
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -602536,27 +602765,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 35aff7f9767a6ee429d8bdf31328705f, type: 3}
---- !u!65 &9079863701339590978
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8269539361381575696}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.44601822, y: 1.9229718, z: 0.6235447}
-  m_Center: {x: 0.70358086, y: 1.5401926, z: 1.769238}
 --- !u!65 &9079863701339590979
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -602578,8 +602786,8 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.95446014, y: 0.9004307, z: 0.045877457}
   m_Center: {x: 0.704792, y: 2.5006244, z: -2.305614}
---- !u!65 &9079863701339590980
-BoxCollider:
+--- !u!64 &9079863701339591034
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -602596,93 +602804,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.3719487, y: 1.8568486, z: 0.87844276}
-  m_Center: {x: 0.735554, y: 0.92521137, z: 0.3754506}
---- !u!65 &9079863701339590981
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8269539361381575696}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.4769406, y: 1.3057126, z: 0.63681793}
-  m_Center: {x: -1.183058, y: 0.64964336, z: 0.35582304}
---- !u!65 &9079863701339590982
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8269539361381575696}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.2100525, y: 2.5024853, z: 0.13081789}
-  m_Center: {x: 0.7136307, y: 1.2480297, z: 2.724613}
---- !u!65 &9079863701339590983
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8269539361381575696}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.7685547, y: 2.492235, z: 1.1783524}
-  m_Center: {x: 0.7224159, y: 1.2429045, z: -1.5062642}
---- !u!65 &9079863701339591033
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8269539361381575696}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.90882874, y: 3.239631, z: 0.9243641}
-  m_Center: {x: 0.28243256, y: 1.6166025, z: 0.37627268}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2579567850556360129, guid: 5d3ea55ed58ec6641a21066ef8059fe7, type: 3}
 --- !u!4 &9124355417647574715
 Transform:
   m_ObjectHideFlags: 0
