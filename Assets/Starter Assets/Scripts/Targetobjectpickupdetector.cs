@@ -64,30 +64,37 @@ public class TargetObjectPickupDetector : MonoBehaviour
 
     private IEnumerator SettleAfterSpawn()
     {
-        yield return null; // espera que o Dismebrar tenha posicionado a peça
+        yield return null; // espera que o Dismebrar (e o LimbRagdoll) tenham posicionado e construído a peça
 
-        Rigidbody rb = GetComponentInChildren<Rigidbody>();
+        Rigidbody[] rbs = GetComponentsInChildren<Rigidbody>();
 
-        if (rb != null && !rb.isKinematic)
-            rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+        foreach (Rigidbody r in rbs)
+            if (r != null && !r.isKinematic)
+                r.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
 
         LiftAboveFloor();
-        Vector3 safePos = transform.position;
+
+        // Usa o CENTRO da peça (e não a raiz): nas peças articuladas o Rigidbody está noutro objeto
+        Vector3 safeCenter = GetCenter();
 
         float t = 0f;
         while (t < watchSeconds)
         {
             t += Time.deltaTime;
 
-            if (transform.position.y < safePos.y - maxFallDistance)
+            Vector3 c = GetCenter();
+            if (c.y < safeCenter.y - maxFallDistance)
             {
                 // Atravessou o chão: volta para cima
-                transform.position = safePos + Vector3.up * 0.1f;
-                if (rb != null && !rb.isKinematic)
+                transform.position += Vector3.up * (safeCenter.y - c.y + 0.1f);
+
+                foreach (Rigidbody r in rbs)
                 {
-                    rb.linearVelocity = Vector3.zero;
-                    rb.angularVelocity = Vector3.zero;
+                    if (r == null || r.isKinematic) continue;
+                    r.linearVelocity = Vector3.zero;
+                    r.angularVelocity = Vector3.zero;
                 }
+
                 Physics.SyncTransforms();
             }
 
@@ -152,6 +159,7 @@ public class TargetObjectPickupDetector : MonoBehaviour
         return has;
     }
 }
+
 
 /*using System.Collections;
 using System.Collections.Generic;

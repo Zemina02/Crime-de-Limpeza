@@ -1,13 +1,73 @@
+
 using UnityEngine;
 
 /// <summary>
-/// Verifica se um objeto que se move (tampa, porta, gaveta) ia atravessar um corpo com física
-/// (partes do corpo, balde, etc.), testando a pose seguinte ANTES de se mover.
+/// Testes de sobreposição com a FORMA REAL dos colliders, por consultas à física (Overlap...).
+/// Funcionam com Mesh Collider SEM Convex (portas, tampas, móveis): o Mesh pode ser o objeto
+/// que é consultado. Só a forma que é "encolhida" tem de ser Box, Sphere ou Capsule (as peças
+/// do corpo são).
+/// </summary>
+public static class ShapeQuery
+{
+    private static readonly Vector3 One = Vector3.one;
+
+    /// <summary>
+    /// Devolve os colliders que se sobrepõem a 'c' com a forma de 'c' ENCOLHIDA em 'skin' metros
+    /// (assim, só sobreposições mais fundas do que 'skin' contam; encostar não conta).
+    /// Só funciona para Box, Sphere e Capsule; para outros tipos devolve 0.
+    /// </summary>
+    public static int OverlapShrunk(Collider c, float skin, Collider[] results)
+    {
+        Transform t = c.transform;
+        Vector3 s = t.lossyScale;
+        Vector3 abs = new Vector3(Mathf.Abs(s.x), Mathf.Abs(s.y), Mathf.Abs(s.z));
+
+        if (c is BoxCollider box)
+        {
+            Vector3 half = Vector3.Scale(box.size * 0.5f, abs) - One * skin;
+            half = Vector3.Max(half, One * 0.001f);
+            return Physics.OverlapBoxNonAlloc(t.TransformPoint(box.center), half, results, t.rotation,
+                                              ~0, QueryTriggerInteraction.Ignore);
+        }
+
+        if (c is SphereCollider sphere)
+        {
+            float r = Mathf.Max(0.001f, sphere.radius * Mathf.Max(abs.x, Mathf.Max(abs.y, abs.z)) - skin);
+            return Physics.OverlapSphereNonAlloc(t.TransformPoint(sphere.center), r, results,
+                                                 ~0, QueryTriggerInteraction.Ignore);
+        }
+
+        if (c is CapsuleCollider cap)
+        {
+            int dir = cap.direction; // 0 = X, 1 = Y, 2 = Z
+            Vector3 axisLocal = dir == 0 ? Vector3.right : dir == 1 ? Vector3.up : Vector3.forward;
+            float along = dir == 0 ? abs.x : dir == 1 ? abs.y : abs.z;
+            float across = dir == 0 ? Mathf.Max(abs.y, abs.z)
+                         : dir == 1 ? Mathf.Max(abs.x, abs.z)
+                                    : Mathf.Max(abs.x, abs.y);
+
+            float radius = cap.radius * across;
+            float height = Mathf.Max(cap.height * along, radius * 2f);
+
+            Vector3 center = t.TransformPoint(cap.center);
+            Vector3 half = t.TransformDirection(axisLocal).normalized * (height * 0.5f - radius);
+
+            return Physics.OverlapCapsuleNonAlloc(center + half, center - half, Mathf.Max(0.001f, radius - skin),
+                                                  results, ~0, QueryTriggerInteraction.Ignore);
+        }
+
+        return 0;
+    }
+}
+
+/// <summary>
+/// Verifica se um objeto que se move (tampa, porta, gaveta) está a sobrepor um corpo com física
+/// (partes do corpo, balde, etc.). Usa a malha REAL do objeto, mesmo sem Convex.
 /// </summary>
 public static class ObstructionCheck
 {
-    private static readonly Collider[] buffer = new Collider[64];
-    private static bool warnedMesh;
+    private static readonly Collider[] candidates = new Collider[64];
+    private static readonly Collider[] hits = new Collider[64];
 
     /// <summary>Raio de procura à volta do objeto (inclui o espaço que ele varre ao mover-se).</summary>
     public static float SearchRadius(Transform mover, Collider[] cols, float extra)
@@ -23,63 +83,42 @@ public static class ObstructionCheck
     }
 
     /// <summary>
-    /// Maior profundidade de penetração entre os colliders do objeto (na pose indicada) e
-    /// os corpos dinâmicos à volta. 0 = sem sobreposição.
+    /// True se algum corpo com física (peça, balde...) sobrepõe o objeto 'mover' mais do que 'tolerance'
+    /// metros, na pose ATUAL do objeto. Funciona com Mesh Collider sem Convex.
     /// </summary>
-    public static float MaxPenetration(Transform mover, Collider[] myColliders,
-                                       Vector3 worldPos, Quaternion worldRot, float searchRadius)
+    public static bool MoverOverlapsBodies(Transform mover, float searchRadius, float tolerance)
     {
-        int count = Physics.OverlapSphereNonAlloc(mover.position, searchRadius, buffer, ~0,
-                                                  QueryTriggerInteraction.Ignore);
-        if (count == 0) return 0f;
+        int n = Physics.OverlapSphereNonAlloc(mover.position, searchRadius, candidates, ~0,
+                                              QueryTriggerInteraction.Ignore);
 
-        Matrix4x4 proposed = Matrix4x4.TRS(worldPos, worldRot, mover.lossyScale);
-        Quaternion deltaRot = worldRot * Quaternion.Inverse(mover.rotation);
-        float max = 0f;
-
-        foreach (Collider mine in myColliders)
+        for (int i = 0; i < n; i++)
         {
-            if (mine == null || !mine.enabled || mine.isTrigger) continue;
+            Collider other = candidates[i];
 
-            if (mine is MeshCollider mc && !mc.convex)
+            if (other == null || !other.enabled || other.isTrigger) continue;
+            if (other.transform.IsChildOf(mover)) continue;
+
+            Rigidbody rb = other.attachedRigidbody;
+            if (rb == null || rb.isKinematic) continue; // só corpos com física
+
+            // A forma do corpo, encolhida, é testada contra a malha real do objeto
+            int m = ShapeQuery.OverlapShrunk(other, tolerance, hits);
+
+            for (int j = 0; j < m; j++)
             {
-                if (!warnedMesh)
-                {
-                    warnedMesh = true;
-                    Debug.LogWarning("ObstructionCheck: '" + mine.name + "' tem um Mesh Collider sem Convex. " +
-                                     "Usa um Box Collider (ou marca Convex) para detetar obstruções.");
-                }
-                continue;
-            }
-
-            Vector3 minePos = proposed.MultiplyPoint3x4(mover.InverseTransformPoint(mine.transform.position));
-            Quaternion mineRot = deltaRot * mine.transform.rotation;
-
-            for (int i = 0; i < count; i++)
-            {
-                Collider other = buffer[i];
-                if (other == null || other.isTrigger || !other.enabled) continue;
-                if (other.transform.IsChildOf(mover)) continue;
-
-                Rigidbody rb = other.attachedRigidbody;
-                if (rb == null || rb.isKinematic) continue; // só corpos com física
-
-                if (Physics.ComputePenetration(mine, minePos, mineRot,
-                                               other, other.transform.position, other.transform.rotation,
-                                               out Vector3 dir, out float dist))
-                {
-                    if (dist > max) max = dist;
-                }
+                if (hits[j] != null && hits[j].transform.IsChildOf(mover))
+                    return true;
             }
         }
 
-        return max;
+        return false;
     }
 }
 
 /// <summary>
 /// Move um objeto entre a pose fechada e a aberta (rotação e/ou deslize) e PÁRA quando há um
-/// corpo com física no caminho. Se o objeto já estiver sobreposto, deixa-o afastar-se.
+/// corpo com física no caminho. A pose seguinte é aplicada, testada com a malha real e, se houver
+/// sobreposição, desfeita no mesmo frame (nada chega a ser visto a atravessar).
 /// </summary>
 public class SafeMover
 {
@@ -123,29 +162,27 @@ public class SafeMover
         if ((nextPos - curPos).sqrMagnitude < 1e-10f && Quaternion.Angle(nextRot, curRot) < 0.001f)
             return;
 
-        if (check && cols.Length > 0)
-        {
-            WorldPose(nextPos, nextRot, out Vector3 nextWorldPos, out Quaternion nextWorldRot);
-            float next = ObstructionCheck.MaxPenetration(t, cols, nextWorldPos, nextWorldRot, searchRadius);
-
-            if (next > tolerance)
-            {
-                WorldPose(curPos, curRot, out Vector3 curWorldPos, out Quaternion curWorldRot);
-                float cur = ObstructionCheck.MaxPenetration(t, cols, curWorldPos, curWorldRot, searchRadius);
-
-                // Bloqueia se o movimento mantém ou aumenta a sobreposição
-                if (next >= cur - 0.0005f) return;
-            }
-        }
-
+        // Aplica a pose seguinte
         t.localPosition = nextPos;
         t.localRotation = nextRot;
-    }
 
-    private void WorldPose(Vector3 localPos, Quaternion localRot, out Vector3 worldPos, out Quaternion worldRot)
-    {
-        Transform p = t.parent;
-        worldPos = p != null ? p.TransformPoint(localPos) : localPos;
-        worldRot = p != null ? p.rotation * localRot : localRot;
+        if (!check || cols.Length == 0) return;
+
+        Physics.SyncTransforms();
+        if (!ObstructionCheck.MoverOverlapsBodies(t, searchRadius, tolerance))
+            return; // caminho livre
+
+        // Há uma peça no caminho: desfaz o movimento
+        t.localPosition = curPos;
+        t.localRotation = curRot;
+        Physics.SyncTransforms();
+
+        // Se já estava sobreposta (presa de antes), deixa ABRIR para ela se libertar; fechar continua bloqueado
+        if (open && ObstructionCheck.MoverOverlapsBodies(t, searchRadius, tolerance))
+        {
+            t.localPosition = nextPos;
+            t.localRotation = nextRot;
+            Physics.SyncTransforms();
+        }
     }
 }

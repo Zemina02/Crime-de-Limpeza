@@ -1,5 +1,3 @@
-
-
 using UnityEngine;
 
 public class CabinetDoor : MonoBehaviour
@@ -27,7 +25,8 @@ public class CabinetDoor : MonoBehaviour
     public float slideSpeed = 0.6f;
 
     [Header("Colisões")]
-    [Tooltip("Impede fechar/mover a porta se houver uma parte do corpo (ou outro objeto com física) no caminho")]
+    [Tooltip("Impede fechar/mover a porta se houver uma parte do corpo (ou outro objeto com física) no caminho. " +
+             "Funciona com Mesh Collider sem Convex.")]
     public bool blockWhenObstructed = true;
     [Tooltip("Profundidade (em metros) de sobreposição a partir da qual a porta pára")]
     public float tolerance = 0.004f;
@@ -90,18 +89,19 @@ public class CabinetDoor : MonoBehaviour
     {
         if (door == null) return false;
 
-        // Liga a porta só para testar (no mesmo frame, antes da física) e volta a desligar se estiver bloqueada
+        // Liga a porta só para testar (no mesmo frame, antes da física) e volta a desligar
         bool wasActive = door.activeSelf;
         if (!wasActive) door.SetActive(true);
 
+        Physics.SyncTransforms();
+
         Collider[] cols = door.GetComponentsInChildren<Collider>();
         float radius = ObstructionCheck.SearchRadius(door.transform, cols, 0f);
-        float pen = ObstructionCheck.MaxPenetration(door.transform, cols,
-                                                    door.transform.position, door.transform.rotation, radius);
+        bool blocked = ObstructionCheck.MoverOverlapsBodies(door.transform, radius, tolerance);
 
         if (!wasActive) door.SetActive(false);
 
-        return pen > tolerance;
+        return blocked;
     }
 }
 

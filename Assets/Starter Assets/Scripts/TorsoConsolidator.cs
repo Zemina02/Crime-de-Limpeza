@@ -1,4 +1,6 @@
+
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -9,11 +11,13 @@ using UnityEngine;
 /// As partes soltas têm UM só Rigidbody e por isso estão bem.
 ///
 /// SOLUÇÃO: quando só sobra o tronco (todas as outras partes cortadas), este script junta o que
-/// resta do corpo num ÚNICO corpo rígido: apaga as joints e os Rigidbody dos ossos e põe um
-/// Rigidbody na raiz. Todos os colliders passam a fazer parte dele. Fica a comportar-se como
-/// as outras partes. Só acontece uma vez e só nesse momento; antes disso o corpo não é tocado.
+/// resta do corpo num ÚNICO corpo rígido: apaga as joints e os Rigidbody dos ossos e cria um
+/// objeto "BodyCore" NO CENTRO do corpo, com um só Rigidbody, para onde passam todos os filhos.
+/// (O Rigidbody tem de estar no centro: o PickItemsScript puxa a posição do Rigidbody para a mira,
+/// e se estivesse na raiz, longe do corpo, o corpo ficava afastado do centro do ecrã.)
 ///
-/// Para usar com o corpo + algumas partes ainda por cortar, baixa 'Parts When Alone'.
+/// Só acontece uma vez e só nesse momento; antes disso o corpo não é tocado.
+/// Para corpo + algumas partes por cortar, baixa 'Parts When Alone'.
 /// </summary>
 public class TorsoConsolidator : MonoBehaviour
 {
@@ -55,9 +59,9 @@ public class TorsoConsolidator : MonoBehaviour
 
     private IEnumerator Consolidate()
     {
-        if (GetComponent<Rigidbody>() != null)
+        if (transform.Find("BodyCore") != null || GetComponent<Rigidbody>() != null)
         {
-            if (debugLog) Debug.Log("TorsoConsolidator: a raiz já tem um Rigidbody, não faço nada.", this);
+            if (debugLog) Debug.Log("TorsoConsolidator: o corpo já está junto, não faço nada.", this);
             yield break;
         }
 
@@ -98,8 +102,35 @@ public class TorsoConsolidator : MonoBehaviour
             }
         }
 
-        // 3) Um só Rigidbody na raiz: todos os colliders passam a fazer parte dele
-        Rigidbody root = gameObject.AddComponent<Rigidbody>();
+        // 3) Centro do que resta do corpo (união dos colliders ativos)
+        Bounds bounds = default;
+        bool has = false;
+
+        foreach (Collider c in GetComponentsInChildren<Collider>(false))
+        {
+            if (!c.enabled || c.isTrigger) continue;
+
+            if (!has) { bounds = c.bounds; has = true; }
+            else bounds.Encapsulate(c.bounds);
+        }
+
+        Vector3 center = has ? bounds.center : transform.position;
+
+        // 4) BodyCore no centro, para onde passam todos os filhos (mantêm a posição no mundo)
+        GameObject coreGo = new GameObject("BodyCore");
+        Transform core = coreGo.transform;
+        core.SetParent(transform, false);
+        core.SetPositionAndRotation(center, transform.rotation);
+
+        var kids = new List<Transform>();
+        foreach (Transform t in transform)
+            if (t != core) kids.Add(t);
+
+        foreach (Transform t in kids)
+            t.SetParent(core, true);
+
+        // 5) Um só Rigidbody, no centro
+        Rigidbody root = coreGo.AddComponent<Rigidbody>();
         root.mass = mass;
         root.linearDamping = linearDamping;
         root.angularDamping = angularDamping;
@@ -107,10 +138,11 @@ public class TorsoConsolidator : MonoBehaviour
         root.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
 
         // Amortecimento, atrito, e anular a rotação ao largar (igual às outras partes)
-        if (GetComponent<PartRestSettings>() == null)
-            gameObject.AddComponent<PartRestSettings>();
+        if (coreGo.GetComponent<PartRestSettings>() == null)
+            coreGo.AddComponent<PartRestSettings>();
 
         if (debugLog)
-            Debug.Log("TorsoConsolidator: pronto. O corpo é agora um único Rigidbody (massa " + mass + " kg).", this);
+            Debug.Log("TorsoConsolidator: pronto. O corpo é agora um único Rigidbody em 'BodyCore' (massa " + mass +
+                      " kg, " + kids.Count + " filhos movidos).", this);
     }
 }

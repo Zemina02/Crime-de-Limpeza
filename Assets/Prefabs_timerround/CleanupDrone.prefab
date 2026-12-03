@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 1999385350125968900}
   serializedVersion: 2
   m_LocalRotation: {x: 0.09672919, y: -0, z: -0, w: 0.9953107}
-  m_LocalPosition: {x: 0.00000011920929, y: 0.032, z: -1.691}
+  m_LocalPosition: {x: 0, y: 0.198, z: -2.23}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -56,13 +56,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2373754541894807497}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.004, z: 1.957}
+  m_LocalRotation: {x: -0.09673179, y: 0, z: 0, w: 0.99531054}
+  m_LocalPosition: {x: 0, y: 0.108, z: 2.471}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6063871226753787697}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -11.102, y: 0, z: 0}
 --- !u!1 &2409298794663448062
 GameObject:
   m_ObjectHideFlags: 0
@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 2529516302938046904}
   - component: {fileID: 1236558196567486535}
   - component: {fileID: 2612466559773589007}
+  - component: {fileID: 4361964868227061399}
   m_Layer: 0
   m_Name: CleanupDrone
   m_TagString: Untagged
@@ -125,7 +126,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 4.85754, y: 0.706, z: 1.03886}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 285278958384238980}
@@ -223,6 +224,24 @@ MonoBehaviour:
   springStrength: 120
   damping: 15
   maxForce: 120
+--- !u!114 &4361964868227061399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2646705024458965602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18fdd64a8715d924483a0af4dccdf0f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DroneCameraCollider
+  cameraRoot: {fileID: 6063871226753787697}
+  minRadius: 0.01
+  autoRadiusFromNearClip: 1
+  nearClipMargin: 0
+  followMainCamera: 0
+  continuousDetection: 1
 --- !u!1 &8830495985887718606
 GameObject:
   m_ObjectHideFlags: 0
