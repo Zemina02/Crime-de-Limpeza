@@ -283,10 +283,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8680888342090503540}
+  - component: {fileID: 6044133284858284823}
   - component: {fileID: 7554441660361332825}
   - component: {fileID: 564390310304768388}
   - component: {fileID: 7371831521826041910}
-  - component: {fileID: 7198754706681409328}
   m_Layer: 5
   m_Name: Start
   m_TagString: Untagged
@@ -314,6 +314,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 250, y: 90}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6044133284858284823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1971412662519181891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ce4fade2383d7b48aed66550524d08a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButton
+  action: 0
 --- !u!222 &7554441660361332825
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -395,20 +408,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 564390310304768388}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
---- !u!114 &7198754706681409328
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1971412662519181891}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 962937332fa853c45aa246673094c701, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.StarterAssets::MenuButton
-  action: 0
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3514368352277640198
 GameObject:
   m_ObjectHideFlags: 0
@@ -419,9 +431,9 @@ GameObject:
   m_Component:
   - component: {fileID: 4982870343435328919}
   - component: {fileID: 5929175382902470099}
+  - component: {fileID: 1715939621336824898}
   - component: {fileID: 5477269661869388174}
   - component: {fileID: 4696346940038277555}
-  - component: {fileID: 8104114113343612933}
   m_Layer: 5
   m_Name: Controls
   m_TagString: Untagged
@@ -457,6 +469,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3514368352277640198}
   m_CullTransparentMesh: 1
+--- !u!114 &1715939621336824898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3514368352277640198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ce4fade2383d7b48aed66550524d08a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButton
+  action: 1
 --- !u!114 &5477269661869388174
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -531,19 +556,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &8104114113343612933
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3514368352277640198}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 962937332fa853c45aa246673094c701, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.StarterAssets::MenuButton
-  action: 1
 --- !u!1 &4458298766888547314
 GameObject:
   m_ObjectHideFlags: 0
@@ -804,10 +816,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3073208409531909099}
+  - component: {fileID: 8561410390119113008}
   - component: {fileID: 5204647759341294082}
   - component: {fileID: 6303176142756268945}
   - component: {fileID: 9038274541980248418}
-  - component: {fileID: 3374437634081053705}
   m_Layer: 5
   m_Name: Exit
   m_TagString: Untagged
@@ -835,6 +847,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 250, y: 90}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8561410390119113008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8238502235729406130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ce4fade2383d7b48aed66550524d08a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButton
+  action: 5
 --- !u!222 &5204647759341294082
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -917,16 +942,3 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &3374437634081053705
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8238502235729406130}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 962937332fa853c45aa246673094c701, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.StarterAssets::MenuButton
-  action: 5
