@@ -214,6 +214,11 @@ MonoBehaviour:
   timeInterpolationGui: 0
   gamePlayerPrefab: {fileID: 478388847405838110, guid: 957dd8fc7d0e73741afc82303044d8a9, type: 3}
   minPlayers: 1
+  maps:
+  - sceneName: House
+    displayName: House
+  - sceneName: House2
+    displayName: House2
 --- !u!114 &3230976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3202,7 +3207,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
   mainMenu: {fileID: 6173280909272376061, guid: 49ba947ac3c8f654b8dcac96819c367e, type: 3}
-  mapChoiceMenu: {fileID: 2984253105941033171, guid: e028e07052e113f4ca12031776c60de0, type: 3}
   howToPlayMenu: {fileID: 4932831195212649652, guid: a444c85b6563bf04c999d23e271ce93d, type: 3}
   joinMenu: {fileID: 2984253105941033171, guid: 54d06474b77a634468a5b4833909c692, type: 3}
   lobbyMenu: {fileID: 2984253105941033171, guid: 56c85298f5ccd314a9e2c9970d35dbcf, type: 3}

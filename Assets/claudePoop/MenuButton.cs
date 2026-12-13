@@ -3,15 +3,17 @@ using UnityEngine.UI;
 
 public class MenuButton : MonoBehaviour
 {
+    // Os valores antigos mantêm a ordem para não alterar os botões já configurados no Inspector.
     public enum ButtonAction
     {
-        OpenMapChoice,
+        OpenMapChoice, // já não é usada (a votação é no lobby)
         OpenHowToPlay,
         GoBack,
-        LoadMap1,
-        LoadMap2,
+        LoadMap1,      // já não é usada
+        LoadMap2,      // já não é usada
         QuitGame,
-        OpenJoin // nova: acrescentada no fim para não alterar os botões existentes
+        OpenJoin,
+        HostGame       // nova
     }
 
     public ButtonAction action;
@@ -37,13 +39,17 @@ public class MenuButton : MonoBehaviour
 
         switch (action)
         {
-            case ButtonAction.OpenMapChoice: manager.LoadMapChoice(); break;
             case ButtonAction.OpenHowToPlay: manager.LoadHowToPlay(); break;
             case ButtonAction.GoBack: manager.GoBack(); break;
-            case ButtonAction.LoadMap1: manager.LoadMap1(); break;
-            case ButtonAction.LoadMap2: manager.LoadMap2(); break;
             case ButtonAction.QuitGame: manager.QuitGame(); break;
             case ButtonAction.OpenJoin: manager.LoadJoinMenu(); break;
+            case ButtonAction.HostGame: manager.HostGame(); break;
+
+            case ButtonAction.OpenMapChoice:
+            case ButtonAction.LoadMap1:
+            case ButtonAction.LoadMap2:
+                Debug.LogWarning("Esta ação já não é usada: troca o botão para HostGame.");
+                break;
         }
     }
 }

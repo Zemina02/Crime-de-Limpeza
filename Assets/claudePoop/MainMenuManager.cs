@@ -5,7 +5,6 @@ public class MainMenuManager : MonoBehaviour
 {
     [Header("Menu Prefabs")]
     [SerializeField] private GameObject mainMenu;
-    [SerializeField] private GameObject mapChoiceMenu;
     [SerializeField] private GameObject howToPlayMenu;
     [SerializeField] private GameObject joinMenu;
     [SerializeField] private GameObject lobbyMenu;
@@ -69,18 +68,14 @@ public class MainMenuManager : MonoBehaviour
         menuHistory.Peek().SetActive(true);
     }
 
-    public void LoadMapChoice() => OpenMenu(mapChoiceMenu);
     public void LoadHowToPlay() => OpenMenu(howToPlayMenu);
     public void LoadJoinMenu() => OpenMenu(joinMenu);
     public void OpenLobby() => OpenMenu(lobbyMenu);
 
-    // Escolher um mapa cria o servidor e abre o lobby
-    public void LoadMap1() => HostMap("House");
-    public void LoadMap2() => HostMap("House_Backyard_final");
-
-    private void HostMap(string mapName)
+    // Cria o servidor e abre o lobby, onde se vota o mapa
+    public void HostGame()
     {
-        LobbyNetworkManager.Instance.CreateServer(mapName);
+        LobbyNetworkManager.Instance.CreateServer();
         OpenLobby();
     }
 

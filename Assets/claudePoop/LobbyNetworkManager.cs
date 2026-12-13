@@ -1,7 +1,15 @@
 using System;
+using System.Collections.Generic;
 using Mirror;
 using Mirror.Discovery;
 using UnityEngine;
+
+[Serializable]
+public class MapOption
+{
+    public string sceneName;   // nome da cena (tem de estar no Build Settings)
+    public string displayName; // nome mostrado no lobby
+}
 
 // Num GameObject próprio, na raiz da cena do menu (não dentro do Canvas).
 [RequireComponent(typeof(NetworkDiscovery))]
@@ -11,16 +19,25 @@ public class LobbyNetworkManager : NetworkManager
     [SerializeField] private GameObject gamePlayerPrefab; // o teu jogador
     [SerializeField] private int minPlayers = 1;
 
+    [Header("Mapas votáveis")]
+    [SerializeField] private MapOption[] maps;
+
     private string selectedMap;
     private bool gameStarted;
     private int nextPlayerNumber;
 
     public static LobbyNetworkManager Instance => (LobbyNetworkManager)singleton;
     public NetworkDiscovery Discovery => GetComponent<NetworkDiscovery>();
+    public IReadOnlyList<MapOption> Maps => maps;
 
-    public void CreateServer(string mapName)
+    public void CreateServer()
     {
-        selectedMap = mapName;
+        if (maps == null || maps.Length == 0)
+        {
+            Debug.LogError("LobbyNetworkManager: define pelo menos um mapa na lista 'Maps'.");
+            return;
+        }
+
         gameStarted = false;
         nextPlayerNumber = 0;
 
@@ -69,8 +86,31 @@ public class LobbyNetworkManager : NetworkManager
         if (!CanStart()) return;
 
         gameStarted = true;
+        selectedMap = PickMap();
         Discovery.StopDiscovery();
         ServerChangeScene(selectedMap); // os clientes mudam de cena automaticamente
+    }
+
+    // Conta os votos no servidor. Empate (ou ninguém votou) = sorteio entre os mais votados.
+    private string PickMap()
+    {
+        int[] counts = new int[maps.Length];
+
+        foreach (NetworkConnectionToClient conn in NetworkServer.connections.Values)
+        {
+            if (conn.identity != null && conn.identity.TryGetComponent(out LobbyPlayer player)
+                && player.vote >= 0 && player.vote < maps.Length)
+                counts[player.vote]++;
+        }
+
+        int best = 0;
+        foreach (int count in counts) best = Mathf.Max(best, count);
+
+        List<int> candidates = new List<int>();
+        for (int i = 0; i < counts.Length; i++)
+            if (counts[i] == best) candidates.Add(i);
+
+        return maps[candidates[UnityEngine.Random.Range(0, candidates.Count)]].sceneName;
     }
 
     public override void OnStartClient()
@@ -90,9 +130,7 @@ public class LobbyNetworkManager : NetworkManager
     public override void OnServerAddPlayer(NetworkConnectionToClient conn)
     {
         GameObject lobbyObject = Instantiate(playerPrefab);
-        LobbyPlayer player = lobbyObject.GetComponent<LobbyPlayer>();
-        player.number = ++nextPlayerNumber;
-        player.mapName = selectedMap;
+        lobbyObject.GetComponent<LobbyPlayer>().number = ++nextPlayerNumber;
         NetworkServer.AddPlayerForConnection(conn, lobbyObject);
     }
 
