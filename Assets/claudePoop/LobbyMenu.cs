@@ -7,18 +7,28 @@ using UnityEngine.UI;
 // Na raiz do prefab do lobby. O botão "Sair" é um MenuButton com a ação GoBack.
 public class LobbyMenu : MonoBehaviour
 {
-    [SerializeField] private TMP_Text playerListText;
+    [SerializeField] private TMP_Text DetectiveListText;
+    [SerializeField] private TMP_Text CleanTeamListText;
+
+    [SerializeField] private Button DetectiveTeamJoinButton;
+    [SerializeField] private Button CleanTeamJoinButton;
+
     [SerializeField] private Button readyButton;
     [SerializeField] private Button startButton;
     [Tooltip("Um botão por mapa, pela mesma ordem da lista 'Maps' do LobbyNetworkManager. Cada um com um TMP_Text filho.")]
     [SerializeField] private Button[] voteButtons;
 
-    private readonly StringBuilder text = new StringBuilder();
+    private readonly StringBuilder Cleancrewtext = new StringBuilder();
+    private readonly StringBuilder DetectiveText = new StringBuilder();
     private MainMenuManager menu;
 
     public void Initialize(MainMenuManager manager)
     {
         menu = manager;
+
+        DetectiveTeamJoinButton.onClick.AddListener(() => UpdateTeamButtons(0));
+        CleanTeamJoinButton.onClick.AddListener(() => UpdateTeamButtons(1));
+
         readyButton.onClick.AddListener(ToggleReady);
         startButton.onClick.AddListener(() => LobbyNetworkManager.Instance.StartGame());
 
@@ -47,14 +57,26 @@ public class LobbyMenu : MonoBehaviour
 
     private void UpdatePlayerList()
     {
-        text.Clear();
+        Cleancrewtext.Clear();
+        DetectiveText.Clear();
         foreach (LobbyPlayer player in LobbyPlayer.All)
         {
-            text.Append($"Jogador {player.number}")
+            var text = player.team == 0 ? DetectiveText : Cleancrewtext;
+            text.Append($"Jogador {player.playerName} (#{player.number})")
                 .Append(player.isLocalPlayer ? " (tu)" : "")
                 .AppendLine(player.ready ? " - pronto" : " - à espera");
         }
-        playerListText.text = text.ToString();
+        DetectiveListText.text = DetectiveText.ToString();
+        CleanTeamListText.text = Cleancrewtext.ToString();
+    }
+
+    private void UpdateTeamButtons(int team)
+    {
+        foreach (LobbyPlayer player in LobbyPlayer.All)
+        {
+            player.CmdSetTeam(team);
+            return;
+        }
     }
 
     private void UpdateVoteButtons()

@@ -72,13 +72,6 @@ public class MainMenuManager : MonoBehaviour
     public void LoadJoinMenu() => OpenMenu(joinMenu);
     public void OpenLobby() => OpenMenu(lobbyMenu);
 
-    // Cria o servidor e abre o lobby, onde se vota o mapa
-    public void HostGame()
-    {
-        LobbyNetworkManager.Instance.CreateServer();
-        OpenLobby();
-    }
-
     public void QuitGame()
     {
         Application.Quit();

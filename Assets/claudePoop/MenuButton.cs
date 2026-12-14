@@ -43,7 +43,6 @@ public class MenuButton : MonoBehaviour
             case ButtonAction.GoBack: manager.GoBack(); break;
             case ButtonAction.QuitGame: manager.QuitGame(); break;
             case ButtonAction.OpenJoin: manager.LoadJoinMenu(); break;
-            case ButtonAction.HostGame: manager.HostGame(); break;
 
             case ButtonAction.OpenMapChoice:
             case ButtonAction.LoadMap1:

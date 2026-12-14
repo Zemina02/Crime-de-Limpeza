@@ -8,9 +8,10 @@ using UnityEngine.UI;
 // Na raiz do prefab "Juntar". O botão "Voltar" é um MenuButton com a ação GoBack.
 public class JoinMenu : MonoBehaviour
 {
-    [SerializeField] private TMP_InputField addressInput;
+    [SerializeField] private TMP_InputField nameInput;
     [SerializeField] private Button searchButton;
-    [SerializeField] private Button connectButton;
+    [SerializeField] private Button hostButton;
+
     [SerializeField] private Transform serverList;      // com Vertical Layout Group
     [SerializeField] private Button serverButtonPrefab; // botão com TMP_Text, sem MenuButton
     [SerializeField] private TMP_Text statusText;
@@ -23,11 +24,8 @@ public class JoinMenu : MonoBehaviour
     {
         menu = manager;
         searchButton.onClick.AddListener(Search);
-        connectButton.onClick.AddListener(() =>
-        {
-            LobbyNetworkManager.Instance.JoinByAddress(addressInput.text);
-            BeginConnecting();
-        });
+        hostButton.onClick.AddListener(HostGame);
+
         LobbyNetworkManager.Instance.Discovery.OnServerFound.AddListener(OnServerFound);
         statusText.text = "";
     }
@@ -36,6 +34,21 @@ public class JoinMenu : MonoBehaviour
     {
         if (NetworkManager.singleton != null)
             LobbyNetworkManager.Instance.Discovery.OnServerFound.RemoveListener(OnServerFound);
+    }
+
+
+    //mais tarde pode ser util para guardar extra definiçoes graficas ou de controlo do jogador, como sensibilidade do rato, etc.
+    public void SavePlayerName()
+    {
+        string playerName = nameInput.text.Trim();
+
+        if (string.IsNullOrEmpty(playerName))
+            playerName = "Player";
+
+        PlayerPrefs.SetString("PlayerName", playerName);
+        PlayerPrefs.Save();
+
+        Debug.Log("Nome guardado: " + PlayerPrefs.GetString("PlayerName"));
     }
 
     private void Update()
@@ -55,6 +68,15 @@ public class JoinMenu : MonoBehaviour
         }
     }
 
+    public void HostGame()
+    {
+        SavePlayerName();
+
+        LobbyNetworkManager.Instance.CreateServer();
+
+        menu.OpenLobby();
+    }
+
     private void Search()
     {
         ClearServers();
@@ -70,6 +92,7 @@ public class JoinMenu : MonoBehaviour
         button.GetComponentInChildren<TMP_Text>().text = $"Servidor em {server.EndPoint.Address}";
         button.onClick.AddListener(() =>
         {
+            SavePlayerName();
             LobbyNetworkManager.Instance.JoinDiscovered(server.uri);
             BeginConnecting();
         });
@@ -88,7 +111,6 @@ public class JoinMenu : MonoBehaviour
     {
         connecting = value;
         searchButton.interactable = !value;
-        connectButton.interactable = !value;
     }
 
     private void ClearServers()

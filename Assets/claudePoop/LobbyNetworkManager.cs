@@ -46,13 +46,6 @@ public class LobbyNetworkManager : NetworkManager
         Discovery.AdvertiseServer();
     }
 
-    public void JoinByAddress(string address)
-    {
-        Discovery.StopDiscovery();
-        networkAddress = string.IsNullOrWhiteSpace(address) ? "localhost" : address.Trim();
-        StartClient();
-    }
-
     public void JoinDiscovered(Uri uri)
     {
         Discovery.StopDiscovery();
