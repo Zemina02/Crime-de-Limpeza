@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 namespace StarterAssets
@@ -16,10 +15,9 @@ namespace StarterAssets
             if (inventory == null || itemData == null)
                 return false;
 
-            if (!inventory.AddItem(itemData, quantity))
+            if (!inventory.AddItem(itemData, quantity, gameObject))
                 return false;
 
-            Destroy(gameObject);
             return true;
         }
     }

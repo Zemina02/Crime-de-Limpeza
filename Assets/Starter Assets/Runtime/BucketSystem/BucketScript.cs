@@ -5,10 +5,11 @@ namespace StarterAssets
     public class BucketScript : MonoBehaviour
     {
         [Header("Water Settings")]
-        public float capacity = 100f;
+        /* public float capacity = 100f;
+        public float empty = 0f;
         public float currentWater = 0f;
         public float fillSpeed = 20f;
-
+ */
         [Header("Interaction")]
         public float interactionDistance = 3f;
 
@@ -18,10 +19,10 @@ namespace StarterAssets
             if (waterVisual == null)
                 return;
 
-            if (waterVisual.quantidade >= capacity){
+            /* if (currentWater >= capacity){
                 Debug.Log("Is full");
                 return;
-            }
+            } */
             Camera cam = Camera.main;
 
             if (cam == null)
@@ -41,16 +42,16 @@ namespace StarterAssets
                 Debug.Log("nao encontrado objeto com waterscorce");
                 return;}
 
-            waterVisual.quantidade += fillSpeed * Time.deltaTime;
+            /* currentWater += fillSpeed * Time.deltaTime;
 
-            waterVisual.quantidade = Mathf.Clamp(
-                waterVisual.quantidade,
+            currentWater = Mathf.Clamp(
+                currentWater,
                 0f,
                 capacity
             );
 
-            currentWater = waterVisual.quantidade;
-            Debug.Log("Current Water: " + waterVisual.quantidade);
+             waterVisual.quantidade = currentWater; */
+            waterVisual.UpdateWaterLevel(/* waterVisual.quantidade,capacity */);
         }
 
 

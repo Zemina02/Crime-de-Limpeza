@@ -121,6 +121,14 @@ namespace StarterAssets
         public void HandleInteract()
         {
             if (_input == null) return;
+                if (hitLayer == LayerMask.NameToLayer("Inventory"))
+                {
+                    TryCollectItem(hit);
+                }
+                else
+                {
+                    InteractWithMap(hit);
+                }
 
             // Só interage no momento em que a tecla é pressionada
             if (_input.interact && !interactWasPressed)

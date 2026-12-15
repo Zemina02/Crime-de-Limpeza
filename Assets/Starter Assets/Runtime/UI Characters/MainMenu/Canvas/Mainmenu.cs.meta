@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: e15bc2ead5008b14787a0c7c7389434b
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - mainMenu: {fileID: 6173280909272376061, guid: 49ba947ac3c8f654b8dcac96819c367e, type: 3}
+  - mapChoiceMenu: {fileID: 2984253105941033171, guid: e028e07052e113f4ca12031776c60de0, type: 3}
+  - howToPlayMenu: {fileID: 4932831195212649652, guid: a444c85b6563bf04c999d23e271ce93d, type: 3}
+  - menuContainer: {fileID: 7143238346624691892, guid: fbf3489e1798c01428eaba230830f08d, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

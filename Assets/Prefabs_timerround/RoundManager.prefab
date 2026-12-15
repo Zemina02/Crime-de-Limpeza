@@ -9,7 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5762748531679747103}
-  - component: {fileID: 3618249346699434602}
+  - component: {fileID: 1918339226580818943}
+  - component: {fileID: 4170710408693586546}
+  - component: {fileID: 1419142849883925645}
   m_Layer: 0
   m_Name: RoundManager
   m_TagString: Untagged
@@ -32,7 +34,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3618249346699434602
+--- !u!114 &1918339226580818943
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,7 +43,25 @@ MonoBehaviour:
   m_GameObject: {fileID: 422764126192582583}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9dd1422f830b6e48936f1b5df080af3, type: 3}
+  m_Script: {fileID: 11500000, guid: 1e99372bd69e16e43a7c5730280ade9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BodyPartTracker
+  counterText: {fileID: 0}
+  label: Partes
+  bodyRoot: {fileID: 0}
+  maxParts: 6
+  bodyInCrateFraction: 0.13
+  showDebugInfo: 0
+--- !u!114 &4170710408693586546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 422764126192582583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71595056180ed884e81cd7ea732ca9d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoundManager
   cleanupPlayer: {fileID: 0}
@@ -52,5 +72,27 @@ MonoBehaviour:
   winScreen: {fileID: 0}
   winText: {fileID: 0}
   cleanupTime: 30
-  detectiveTime: 30
+  detectiveTime: 50
   currentState: 0
+--- !u!114 &1419142849883925645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 422764126192582583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 850be204cc6d44e43a114ac23fa1f671, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
+  pointsPerPiece: 100
+  pointsPerStainCleaned: 10
+  timeInterval: 20
+  pointsPerInterval: 50
+  timePointsInDetectivePhase: 1
+  timePointsInCleanupPhase: 0
+  detectiveScoreText: {fileID: 0}
+  cleanupScoreText: {fileID: 0}
+  detectiveLabel: Detetives
+  cleanupLabel: Cleanup Crew

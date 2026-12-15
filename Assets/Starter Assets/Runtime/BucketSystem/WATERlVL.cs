@@ -1,4 +1,5 @@
 
+using System;
 using UnityEngine;
 
 namespace StarterAssets
@@ -6,10 +7,15 @@ namespace StarterAssets
     public class WATERlVL : MonoBehaviour
     {
         [Header("Water Visual")]
-        [SerializeField] private float maxWaterHeight = 1f;
-        [SerializeField] private float emptyYPosition = 0f;
-        public float quantidade = 0f;
+        [SerializeField] private float maxWaterHeight = 1.1f;
+        [SerializeField] private float emptyYPosition = -1f;
+        public float quantidade;
+        [SerializeField] private Renderer rend;
 
+        [SerializeField] private float capacity = 100f;
+        [SerializeField] private float empty = 0f;
+        [SerializeField] private float currentWater = 0f;
+        public float fillSpeed = 20f;
 
         private Vector3 initialScale;
         private Vector3 initialPosition;
@@ -20,22 +26,23 @@ namespace StarterAssets
             initialPosition = transform.localPosition;
         }
 
-        public void UpdateWaterLevel(float water, float capacity)
+        public void UpdateWaterLevel(/* float water, float capacidade */)
         {
-            if (capacity <= 0f)
-                return;
+            currentWater += fillSpeed * Time.deltaTime;
 
-            float percentage = Mathf.Clamp01(water / capacity);
+            currentWater = Mathf.Clamp(
+                currentWater,
+                0f,
+                capacity
+            );
 
-            Vector3 scale = initialScale;
-            scale.y = initialScale.y * percentage;
-            transform.localScale = scale;
+            float OldRange = capacity - empty;
+            float NewRange = maxWaterHeight - emptyYPosition;
 
-            Vector3 position = initialPosition;
-            position.y = emptyYPosition +
-                         (maxWaterHeight * percentage * 0.5f);
+            quantidade = (currentWater * NewRange / OldRange) + emptyYPosition;
 
-            transform.localPosition = position;
+            rend = GetComponent<Renderer>();
+            rend.material.SetFloat("_Levelofwater", quantidade);
         }
     }
 }

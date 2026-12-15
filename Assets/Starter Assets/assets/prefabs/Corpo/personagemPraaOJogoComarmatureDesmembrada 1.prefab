@@ -325,7 +325,7 @@ PrefabInstance:
       addedObject: {fileID: 5940127559703609832}
     - targetCorrespondingSourceObject: {fileID: 430108200687226393, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3047528722323078824}
+      addedObject: {fileID: 211014779664478064}
     - targetCorrespondingSourceObject: {fileID: 8356538690890272372, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7050703092484214152}
@@ -1703,7 +1703,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &3047528722323078824
+--- !u!114 &211014779664478064
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1712,9 +1712,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 7050568432512422256}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1404b1d866af3784ca2cc906b82bffc7, type: 3}
+  m_Script: {fileID: 11500000, guid: 50dee47c29ec7d7419b686798e6f3f6d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
+  m_EditorClassIdentifier: Unity.StarterAssets::StarterAssets.Bodypart
 --- !u!1 &7734003366102622749 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8109829993498575500, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
