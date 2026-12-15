@@ -329,7 +329,10 @@ public class RoundManager : MonoBehaviour
             dronePlayer.GetComponent<DroneFlightController>();
 
         if (droneController != null)
+        {
+            droneController.SetControlled(false);
             droneController.enabled = false;
+        }
     }
 
     void EnableDroneMovement()
@@ -341,7 +344,10 @@ public class RoundManager : MonoBehaviour
             dronePlayer.GetComponent<DroneFlightController>();
 
         if (droneController != null)
+        {
             droneController.enabled = true;
+            droneController.SetControlled(true);
+        }
     }
 
     // ---------------- END ROUND ----------------

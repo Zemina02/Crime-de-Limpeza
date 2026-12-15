@@ -22,7 +22,10 @@ public class FlashlightToggle : MonoBehaviour
         if (controllerToCheck != null && !controllerToCheck.enabled) return;
 
         if (Keyboard.current.zKey.wasPressedThisFrame)
+        {
             flashlight.enabled = !flashlight.enabled;
+            GameAudioManager.PlayFlashlightToggle(flashlight.enabled);
+        }
     }
    
 }

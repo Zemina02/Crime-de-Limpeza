@@ -3,6 +3,114 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using StarterAssets;
 
+public class PickupReleaseGuard : MonoBehaviour
+{
+    private const bool DebugLog = true;
+
+    private static readonly FieldInfo TargetField =
+        typeof(PickItemsScript).GetField(
+            "targetRb",
+            BindingFlags.Instance | BindingFlags.NonPublic
+        );
+
+    private PickItemsScript[] pickers = new PickItemsScript[0];
+    private float nextRefresh;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void Install()
+    {
+        if (FindFirstObjectByType<PickupReleaseGuard>() != null)
+            return;
+
+        GameObject go = new GameObject("PickupReleaseGuard");
+        DontDestroyOnLoad(go);
+        go.AddComponent<PickupReleaseGuard>();
+    }
+
+    private void Update()
+    {
+        if (TargetField == null)
+        {
+            Debug.LogError(
+                "PickupReleaseGuard: não encontrei o campo targetRb em PickItemsScript.",
+                this
+            );
+            enabled = false;
+            return;
+        }
+
+        if (Time.unscaledTime >= nextRefresh)
+        {
+            nextRefresh = Time.unscaledTime + 0.5f;
+            pickers = FindObjectsByType<PickItemsScript>(
+                FindObjectsInactive.Include,
+                FindObjectsSortMode.None
+            );
+        }
+
+        bool mousePressed =
+            Mouse.current != null &&
+            Mouse.current.leftButton.isPressed;
+
+        foreach (PickItemsScript picker in pickers)
+        {
+            if (picker == null)
+                continue;
+
+            Rigidbody held = TargetField.GetValue(picker) as Rigidbody;
+            if (held == null)
+                continue;
+
+            StarterAssetsInputs inputs =
+                picker.GetComponent<StarterAssetsInputs>();
+
+            if (!picker.isActiveAndEnabled ||
+                (inputs != null && !inputs.enabled))
+            {
+                Release(picker, inputs, held, "o jogador deixou de estar ativo");
+                continue;
+            }
+
+            if (!mousePressed)
+                Release(picker, inputs, held, "o botão do rato foi largado");
+        }
+    }
+
+    private void Release(
+        PickItemsScript picker,
+        StarterAssetsInputs inputs,
+        Rigidbody held,
+        string reason
+    )
+    {
+        string heldName = held != null ? held.name : "?";
+
+        picker.ReleaseObject();
+        ClearUse(inputs);
+
+        if (DebugLog)
+        {
+            Debug.Log(
+                "PickupReleaseGuard: larguei '" + heldName + "' (" + reason + ").",
+                picker
+            );
+        }
+    }
+
+    private static void ClearUse(StarterAssetsInputs inputs)
+    {
+        if (inputs != null)
+            inputs.UseInput(false);
+    }
+}
+
+
+
+/*using System.Reflection;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using StarterAssets;
+
 /// <summary>
 /// Instala-se SOZINHO ao abrir o jogo (não é preciso pôr em nenhum objeto) e NÃO altera o PickItemsScript.
 ///
@@ -100,4 +208,4 @@ public class PickupReleaseGuard : MonoBehaviour
         if (prop != null && prop.CanWrite && prop.PropertyType == typeof(bool))
             prop.SetValue(inputs, false);
     }
-}
+}*/

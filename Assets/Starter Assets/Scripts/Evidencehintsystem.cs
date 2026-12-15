@@ -151,6 +151,7 @@ public class EvidenceHintSystem : MonoBehaviour
     private void CollectEvidence(BloodStain stain)
     {
         stain.MarkDiscovered(discoveredTint);
+        GameAudioManager.PlayEvidenceReveal();
         collectedSinceHint++;
 
         if (collectedSinceHint >= stainsPerHint && TriggerHint())

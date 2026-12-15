@@ -720,6 +720,7 @@ MonoBehaviour:
   SprintSpeed: 6
   RotationSpeed: 1
   SpeedChangeRate: 10
+  jumpClip: {fileID: 8300000, guid: 64ff68d57296b864c8c6a470deed1dd2, type: 3}
   JumpHeight: 1.2
   Gravity: -15
   JumpTimeout: 0.1

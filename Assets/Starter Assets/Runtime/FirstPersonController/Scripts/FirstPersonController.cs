@@ -21,6 +21,14 @@ namespace StarterAssets
 		[Tooltip("Acceleration and deceleration")]
 		public float SpeedChangeRate = 10.0f;
 
+		[Header("Footsteps")]
+		[SerializeField] private AudioClip footstepClip;
+		[SerializeField, Range(0f, 1f)] private float footstepVolume = 0.6f;
+
+		[Header("Jump Audio")]
+		[SerializeField] private AudioClip jumpClip;
+		[SerializeField, Range(0f, 1f)] private float jumpVolume = 0.8f;
+
 		[Space(10)]
 		[Tooltip("The height the player can jump")]
 		public float JumpHeight = 1.2f;
@@ -72,6 +80,8 @@ namespace StarterAssets
 		private PlayerInput _playerInput;
 #endif
 		private CharacterController _controller;
+		private AudioSource _footstepAudioSource;
+		private AudioSource _jumpAudioSource;
 		private StarterAssetsInputs _input;
 		private GameObject _mainCamera;
 
@@ -105,6 +115,17 @@ namespace StarterAssets
 
 		private void Awake()
 		{
+			_footstepAudioSource = gameObject.AddComponent<AudioSource>();
+			_footstepAudioSource.playOnAwake = false;
+			_footstepAudioSource.clip = footstepClip;
+			_footstepAudioSource.loop = true;
+			_footstepAudioSource.spatialBlend = 1.0f;
+			_footstepAudioSource.volume = footstepVolume;
+
+			_jumpAudioSource = gameObject.AddComponent<AudioSource>();
+			_jumpAudioSource.playOnAwake = false;
+			_jumpAudioSource.spatialBlend = 1.0f;
+
 			// get a reference to our main camera
 			if (_mainCamera == null)
 			{
@@ -128,6 +149,14 @@ namespace StarterAssets
 			_fallTimeoutDelta = FallTimeout;
 			//EquipItem(Item.Hand);
 
+		}
+
+		private void OnDisable()
+		{
+			if (_footstepAudioSource != null)
+				_footstepAudioSource.Stop();
+			if (_jumpAudioSource != null)
+				_jumpAudioSource.Stop();
 		}
 
 		private void Update()
@@ -230,6 +259,26 @@ namespace StarterAssets
 
 			// move the player
 			_controller.Move(inputDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
+			UpdateFootsteps();
+		}
+
+		private void UpdateFootsteps()
+		{
+			Vector3 horizontalVelocity = _controller.velocity;
+			horizontalVelocity.y = 0f;
+
+			bool isWalking = _controller.isGrounded &&
+				horizontalVelocity.sqrMagnitude > _threshold * _threshold;
+
+			if (isWalking && footstepClip != null)
+			{
+				if (!_footstepAudioSource.isPlaying)
+					_footstepAudioSource.Play();
+			}
+			else if (_footstepAudioSource.isPlaying)
+			{
+				_footstepAudioSource.Stop();
+			}
 		}
 
 		private void JumpAndGravity()
@@ -251,6 +300,8 @@ namespace StarterAssets
 				{
 					// the square root of H * -2 * G = how much velocity needed to reach desired height
 					_verticalVelocity = Mathf.Sqrt(JumpHeight * -2f * Gravity);
+					if (jumpClip != null)
+						_jumpAudioSource.PlayOneShot(jumpClip, jumpVolume);
 				}
 
 				// jump timeout

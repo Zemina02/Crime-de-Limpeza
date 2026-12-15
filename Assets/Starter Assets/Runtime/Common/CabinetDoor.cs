@@ -64,6 +64,7 @@ public class CabinetDoor : MonoBehaviour
         if (mode == Mode.Animate)
         {
             open = wantOpen;
+            GameAudioManager.PlayStorageInteraction(IsDrawer(), open);
             return;
         }
 
@@ -78,6 +79,31 @@ public class CabinetDoor : MonoBehaviour
 
         if (door1 != null) door1.SetActive(!open);
         if (door2 != null) door2.SetActive(!open);
+        GameAudioManager.PlayStorageInteraction(IsDrawer(), open);
+    }
+
+    bool IsDrawer()
+    {
+        if (mode == Mode.Animate &&
+            (door1OpenOffset.sqrMagnitude > 0.0001f || door2OpenOffset.sqrMagnitude > 0.0001f))
+            return true;
+
+        string doorNames = ((door1 != null ? door1.name : "") + " " +
+                            (door2 != null ? door2.name : "")).ToLowerInvariant();
+        if (doorNames.Contains("drawer") || doorNames.Contains("gaveta"))
+            return true;
+
+        Transform parent = transform;
+        while (parent != null)
+        {
+            string objectName = parent.name.ToLowerInvariant();
+            if (objectName.Contains("drawer") || objectName.Contains("gaveta"))
+                return true;
+
+            parent = parent.parent;
+        }
+
+        return false;
     }
 
     bool IsBlockedWhenClosing()

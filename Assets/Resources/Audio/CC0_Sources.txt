@@ -1,0 +1,26 @@
+These sound effects are excerpts of recordings published under CC0 on Freesound.
+They may be reused and modified without attribution; source links are kept here for provenance.
+
+BroomSweep.wav
+Vrymaa - Broom - Cleaning a hard wooden floor
+https://freesound.org/people/Vrymaa/sounds/802724/
+
+DrawerOpen.wav, DrawerClose.wav
+Rudmer_Rotteveel - Wooden Drawer open close 1 (of 2)
+https://freesound.org/people/Rudmer_Rotteveel/sounds/364106/
+
+CabinetOpen.wav, CabinetClose.wav
+Rudmer_Rotteveel - Sliding Wooden Cabinet Door 1 (of 2)
+https://freesound.org/people/Rudmer_Rotteveel/sounds/364104/
+
+MenuClick.wav, FlashlightOn.wav, FlashlightOff.wav
+adamdavidsmith - Switch Click
+https://freesound.org/people/adamdavidsmith/sounds/877181/
+
+EvidenceReveal.wav
+Clagnar - Camera shutter click
+https://freesound.org/people/Clagnar/sounds/554268/
+
+CutTool.wav
+deleted_user_7146007 - Hand Saw Sawing Wood
+https://freesound.org/people/deleted_user_7146007/sounds/383725/
