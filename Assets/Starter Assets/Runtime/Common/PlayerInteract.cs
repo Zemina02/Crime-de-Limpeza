@@ -28,7 +28,7 @@ namespace StarterAssets
             HandleInteract();
         }
 
-        // Raycast do centro do ecrã
+        // Raycast from the center of the screen
         private bool TryGetHit(out RaycastHit hit)
         {
             hit = default;
@@ -41,7 +41,7 @@ namespace StarterAssets
             return Physics.Raycast(ray, out hit, interactionDistance, interactLayer);
         }
 
-        // Descobre qual é o objeto interagível e o texto a mostrar
+        // Finds the interactable object and the prompt text to display
         private GameObject ResolveTarget(RaycastHit hit, out string prompt)
         {
             prompt = "Interact";
@@ -90,7 +90,9 @@ namespace StarterAssets
                 }
             }
 
-            if (found == currentHighlight) return;
+            // ReferenceEquals so a destroyed object (e.g. a picked-up item)
+            // is not treated as "null" and the prompt gets properly hidden
+            if (ReferenceEquals(found, currentHighlight)) return;
 
             if (currentHighlight != null) currentHighlight.SetHighlight(false);
             currentHighlight = found;
@@ -121,16 +123,8 @@ namespace StarterAssets
         public void HandleInteract()
         {
             if (_input == null) return;
-                if (hitLayer == LayerMask.NameToLayer("Inventory"))
-                {
-                    TryCollectItem(hit);
-                }
-                else
-                {
-                    InteractWithMap(hit);
-                }
 
-            // Só interage no momento em que a tecla é pressionada
+            // Only interacts on the frame the key is pressed
             if (_input.interact && !interactWasPressed)
             {
                 if (TryGetHit(out RaycastHit hit))
