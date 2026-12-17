@@ -74,6 +74,9 @@ public class LobbyMenu : MonoBehaviour
     {
         foreach (LobbyPlayer player in LobbyPlayer.All)
         {
+            if (!player.isLocalPlayer) 
+                continue;
+
             player.CmdSetTeam(team);
             return;
         }
