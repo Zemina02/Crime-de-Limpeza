@@ -82,11 +82,17 @@ public class BroomController : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (!equipped || holder == null) return;
+        if (!equipped) return;
+        if (holder == null)
+        {
+            GameAudioManager.SetBroomSweeping(false);
+            return;
+        }
 
         bool sweeping = ControllerActive &&
                         Keyboard.current != null &&
                         Keyboard.current[sweepKey].isPressed;
+        GameAudioManager.SetBroomSweeping(sweeping);
 
         // Mistura suave entre parado (0) e a varrer (1)
         sweepWeight = Mathf.MoveTowards(sweepWeight, sweeping ? 1f : 0f,
@@ -141,6 +147,7 @@ public class BroomController : MonoBehaviour
     private void Drop()
     {
         equipped = false;
+        GameAudioManager.SetBroomSweeping(false);
 
         transform.SetParent(null, true);
 

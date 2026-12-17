@@ -1,6 +1,5 @@
-using JetBrains.Annotations;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using TMPro;
 
 namespace StarterAssets
 {
@@ -8,78 +7,135 @@ namespace StarterAssets
     {
         public float interactionDistance = 3f;
         public LayerMask interactLayer;
+
+        [Header("UI")]
+        public TextMeshProUGUI promptUI;
+        public string interactKeyLabel = "E";
+
         private StarterAssetsInputs _input;
         private bool interactWasPressed;
-
+        private InteractionHighlight currentHighlight;
 
         private void Start()
         {
             _input = GetComponent<StarterAssetsInputs>();
+            if (promptUI != null) promptUI.gameObject.SetActive(false);
         }
 
         private void Update()
         {
+            UpdateTarget();
             HandleInteract();
+        }
+
+        // Raycast from the center of the screen
+        private bool TryGetHit(out RaycastHit hit)
+        {
+            hit = default;
+            Camera cam = Camera.main;
+            if (cam == null) return false;
+
+            Ray ray = cam.ScreenPointToRay(
+                new Vector3(Screen.width / 2f, Screen.height / 2f));
+
+            return Physics.Raycast(ray, out hit, interactionDistance, interactLayer);
+        }
+
+        // Finds the interactable object and the prompt text to display
+        private GameObject ResolveTarget(RaycastHit hit, out string prompt)
+        {
+            prompt = "Interact";
+            int layer = hit.collider.gameObject.layer;
+
+            if (layer == LayerMask.NameToLayer("Inventory"))
+            {
+                var item = hit.collider.GetComponentInParent<InventoryItem>();
+                if (item != null)
+                {
+                    prompt = "Pick up";
+                    return item.gameObject;
+                }
+            }
+            else if (layer == LayerMask.NameToLayer("Item"))
+            {
+                var cabinet = hit.collider.GetComponentInParent<CabinetDoor>();
+                if (cabinet != null) { prompt = "Open / Close"; return cabinet.gameObject; }
+
+                var lid = hit.collider.GetComponentInParent<ToiletLid>();
+                if (lid != null) { prompt = "Open / Close"; return lid.gameObject; }
+
+                var crate = hit.collider.GetComponentInParent<CrateOpen>();
+                if (crate != null) { prompt = "Open / Close"; return crate.gameObject; }
+            }
+
+            return null;
+        }
+
+        private void UpdateTarget()
+        {
+            InteractionHighlight found = null;
+            string prompt = "";
+
+            if (TryGetHit(out RaycastHit hit))
+            {
+                GameObject target = ResolveTarget(hit, out prompt);
+                if (target != null)
+                {
+                    found = target.GetComponent<InteractionHighlight>();
+                    if (found == null)
+                    {
+                        found = target.AddComponent<InteractionHighlight>();
+                        found.promptText = prompt;
+                    }
+                }
+            }
+
+            // ReferenceEquals so a destroyed object (e.g. a picked-up item)
+            // is not treated as "null" and the prompt gets properly hidden
+            if (ReferenceEquals(found, currentHighlight)) return;
+
+            if (currentHighlight != null) currentHighlight.SetHighlight(false);
+            currentHighlight = found;
+            if (currentHighlight != null) currentHighlight.SetHighlight(true);
+
+            if (promptUI != null)
+            {
+                promptUI.gameObject.SetActive(currentHighlight != null);
+                if (currentHighlight != null)
+                    promptUI.text = $"[{interactKeyLabel}] {currentHighlight.promptText}";
+            }
         }
 
         void InteractWithMap(RaycastHit hit)
         {
-            if (_input)
-            {
+            if (!_input) return;
 
-                CabinetDoor cabinet =
-                    hit.collider.GetComponentInParent<CabinetDoor>();
+            var cabinet = hit.collider.GetComponentInParent<CabinetDoor>();
+            if (cabinet != null) cabinet.ToggleDoor();
 
-                if (cabinet != null)
-                {
-                    cabinet.ToggleDoor();
-                }
-                ToiletLid lid =
-                    hit.collider.GetComponentInParent<ToiletLid>();
+            var lid = hit.collider.GetComponentInParent<ToiletLid>();
+            if (lid != null) lid.ToggleLid();
 
-                if (lid != null)
-                {
-                    lid.ToggleLid();
-                }
-                CrateOpen crate =
-                    hit.collider.GetComponentInParent<CrateOpen>();
-
-                if (crate != null)
-                {
-                    crate.ToggleCrate();
-                }
-            }
+            var crate = hit.collider.GetComponentInParent<CrateOpen>();
+            if (crate != null) crate.ToggleCrate();
         }
+
         public void HandleInteract()
         {
-            if (_input == null)
-                return;
+            if (_input == null) return;
 
-            // Só interage no momento em que a tecla é pressionada.
+            // Only interacts on the frame the key is pressed
             if (_input.interact && !interactWasPressed)
             {
-                Camera cam = Camera.main;
-                if (cam == null) return;
-
-                Ray ray = cam.ScreenPointToRay(
-                    new Vector3(Screen.width / 2f, Screen.height / 2f)
-                );
-                if (!Physics.Raycast(
-                    ray, out RaycastHit hit, interactionDistance, interactLayer))
-                    return;
-
-                int hitLayer = hit.collider.gameObject.layer;
-
-                if (hitLayer == LayerMask.NameToLayer("Inventory"))
+                if (TryGetHit(out RaycastHit hit))
                 {
-                    TryCollectItem(hit);
-                }
-                else
-                {
-                    InteractWithMap(hit);
-                }
+                    int hitLayer = hit.collider.gameObject.layer;
 
-
+                    if (hitLayer == LayerMask.NameToLayer("Inventory"))
+                        TryCollectItem(hit);
+                    else if (hitLayer == LayerMask.NameToLayer("Item"))
+                        InteractWithMap(hit);
+                }
             }
 
             interactWasPressed = _input.interact;
@@ -87,18 +143,12 @@ namespace StarterAssets
 
         private void TryCollectItem(RaycastHit hit)
         {
-
             InventoryItem pickup = hit.collider.GetComponentInParent<InventoryItem>();
-
             if (pickup != null)
             {
-                PlayerInventory inventory =
-                    gameObject.GetComponent<PlayerInventory>();
-
+                PlayerInventory inventory = GetComponent<PlayerInventory>();
                 pickup.TryCollect(inventory);
             }
         }
-
-        
     }
 }

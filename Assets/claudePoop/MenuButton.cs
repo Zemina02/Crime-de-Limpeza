@@ -31,6 +31,8 @@ public class MenuButton : MonoBehaviour
 
     private void ExecuteAction()
     {
+        GameAudioManager.PlayUiClick();
+
         if (manager == null)
         {
             Debug.LogError("MainMenuManager is missing!");

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8138720210327389689}
   - component: {fileID: 5623751284561554547}
   - component: {fileID: -5538063998779071202}
+  - component: {fileID: -8355988831695149920}
   m_Layer: 9
   m_Name: DL_leg
   m_TagString: Untagged
@@ -74,7 +75,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f51972d2f09b76f43a0b606951edd718, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetObjectPickupDetector
-  detectivePickup: {fileID: 0}
+  preventFallThroughFloor: 1
+  floorMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  watchSeconds: 3
+  maxFallDistance: 1.5
 --- !u!136 &-5538063998779071202
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -98,6 +104,34 @@ CapsuleCollider:
   m_Height: 1.15
   m_Direction: 1
   m_Center: {x: -0.05, y: 0.05, z: 0}
+--- !u!114 &-8355988831695149920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 816634928595787072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6837f129ede2864293dc817d6c69d26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LimbRagdoll
+  skin: {fileID: 0}
+  topBone: {fileID: 0}
+  jointBone: {fileID: 0}
+  jointFraction: 0.5
+  makeUpright: 1
+  extraSpawnEuler: {x: 0, y: 180, z: 0}
+  alignTopToSpawnPoint: 0
+  spawnOffset: {x: 0, y: 0, z: 0}
+  hingeAxis: 0
+  invertAxis: 0
+  minAngle: -140
+  maxAngle: 140
+  jointDamper: 1
+  lowerMassFraction: 0.5
+  radiusFraction: 0.09
+  debugLog: 1
 --- !u!1001 &5211359962441803609
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -8,5 +8,16 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MainMenu_multiplayer.unity
     guid: 12eb89f87dfb1fe4ca05045cae965bb5
-  m_configObjects: {}
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 37a97e4a9d0313047801d73aaa5b0e57
+  - enabled: 1
+    path: Assets/Scenes/House_Backyard_final.unity
+    guid: ba8589da580843c429425d7cd6902845
+  - enabled: 1
+    path: Assets/Scenes/House.unity
+    guid: 8231d02f04b544b4d9fd1eacc3a13f55
+  m_configObjects:
+    com.unity.input.settings: {fileID: 11400000, guid: 9e7be553448fa2546aea5752021cbcf7, type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 4419d82f33d36e848b3ed5af4c8da37e, type: 3}
   m_UseUCBPForAssetBundles: 0

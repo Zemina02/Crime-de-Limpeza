@@ -14,15 +14,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.42888
+      value: -3.63
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.4
+      value: 5.019
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2.51
+      value: 2.9515712
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
       propertyPath: m_LocalRotation.w
@@ -335,6 +335,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2060906415739116216}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1089385259332675479}
     - targetCorrespondingSourceObject: {fileID: -259972160606440404, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1108746369637904793}
@@ -377,9 +380,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -3060337547385479149, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4935555647844873190}
-    - targetCorrespondingSourceObject: {fileID: -3060337547385479149, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6901901744199893992}
     - targetCorrespondingSourceObject: {fileID: 1342948525764391870, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8495729442867504532}
@@ -401,9 +401,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -6979726983760187994, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7878545059759553091}
-    - targetCorrespondingSourceObject: {fileID: -6979726983760187994, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7202311912103726563}
     - targetCorrespondingSourceObject: {fileID: 5966074166800511893, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 931416931525394737}
@@ -449,9 +446,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8109829993498575500, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6234662071432160595}
-    - targetCorrespondingSourceObject: {fileID: -8109829993498575500, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 9204709160018955574}
     - targetCorrespondingSourceObject: {fileID: 7242993359035194598, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2636201389601986304}
@@ -1217,19 +1211,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::SeparableBodyPart
   partType: 0
---- !u!114 &6901901744199893992
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3276433992470434824}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ea47f10ac9d1ce4cbc116ef9d6527c3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.StarterAssets::SeparableBodyPart
-  partType: 0
 --- !u!1 &3511565020605634598 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5207517604378946621, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
@@ -1704,19 +1685,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::SeparableBodyPart
   partType: 0
---- !u!114 &7202311912103726563
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7483930509252794813}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ea47f10ac9d1ce4cbc116ef9d6527c3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.StarterAssets::SeparableBodyPart
-  partType: 0
 --- !u!1 &7664098513649223589 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1342948525764391870, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
@@ -1980,6 +1948,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1de99e70da54d3b4090846fe830e82c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DetectiveWinTarget
+--- !u!114 &1089385259332675479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8376182649755421002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d61d6815ba9705643bc1e6cdddcd1ae3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TorsoConsolidator
+  partsWhenAlone: 5
+  delayAfterLastCut: 0.5
+  mass: 3
+  linearDamping: 0.3
+  angularDamping: 4
+  debugLog: 1
 --- !u!1 &8614080944859384175 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8109829993498575500, guid: ccbab8e83e629394ab6d76a0f77a2ae9, type: 3}
@@ -2082,19 +2068,6 @@ CharacterJoint:
   m_MassScale: 1
   m_ConnectedMassScale: 1
 --- !u!114 &6234662071432160595
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8614080944859384175}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ea47f10ac9d1ce4cbc116ef9d6527c3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.StarterAssets::SeparableBodyPart
-  partType: 0
---- !u!114 &9204709160018955574
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

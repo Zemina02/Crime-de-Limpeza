@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3335016460161475927}
   - component: {fileID: 4505316377741851530}
+  - component: {fileID: 526538967339876639}
   m_Layer: 0
   m_Name: BloodManager
   m_TagString: Untagged
@@ -61,3 +62,20 @@ MonoBehaviour:
   stainSize: {x: 0.1, y: 0.25}
   maxStainsInScene: 250
   stainColor: {r: 0.45, g: 0.02, b: 0.02, a: 0.9}
+--- !u!114 &526538967339876639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 663842748656933106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c5a1b01fbbece24284e57e7704bde91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BloodDripTracker
+  minHeightAboveFloor: 0.1
+  minSpeed: 0.3
+  maxFallSpeed: 2.5
+  distanceBetweenDrips: {x: 1.8, y: 2.8}
+  bodyRoot: {fileID: 0}

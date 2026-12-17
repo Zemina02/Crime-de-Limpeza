@@ -16,6 +16,11 @@ public class DroneFlightController : MonoBehaviour
     
     private static readonly int IsFlyingHash = Animator.StringToHash("isFlying");
 
+    [Header("Movement Audio")]
+    [SerializeField] private AudioClip movementSound;
+    [SerializeField, Range(0f, 1f)] private float movementSoundVolume = 0.5f;
+    [SerializeField] private AudioSource movementAudio;
+
     private Rigidbody rb;
     private Vector2 moveInput;
     private float verticalInput;
@@ -27,6 +32,16 @@ public class DroneFlightController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        if (movementAudio == null)
+            movementAudio = GetComponent<AudioSource>();
+        if (movementAudio == null)
+            movementAudio = gameObject.AddComponent<AudioSource>();
+
+        movementAudio.clip = movementSound;
+        movementAudio.loop = true;
+        movementAudio.playOnAwake = false;
+        movementAudio.volume = movementSoundVolume;
+        movementAudio.spatialBlend = 1f;
         
         // Configuração Física FPS Perfeita:
         // 1. Bloqueamos apenas X e Z para o drone não tombar.
@@ -45,11 +60,6 @@ public class DroneFlightController : MonoBehaviour
         SetControlled(false);
     }
 
-    private void OnEnable()
-    {
-        SetControlled(true);
-    }
-
     private void OnDisable()
     {
         if (rb != null)
@@ -65,10 +75,16 @@ public class DroneFlightController : MonoBehaviour
             if (anim != null)
                 anim.SetBool(IsFlyingHash, value);
 
-        if (!value)
+        if (value)
+        {
+            if (movementSound != null && !movementAudio.isPlaying)
+                movementAudio.Play();
+        }
+        else
         {
             moveInput = Vector2.zero;
             verticalInput = 0f;
+            movementAudio.Stop();
         }
 
 
