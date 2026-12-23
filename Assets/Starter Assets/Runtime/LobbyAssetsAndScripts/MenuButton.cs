@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+namespace StarterAssets
+{
 public class MenuButton : MonoBehaviour
 {
     // Os valores antigos mantêm a ordem para não alterar os botões já configurados no Inspector.
@@ -46,4 +48,5 @@ public class MenuButton : MonoBehaviour
                 break;
         }
     }
+}
 }

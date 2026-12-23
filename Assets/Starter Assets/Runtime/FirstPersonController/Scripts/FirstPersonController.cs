@@ -11,7 +11,7 @@ namespace StarterAssets
 #if ENABLE_INPUT_SYSTEM
 	[RequireComponent(typeof(PlayerInput))]
 #endif
-	public class FirstPersonController : NetworkBehaviour // <-- era MonoBehaviour
+	public class FirstPersonController : NetworkBehaviour
 	{
 		[Header("Player")]
 		[Tooltip("Move speed of the character in m/s")]
@@ -148,7 +148,7 @@ namespace StarterAssets
 		{
 			Debug.Log("JOGADOR LOCAL INICIADO!");
 
-    		ApplyControlState();
+			ApplyControlState();
 
 		}
 
@@ -363,13 +363,41 @@ namespace StarterAssets
 			// when selected, draw a gizmo in the position of, and matching radius of, the grounded collider
 			Gizmos.DrawSphere(new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z), GroundedRadius);
 		}
+		public void RefreshControlState()
+		{
+			ApplyControlState();
+		}
 
 		private void ApplyControlState()
 		{
 			if (!isLocalPlayer)
 				return;
 
-			canControl = playerRole != null && playerRole.canMove;
+			NetworkRoundManager round = NetworkRoundManager.Instance;
+
+			bool roundRunning = round != null &&
+				(round.phase == OnlineRoundPhase.Cleanup ||
+				 round.phase == OnlineRoundPhase.Investigation);
+
+			bool roleAllowsMovement =
+				playerRole != null && playerRole.canMove;
+
+			canControl = roleAllowsMovement && roundRunning;
+
+			Debug.Log("===== PLAYER CONTROL DEBUG =====");
+			Debug.Log("Is Local Player: " + isLocalPlayer);
+			Debug.Log("NetworkRoundManager Exists: " + (round != null));
+			Debug.Log("PlayerRole Exists: " + (playerRole != null));
+
+			if (round != null)
+				Debug.Log("Current Phase: " + round.phase);
+
+			if (playerRole != null)
+				Debug.Log("Can Move: " + playerRole.canMove);
+
+			Debug.Log("Round Running: " + roundRunning);
+			Debug.Log("Can Control: " + canControl);
+			Debug.Log("================================");
 
 #if ENABLE_INPUT_SYSTEM
 			if (_playerInput != null)

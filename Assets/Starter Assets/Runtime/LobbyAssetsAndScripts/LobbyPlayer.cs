@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using Mirror;
 using UnityEngine;
 
+namespace StarterAssets
+{
 // Prefab com NetworkIdentity: representa um jogador enquanto está no lobby.
 public class LobbyPlayer : NetworkBehaviour
 {
@@ -42,4 +44,5 @@ public class LobbyPlayer : NetworkBehaviour
         int mapCount = LobbyNetworkManager.Instance.Maps.Count;
         vote = (mapIndex >= 0 && mapIndex < mapCount) ? mapIndex : -1;
     }
+}
 }

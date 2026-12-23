@@ -5,6 +5,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+namespace StarterAssets
+{
 // Na raiz do prefab "Juntar". O botão "Voltar" é um MenuButton com a ação GoBack.
 public class JoinMenu : MonoBehaviour
 {
@@ -118,4 +120,5 @@ public class JoinMenu : MonoBehaviour
         foreach (Button button in servers.Values) Destroy(button.gameObject);
         servers.Clear();
     }
+}
 }

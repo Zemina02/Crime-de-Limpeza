@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 7037048453915902259}
   - component: {fileID: 421752448925712664}
   - component: {fileID: 100541539291932679}
-  - component: {fileID: 2310639206027428067}
   m_Layer: 7
   m_Name: detective 1
   m_TagString: Detective
@@ -83,23 +82,6 @@ MonoBehaviour:
   serverOnly: 0
   visibility: 0
   hasSpawned: 0
---- !u!114 &2310639206027428067
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2286994936683335813}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac404d5406b941540b93183dfb4d9f74, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NetworkPlayerRole
-  syncDirection: 0
-  syncMode: 0
-  syncInterval: 0
-  team: 0
-  canMove: 0
 --- !u!1 &2696920263144485741
 GameObject:
   m_ObjectHideFlags: 0
@@ -771,6 +753,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 747a22b1fb8815342a5fab9a6b6bf7d5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7245977654246093672}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 747a22b1fb8815342a5fab9a6b6bf7d5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2082569006657804023}
   m_SourcePrefab: {fileID: 100100000, guid: 747a22b1fb8815342a5fab9a6b6bf7d5, type: 3}
 --- !u!4 &3502203496568084266 stripped
 Transform:
@@ -1069,3 +1054,20 @@ MonoBehaviour:
   rotationSensitivity: 0.01
   positionPrecision: 0.01
   scalePrecision: 0.01
+--- !u!114 &2082569006657804023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6524724362639922306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac404d5406b941540b93183dfb4d9f74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetworkPlayerRole
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  team: 0
+  canMove: 0

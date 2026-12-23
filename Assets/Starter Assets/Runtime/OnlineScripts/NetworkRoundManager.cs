@@ -1,7 +1,10 @@
 using System.Collections.Generic;
 using Mirror;
 using UnityEngine;
+using TMPro;
 
+namespace StarterAssets
+{
 public enum OnlineRoundPhase
 {
     Waiting,
@@ -16,6 +19,7 @@ public class NetworkRoundManager : NetworkBehaviour
 
     [Header("Prefabs")]
     [SerializeField] private GameObject dronePrefab;
+    [SerializeField] private GameObject timerUI;
 
     [Header("Timers")]
     [SerializeField] private float cleanupDuration = 90f;
@@ -37,21 +41,40 @@ public class NetworkRoundManager : NetworkBehaviour
 
     private bool roundInitialized;
 
+    private void Awake()
+    {
+        Debug.Log("NetworkRoundManager Awake: " + gameObject.name);
+    }
+
     public override void OnStartServer()
     {
         base.OnStartServer();
 
+        // Tambem no servidor: antes so era definido no OnStartClient, e o
+        // NetworkPlayerRole podia chamar Instance.RegisterPlayer antes disso.
+        Instance = this;
+
+        Debug.Log("NetworkRoundManager iniciado no servidor: ");
+
         phase = OnlineRoundPhase.Waiting;
         timer = 0;
+        
         registeredPlayers.Clear();
         cleanupConnections.Clear();
+        
         roundInitialized = false;
     }
 
     public override void OnStartClient()
     {
         base.OnStartClient();
-        Instance = this;
+
+        if(Instance == null)
+        {
+            Instance = this;
+        }
+
+        Debug.Log("NetworkRoundManager iniciado no cliente");
     }
 
     public override void OnStopClient()
@@ -69,7 +92,7 @@ public class NetworkRoundManager : NetworkBehaviour
             return;
 
         NetworkPlayerRole role =
-            conn.identity.GetComponent<NetworkPlayerRole>();
+            GetPlayerRole(conn.identity);
 
         if (role == null)
             return;
@@ -83,6 +106,14 @@ public class NetworkRoundManager : NetworkBehaviour
             cleanupConnections[conn.connectionId] = conn;
 
         Debug.Log("Jogador registado: " + conn.connectionId);
+    }
+
+    private NetworkPlayerRole GetPlayerRole(NetworkIdentity identity)
+    {
+        if (identity == null)
+            return null;
+
+        return identity.GetComponentInChildren<NetworkPlayerRole>(true);
     }
 
     [Server]
@@ -106,7 +137,7 @@ public class NetworkRoundManager : NetworkBehaviour
                 continue;
 
             NetworkPlayerRole role =
-                conn.identity.GetComponent<NetworkPlayerRole>();
+                GetPlayerRole(conn.identity);
 
             if (role == null)
                 continue;
@@ -120,11 +151,20 @@ public class NetworkRoundManager : NetworkBehaviour
     [ServerCallback]
     private void Update()
     {
+        // Enquanto espera, verifica se todos os jogadores ja entraram no mapa
+        if (phase == OnlineRoundPhase.Waiting)
+        {
+            TryStartRound();
+            return;
+        }
+
         if (phase != OnlineRoundPhase.Cleanup &&
             phase != OnlineRoundPhase.Investigation)
             return;
 
         timer -= Time.deltaTime;
+        if (timerUI != null)
+            timerUI.GetComponent<TMP_Text>().text = Mathf.CeilToInt(timer).ToString();
 
         if (timer > 0)
             return;
@@ -137,13 +177,43 @@ public class NetworkRoundManager : NetworkBehaviour
             FinishRound(false);
     }
 
+    // Comeca a ronda quando TODAS as ligacoes ja tem o jogador do jogo
+    // (com NetworkPlayerRole). Ate la, alguem pode ainda estar no lobby
+    // ou a carregar o mapa.
+    [Server]
+    private void TryStartRound()
+    {
+        if (roundInitialized || NetworkServer.connections.Count == 0)
+            {
+                Debug.Log("Ronda nao iniciada: " + NetworkServer.connections.Count + " ligacoes.");
+              return;  
+            }
+            
+
+        foreach (NetworkConnectionToClient conn
+                 in NetworkServer.connections.Values)
+        {
+            if (conn.identity == null ||
+                GetPlayerRole(conn.identity) == null)
+                return;
+        }
+
+        foreach (NetworkConnectionToClient conn in NetworkServer.connections.Values)
+            {
+                RegisterPlayer(conn);
+                Debug.Log("player registered: " + conn.connectionId);
+            }
+
+        StartRound();
+    }
+
     [Server]
     private void StartInvestigation()
     {
         if (phase != OnlineRoundPhase.Cleanup)
             return;
 
-        Debug.Log("A substituir jogadores Cleanup por Dr​ones.");
+        Debug.Log("A substituir jogadores Cleanup por Drones.");
 
         // Primeiro bloquear os jogadores antigos.
         foreach (NetworkConnectionToClient conn
@@ -153,7 +223,7 @@ public class NetworkRoundManager : NetworkBehaviour
                 continue;
 
             NetworkPlayerRole role =
-                conn.identity.GetComponent<NetworkPlayerRole>();
+                GetPlayerRole(conn.identity);
 
             if (role != null)
                 role.SetMovement(false);
@@ -205,7 +275,7 @@ public class NetworkRoundManager : NetworkBehaviour
                 continue;
 
             NetworkPlayerRole role =
-                conn.identity.GetComponent<NetworkPlayerRole>();
+                GetPlayerRole(conn.identity);
 
             if (role != null && role.team == 0)
                 role.SetMovement(true);
@@ -218,8 +288,7 @@ public class NetworkRoundManager : NetworkBehaviour
     }
 
     [Server]
-    public void DetectiveFoundObject(
-        NetworkConnectionToClient conn)
+    public void DetectiveFoundObject(NetworkConnectionToClient conn)
     {
         if (phase != OnlineRoundPhase.Investigation)
             return;
@@ -228,7 +297,7 @@ public class NetworkRoundManager : NetworkBehaviour
             return;
 
         NetworkPlayerRole role =
-            conn.identity.GetComponent<NetworkPlayerRole>();
+            GetPlayerRole(conn.identity);
 
         if (role == null || role.team != 0)
             return;
@@ -253,7 +322,7 @@ public class NetworkRoundManager : NetworkBehaviour
                 continue;
 
             NetworkPlayerRole role =
-                conn.identity.GetComponent<NetworkPlayerRole>();
+                GetPlayerRole(conn.identity);
 
             if (role != null)
                 role.SetMovement(false);
@@ -266,9 +335,7 @@ public class NetworkRoundManager : NetworkBehaviour
         );
     }
 
-    private void OnPhaseChanged(
-        OnlineRoundPhase oldPhase,
-        OnlineRoundPhase newPhase)
+    private void OnPhaseChanged(OnlineRoundPhase oldPhase,OnlineRoundPhase newPhase)
     {
         Debug.Log("Fase alterada: " + newPhase);
 
@@ -285,36 +352,15 @@ public class NetworkRoundManager : NetworkBehaviour
         if (NetworkClient.localPlayer == null)
             return;
 
-        NetworkPlayerRole role =
-            NetworkClient.localPlayer.GetComponent<NetworkPlayerRole>();
-
-        if (role == null)
-            return;
-
-        bool canControl =
-            role.canMove &&
-            (phase == OnlineRoundPhase.Cleanup ||
-             phase == OnlineRoundPhase.Investigation);
-
-        var playerInput =
-            NetworkClient.localPlayer.GetComponentInChildren<
-                UnityEngine.InputSystem.PlayerInput>(true);
-
+        // Quem decide se o jogador pode mexer-se e o FirstPersonController
+        // (ApplyControlState). Antes havia duas partes a decidir ao mesmo
+        // tempo e podiam ficar em desacordo.
         var controller =
             NetworkClient.localPlayer.GetComponentInChildren<
-                StarterAssets.FirstPersonController>(true);
-
-        var characterController =
-            NetworkClient.localPlayer.GetComponentInChildren<
-                CharacterController>(true);
-
-        if (playerInput != null)
-            playerInput.enabled = canControl;
+                FirstPersonController>(true);
 
         if (controller != null)
-            controller.enabled = canControl;
-
-        if (characterController != null)
-            characterController.enabled = canControl;
+            controller.RefreshControlState();
     }
+}
 }

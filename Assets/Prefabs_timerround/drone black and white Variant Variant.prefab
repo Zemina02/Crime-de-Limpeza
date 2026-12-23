@@ -84,7 +84,7 @@ PrefabInstance:
       addedObject: {fileID: 3902213759104039713}
     - targetCorrespondingSourceObject: {fileID: 5924121413617780456, guid: b8c5de00063898242910230cb837de87, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4705980937903919315}
+      addedObject: {fileID: -1817437613261440589}
     - targetCorrespondingSourceObject: {fileID: 5924121413617780456, guid: b8c5de00063898242910230cb837de87, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4017993352913807300}
@@ -148,7 +148,7 @@ MonoBehaviour:
   nearClipMargin: 0.08
   followMainCamera: 0
   continuousDetection: 1
---- !u!114 &4705980937903919315
+--- !u!114 &-1817437613261440589
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -157,15 +157,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 5931799878569573878}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af7171b74f3da4445b5679bd36622a1f, type: 3}
+  m_Script: {fileID: 11500000, guid: 5f3ca39f121ee144c81529048ff0851f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DroneFlightController
+  m_EditorClassIdentifier: Assembly-CSharp::DroneOnlineController
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   moveSpeed: 3
   verticalSpeed: 3
   rotationSensitivity: 0.5
   yawPivot: {fileID: 0}
   droneAnimators: []
-  movementSound: {fileID: 0}
+  movementSound: {fileID: 8300000, guid: 140676631aa2b2d4d9c4bdee9993b4e4, type: 3}
   movementSoundVolume: 0.5
   movementAudio: {fileID: 0}
   droneVisual: {fileID: 0}
@@ -181,7 +184,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cddbb659e3e8234d8c39d611a98417a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DronePickup
-  droneController: {fileID: 4705980937903919315}
+  droneController: {fileID: 0}
   interactLayer:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -221,7 +224,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
   sceneId: 0
-  _assetId: 644353014
+  _assetId: 3585243750
   serverOnly: 0
   visibility: 0
   hasSpawned: 0

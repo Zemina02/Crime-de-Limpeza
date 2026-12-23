@@ -1,6 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+namespace StarterAssets
+{
+
 public class MainMenuManager : MonoBehaviour
 {
     [Header("Menu Prefabs")]
@@ -77,4 +80,5 @@ public class MainMenuManager : MonoBehaviour
         Application.Quit();
         Debug.Log("Game Closed");
     }
+}
 }

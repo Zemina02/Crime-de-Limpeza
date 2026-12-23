@@ -4,6 +4,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+namespace StarterAssets
+{
 // Na raiz do prefab do lobby. O botão "Sair" é um MenuButton com a ação GoBack.
 public class LobbyMenu : MonoBehaviour
 {
@@ -118,4 +120,5 @@ public class LobbyMenu : MonoBehaviour
         foreach (LobbyPlayer player in LobbyPlayer.All)
             if (player.isLocalPlayer) player.CmdSetReady(!player.ready);
     }
+}
 }
