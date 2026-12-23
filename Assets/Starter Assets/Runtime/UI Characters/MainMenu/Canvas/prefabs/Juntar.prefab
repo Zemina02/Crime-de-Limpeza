@@ -740,7 +740,6 @@ GameObject:
   - component: {fileID: 5940818998753689224}
   - component: {fileID: 162243800111909083}
   - component: {fileID: 3036960612666291940}
-  - component: {fileID: 4612816168339206713}
   m_Layer: 5
   m_Name: Host
   m_TagString: Untagged
@@ -850,19 +849,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &4612816168339206713
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6450310176275709607}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ce4fade2383d7b48aed66550524d08a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuButton
-  action: 7
 --- !u!1 &6901989041739488295
 GameObject:
   m_ObjectHideFlags: 0
@@ -1462,7 +1448,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ce4fade2383d7b48aed66550524d08a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButton
-  action: 2
+  action: 1
 --- !u!224 &3553787067126616531 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 783543825888832856, guid: 2b442e9945bf7094b9832effd48fc227, type: 3}

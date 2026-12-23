@@ -9,7 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7473616248548229098}
-  - component: {fileID: -727233379567861076}
+  - component: {fileID: 3265021604429905535}
+  - component: {fileID: 8574314234928245297}
   m_Layer: 0
   m_Name: personagem
   m_TagString: Untagged
@@ -34,7 +35,7 @@ Transform:
   - {fileID: 8024546142521091305}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-727233379567861076
+--- !u!114 &3265021604429905535
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -51,6 +52,23 @@ MonoBehaviour:
   serverOnly: 0
   visibility: 0
   hasSpawned: 0
+--- !u!114 &8574314234928245297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2902149434954023101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac404d5406b941540b93183dfb4d9f74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetworkPlayerRole
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  team: 0
+  canMove: 0
 --- !u!1 &3759317130473533004
 GameObject:
   m_ObjectHideFlags: 0
@@ -219,6 +237,10 @@ PrefabInstance:
     - target: {fileID: 8762286023885395077, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
       propertyPath: m_Name
       value: PlayerFollowCamera
+      objectReference: {fileID: 0}
+    - target: {fileID: 8762286023885395077, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8762286023885395322, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
       propertyPath: m_RootOrder
@@ -413,6 +435,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 747a22b1fb8815342a5fab9a6b6bf7d5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5995524842564621522}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 747a22b1fb8815342a5fab9a6b6bf7d5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1245020357960290848}
   m_SourcePrefab: {fileID: 100100000, guid: 747a22b1fb8815342a5fab9a6b6bf7d5, type: 3}
 --- !u!4 &1009108839706672635 stripped
 Transform:
@@ -496,11 +521,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55919ac34a26952479f3fc91f777b2fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::StarterAssets.FirstPersonController
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   MoveSpeed: 4
   SprintSpeed: 6
   RotationSpeed: 1
   SpeedChangeRate: 10
+  footstepClip: {fileID: 0}
+  footstepVolume: 0.6
   jumpClip: {fileID: 8300000, guid: 64ff68d57296b864c8c6a470deed1dd2, type: 3}
+  jumpVolume: 0.8
   JumpHeight: 1.2
   Gravity: -15
   JumpTimeout: 0.1
@@ -642,6 +673,8 @@ MonoBehaviour:
   interactLayer:
     serializedVersion: 2
     m_Bits: 321
+  promptUI: {fileID: 0}
+  interactKeyLabel: E
 --- !u!114 &5995524842564621522
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -671,6 +704,40 @@ MonoBehaviour:
   rightGripHandEuler: {x: 0, y: 0, z: 0}
   leftGripHandEuler: {x: 0, y: 0, z: 0}
   blendSpeed: 5
+--- !u!114 &1245020357960290848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7212297787092975187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ff3ba0becae47b8b9381191598957c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror.Components::Mirror.NetworkTransformReliable
+  syncDirection: 1
+  syncMode: 0
+  syncInterval: 0
+  target: {fileID: 8024546142521091305}
+  syncPosition: 1
+  syncRotation: 1
+  syncScale: 0
+  onlySyncOnChange: 1
+  compressRotation: 1
+  interpolatePosition: 1
+  interpolateRotation: 1
+  interpolateScale: 1
+  coordinateSpace: 0
+  timelineOffset: 1
+  showGizmos: 0
+  showOverlay: 0
+  overlayColor: {r: 0, g: 0, b: 0, a: 0.5}
+  onlySyncOnChangeCorrectionMultiplier: 2
+  useFixedUpdate: 0
+  rotationSensitivity: 0.01
+  positionPrecision: 0.01
+  scalePrecision: 0.01
 --- !u!4 &8024546142521091305 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 747a22b1fb8815342a5fab9a6b6bf7d5, type: 3}

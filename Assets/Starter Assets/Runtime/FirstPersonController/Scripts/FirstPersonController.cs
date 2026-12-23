@@ -2,6 +2,8 @@ using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
+using Mirror;
+
 
 namespace StarterAssets
 {
@@ -9,7 +11,7 @@ namespace StarterAssets
 #if ENABLE_INPUT_SYSTEM
 	[RequireComponent(typeof(PlayerInput))]
 #endif
-	public class FirstPersonController : MonoBehaviour
+	public class FirstPersonController : NetworkBehaviour // <-- era MonoBehaviour
 	{
 		[Header("Player")]
 		[Tooltip("Move speed of the character in m/s")]
@@ -61,6 +63,8 @@ namespace StarterAssets
 
 		// cinemachine
 		private float _cinemachineTargetPitch;
+		private NetworkPlayerRole playerRole;
+		private bool canControl;
 
 		//Animator
 		private Animator animator;
@@ -84,21 +88,6 @@ namespace StarterAssets
 		private AudioSource _jumpAudioSource;
 		private StarterAssetsInputs _input;
 		private GameObject _mainCamera;
-
-		/* [Header("Inventory")]
-		[SerializeField] private GameObject handItemObject;
-		[SerializeField] private GameObject axeItemObject; */
-
-		/* private enum Item
-		{
-			Hand,
-			Axe
-		} */
-
-		//private Item currentItem = Item.Hand;
-
-		// private bool hasAxe = false;
-
 		private const float _threshold = 0.01f;
 
 		private bool IsCurrentDeviceMouse
@@ -115,6 +104,26 @@ namespace StarterAssets
 
 		private void Awake()
 		{
+			// Estas referências passaram do Start() para aqui, porque o
+			// OnStartLocalPlayer pode correr antes do Start().
+
+			playerRole = GetComponent<NetworkPlayerRole>();
+
+			_controller = GetComponent<CharacterController>();
+			_input = GetComponent<StarterAssetsInputs>();
+			animator = GetComponent<Animator>();
+
+#if ENABLE_INPUT_SYSTEM
+			_playerInput = GetComponent<PlayerInput>();
+
+			// Todos os jogadores nascem SEM input. Só o jogador local o liga
+			// (OnStartLocalPlayer). Assim os jogadores dos outros não competem
+			// pelo teclado/rato nesta máquina.
+			_playerInput.enabled = false;
+#else
+			Debug.LogError("Starter Assets package is missing dependencies. Please use Tools/Starter Assets/Reinstall Dependencies to fix it");
+#endif
+
 			_footstepAudioSource = gameObject.AddComponent<AudioSource>();
 			_footstepAudioSource.playOnAwake = false;
 			_footstepAudioSource.clip = footstepClip;
@@ -126,6 +135,7 @@ namespace StarterAssets
 			_jumpAudioSource.playOnAwake = false;
 			_jumpAudioSource.spatialBlend = 1.0f;
 
+
 			// get a reference to our main camera
 			if (_mainCamera == null)
 			{
@@ -133,22 +143,20 @@ namespace StarterAssets
 			}
 		}
 
+		// Chamado do Mirror apenas na máquina do dono deste jogador
+		public override void OnStartLocalPlayer()
+		{
+			Debug.Log("JOGADOR LOCAL INICIADO!");
+
+    		ApplyControlState();
+
+		}
+
 		private void Start()
 		{
-			_controller = GetComponent<CharacterController>();
-			_input = GetComponent<StarterAssetsInputs>();
-			animator = GetComponent<Animator>();
-
-#if ENABLE_INPUT_SYSTEM
-			_playerInput = GetComponent<PlayerInput>();
-#else
-    Debug.LogError("Starter Assets package is missing dependencies. Please use Tools/Starter Assets/Reinstall Dependencies to fix it");
-#endif
-
 			_jumpTimeoutDelta = JumpTimeout;
 			_fallTimeoutDelta = FallTimeout;
 			//EquipItem(Item.Hand);
-
 		}
 
 		private void OnDisable()
@@ -161,6 +169,9 @@ namespace StarterAssets
 
 		private void Update()
 		{
+			// Só o jogador local calcula movimento. A posição dos outros chega pela rede (NetworkTransform).
+			if (!isLocalPlayer || !canControl) return;
+
 			JumpAndGravity();
 			GroundedCheck();
 			Move();
@@ -171,6 +182,8 @@ namespace StarterAssets
 
 		private void LateUpdate()
 		{
+			if (!isLocalPlayer || !canControl) return;
+
 			CameraRotation();
 		}
 
@@ -282,7 +295,7 @@ namespace StarterAssets
 		}
 
 		private void JumpAndGravity()
-		
+
 		{
 			if (Grounded)
 			{
@@ -349,6 +362,31 @@ namespace StarterAssets
 
 			// when selected, draw a gizmo in the position of, and matching radius of, the grounded collider
 			Gizmos.DrawSphere(new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z), GroundedRadius);
+		}
+
+		private void ApplyControlState()
+		{
+			if (!isLocalPlayer)
+				return;
+
+			canControl = playerRole != null && playerRole.canMove;
+
+#if ENABLE_INPUT_SYSTEM
+			if (_playerInput != null)
+				_playerInput.enabled = canControl;
+#endif
+
+			if (_controller != null)
+				_controller.enabled = canControl;
+
+			if (!canControl)
+			{
+				_speed = 0f;
+				_verticalVelocity = 0f;
+
+				if (_footstepAudioSource != null)
+					_footstepAudioSource.Stop();
+			}
 		}
 	}
 }

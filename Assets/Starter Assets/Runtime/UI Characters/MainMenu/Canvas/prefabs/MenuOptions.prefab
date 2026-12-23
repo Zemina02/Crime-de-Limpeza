@@ -326,7 +326,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ce4fade2383d7b48aed66550524d08a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButton
-  action: 6
+  action: 3
 --- !u!222 &7554441660361332825
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -481,7 +481,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ce4fade2383d7b48aed66550524d08a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButton
-  action: 1
+  action: 0
 --- !u!114 &5477269661869388174
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -859,7 +859,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ce4fade2383d7b48aed66550524d08a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButton
-  action: 5
+  action: 2
 --- !u!222 &5204647759341294082
 CanvasRenderer:
   m_ObjectHideFlags: 0

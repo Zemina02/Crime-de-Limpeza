@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 492ca92322f72d540b77b5f72b695f77
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - dronePrefab: {fileID: 5931799878569573878, guid: de5eb23c0cfa1194a8c8b9c0080cc1da, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

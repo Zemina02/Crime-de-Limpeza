@@ -270,7 +270,6 @@ GameObject:
   - component: {fileID: 4591417298369854729}
   - component: {fileID: 2631143790856045940}
   - component: {fileID: 6784964498516043002}
-  - component: {fileID: 6344703648422758537}
   m_Layer: 5
   m_Name: Mapa1
   m_TagString: Untagged
@@ -381,19 +380,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &6344703648422758537
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2212850542332272691}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ce4fade2383d7b48aed66550524d08a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuButton
-  action: 3
 --- !u!1 &2611010991316779993
 GameObject:
   m_ObjectHideFlags: 0
@@ -1198,7 +1184,6 @@ GameObject:
   - component: {fileID: 977276704214580081}
   - component: {fileID: 1757370403818582174}
   - component: {fileID: 3478594437599110335}
-  - component: {fileID: 5571245925486327198}
   m_Layer: 5
   m_Name: mapa2
   m_TagString: Untagged
@@ -1309,19 +1294,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &5571245925486327198
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4002883779041711063}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ce4fade2383d7b48aed66550524d08a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuButton
-  action: 4
 --- !u!1 &4117103702972937311
 GameObject:
   m_ObjectHideFlags: 0
@@ -1988,7 +1960,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ce4fade2383d7b48aed66550524d08a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButton
-  action: 2
+  action: 1
 --- !u!1 &6550333567440829178
 GameObject:
   m_ObjectHideFlags: 0

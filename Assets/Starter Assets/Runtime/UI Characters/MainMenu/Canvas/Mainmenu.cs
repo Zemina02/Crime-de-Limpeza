@@ -30,15 +30,7 @@ public class MainMenuManager : MonoBehaviour
             menuContainer,
             false
         );
-        MenuButton[] buttons =
-        menu.GetComponentsInChildren<MenuButton>(true);
-
-        foreach (MenuButton button in buttons)
-        {
-            button.Initialize(this);
-        }
-
-
+        GameAudioManager.RegisterButtons(menu);
 
         menuHistory.Push(menu);
     }
@@ -70,14 +62,6 @@ public class MainMenuManager : MonoBehaviour
         menuContainer,
         false
     );
-
-        MenuButton[] buttons =
-        newMenu.GetComponentsInChildren<MenuButton>(true);
-
-        foreach (MenuButton button in buttons)
-        {
-            button.Initialize(this);
-        }
 
         GameAudioManager.RegisterButtons(newMenu);
 
@@ -240,7 +224,7 @@ public static class GameAudioManager
 
     private static void RegisterButton(Button button)
     {
-        if (button == null || button.GetComponent<MenuButton>() != null)
+        if (button == null)
             return;
 
         if (registeredButtons.Add(button))

@@ -16,7 +16,8 @@ public class MapOption
 public class LobbyNetworkManager : NetworkManager
 {
     [Header("Jogo")]
-    [SerializeField] private GameObject gamePlayerPrefab; // o teu jogador
+    [SerializeField] private GameObject CleanupPlayerPrefab; // o teu jogador
+    [SerializeField] private GameObject DetectivePlayerPrefab; // o jogador do detetive
     [SerializeField] private int minPlayers = 1;
 
     [Header("Mapas votáveis")]
@@ -82,6 +83,7 @@ public class LobbyNetworkManager : NetworkManager
         selectedMap = PickMap();
         Discovery.StopDiscovery();
         ServerChangeScene(selectedMap); // os clientes mudam de cena automaticamente
+        NetworkRoundManager.Instance.StartRound();
     }
 
     // Conta os votos no servidor. Empate (ou ninguém votou) = sorteio entre os mais votados.
@@ -109,7 +111,8 @@ public class LobbyNetworkManager : NetworkManager
     public override void OnStartClient()
     {
         base.OnStartClient();
-        NetworkClient.RegisterPrefab(gamePlayerPrefab);
+        NetworkClient.RegisterPrefab(CleanupPlayerPrefab);
+        NetworkClient.RegisterPrefab(DetectivePlayerPrefab);
     }
 
     public override void OnServerConnect(NetworkConnectionToClient conn)
@@ -131,15 +134,35 @@ public class LobbyNetworkManager : NetworkManager
     public override void OnServerReady(NetworkConnectionToClient conn)
     {
         base.OnServerReady(conn);
-
+        
         if (!gameStarted || conn.identity == null || !conn.identity.TryGetComponent(out LobbyPlayer _))
             return;
 
         // Troca o jogador de lobby pelo jogador do jogo
         Transform start = GetStartPosition();
-        GameObject player = start != null
-            ? Instantiate(gamePlayerPrefab, start.position, start.rotation)
-            : Instantiate(gamePlayerPrefab);
+        GameObject player = conn.identity.TryGetComponent(out LobbyPlayer lobbyPlayer) && lobbyPlayer.team == 1
+            ? Instantiate(CleanupPlayerPrefab, start.position, start.rotation)
+            : Instantiate(DetectivePlayerPrefab, start.position, start.rotation);
+
+        NetworkPlayerRole role = player.GetComponent<NetworkPlayerRole>();
+
+        if (role == null)
+        {
+            Debug.LogError("Falta NetworkPlayerRole no prefab.");
+            Destroy(player);
+            return;
+        }
+
+        role.SetRole(conn.identity.TryGetComponent(out LobbyPlayer lobby) ? lobby.team : 1);//Alterar no futuro para caso de nao ter team definido ir para espectador
+
+        NetworkServer.ReplacePlayerForConnection(
+            conn,
+            player,
+            ReplacePlayerOptions.Destroy
+        );
+
+        NetworkRoundManager.Instance.RegisterPlayer(conn);
         NetworkServer.ReplacePlayerForConnection(conn, player, ReplacePlayerOptions.Destroy);
+
     }
 }

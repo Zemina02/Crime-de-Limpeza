@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 154495388739294502}
-  - component: {fileID: 5073967626942792247}
+  - component: {fileID: 1789823103718766456}
   m_Layer: 0
   m_Name: MainmenuManager
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5073967626942792247
+--- !u!114 &1789823103718766456
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,10 +41,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 8092812845946435678}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e15bc2ead5008b14787a0c7c7389434b, type: 3}
+  m_Script: {fileID: 11500000, guid: 38da07bc6fda1ab4dac261401f634ae8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.StarterAssets::MainMenuManager
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
   mainMenu: {fileID: 6173280909272376061, guid: 49ba947ac3c8f654b8dcac96819c367e, type: 3}
-  mapChoiceMenu: {fileID: 2984253105941033171, guid: e028e07052e113f4ca12031776c60de0, type: 3}
   howToPlayMenu: {fileID: 4932831195212649652, guid: a444c85b6563bf04c999d23e271ce93d, type: 3}
+  joinMenu: {fileID: 2984253105941033171, guid: 54d06474b77a634468a5b4833909c692, type: 3}
+  lobbyMenu: {fileID: 2984253105941033171, guid: 56c85298f5ccd314a9e2c9970d35dbcf, type: 3}
   menuContainer: {fileID: 0}

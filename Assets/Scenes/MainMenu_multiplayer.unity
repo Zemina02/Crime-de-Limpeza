@@ -195,7 +195,7 @@ MonoBehaviour:
   authenticator: {fileID: 0}
   playerPrefab: {fileID: 478388847405838110, guid: 957dd8fc7d0e73741afc82303044d8a9, type: 3}
   autoCreatePlayer: 1
-  playerSpawnMethod: 0
+  playerSpawnMethod: 1
   spawnPrefabs: []
   exceptionsDisconnect: 1
   snapshotSettings:
@@ -212,10 +212,11 @@ MonoBehaviour:
   evaluationMethod: 0
   evaluationInterval: 3
   timeInterpolationGui: 0
-  gamePlayerPrefab: {fileID: 478388847405838110, guid: 957dd8fc7d0e73741afc82303044d8a9, type: 3}
+  CleanupPlayerPrefab: {fileID: 2902149434954023101, guid: b50d3b0fbfba67549a171b3b7ae11245, type: 3}
+  DetectivePlayerPrefab: {fileID: 2286994936683335813, guid: 1c22e93f0b1c7ea46b36c4398dfb4b6e, type: 3}
   minPlayers: 1
   maps:
-  - sceneName: House
+  - sceneName: House_Rede
     displayName: House
   - sceneName: House2
     displayName: House2
@@ -3172,7 +3173,7 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5073967626942792247, guid: e607cf1901e900749a43bd023a50d71f, type: 3}
+    - target: {fileID: 1789823103718766456, guid: e607cf1901e900749a43bd023a50d71f, type: 3}
       propertyPath: menuContainer
       value: 
       objectReference: {fileID: 2113905398}
@@ -3180,37 +3181,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: MainmenuManager
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 5073967626942792247, guid: e607cf1901e900749a43bd023a50d71f, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8092812845946435678, guid: e607cf1901e900749a43bd023a50d71f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4304232283881806767}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e607cf1901e900749a43bd023a50d71f, type: 3}
---- !u!1 &4304232283881806766 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8092812845946435678, guid: e607cf1901e900749a43bd023a50d71f, type: 3}
-  m_PrefabInstance: {fileID: 4304232283881806765}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4304232283881806767
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4304232283881806766}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 38da07bc6fda1ab4dac261401f634ae8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
-  mainMenu: {fileID: 6173280909272376061, guid: 49ba947ac3c8f654b8dcac96819c367e, type: 3}
-  howToPlayMenu: {fileID: 4932831195212649652, guid: a444c85b6563bf04c999d23e271ce93d, type: 3}
-  joinMenu: {fileID: 2984253105941033171, guid: 54d06474b77a634468a5b4833909c692, type: 3}
-  lobbyMenu: {fileID: 2984253105941033171, guid: 56c85298f5ccd314a9e2c9970d35dbcf, type: 3}
-  menuContainer: {fileID: 2113905398}
 --- !u!114 &4342409886167004791
 MonoBehaviour:
   m_ObjectHideFlags: 0
