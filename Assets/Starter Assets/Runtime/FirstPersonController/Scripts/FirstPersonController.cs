@@ -23,6 +23,9 @@ namespace StarterAssets
 		[Tooltip("Acceleration and deceleration")]
 		public float SpeedChangeRate = 10.0f;
 
+		[Header("Local Player Camera")]
+		[SerializeField] private Behaviour playerCinemachineCamera;
+
 		[Header("Footsteps")]
 		[SerializeField] private AudioClip footstepClip;
 		[SerializeField, Range(0f, 1f)] private float footstepVolume = 0.6f;
@@ -141,12 +144,22 @@ namespace StarterAssets
 			{
 				_mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
 			}
+
+			if (playerCinemachineCamera != null)
+			{
+				playerCinemachineCamera.enabled = false;
+			}
 		}
 
 		// Chamado do Mirror apenas na máquina do dono deste jogador
 		public override void OnStartLocalPlayer()
 		{
 			Debug.Log("JOGADOR LOCAL INICIADO!");
+
+			 if (playerCinemachineCamera != null)
+			{
+				playerCinemachineCamera.enabled = true;
+			}
 
 			ApplyControlState();
 
