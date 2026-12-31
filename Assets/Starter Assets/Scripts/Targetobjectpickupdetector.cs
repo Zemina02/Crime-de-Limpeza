@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Mirror;
 
 /// <summary>
 /// Põe este script no objeto RAIZ do prefab de cada parte do corpo.
@@ -44,7 +45,7 @@ public class TargetObjectPickupDetector : MonoBehaviour
         {
             OnPartEnabled?.Invoke(this);
 
-            if (preventFallThroughFloor)
+            if (preventFallThroughFloor && NetworkServer.active)
                 StartCoroutine(SettleAfterSpawn());
         }
     }

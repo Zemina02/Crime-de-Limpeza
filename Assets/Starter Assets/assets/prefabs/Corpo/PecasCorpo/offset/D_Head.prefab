@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: -2730670504895152905}
   - component: {fileID: 4138441573601540778}
   - component: {fileID: 8050989375224469890}
+  - component: {fileID: 6535694921926362741}
+  - component: {fileID: -868171224467054674}
   m_Layer: 9
   m_Name: D_Head
   m_TagString: Untagged
@@ -74,7 +76,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f51972d2f09b76f43a0b606951edd718, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetObjectPickupDetector
-  detectivePickup: {fileID: 0}
+  preventFallThroughFloor: 1
+  floorMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  watchSeconds: 3
+  maxFallDistance: 1.5
 --- !u!135 &8050989375224469890
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -96,6 +103,57 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.3
   m_Center: {x: 0.01, y: 0.07, z: 0.01}
+--- !u!114 &6535694921926362741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7211091867698511724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
+  sceneId: 0
+  _assetId: 881632272
+  serverOnly: 0
+  visibility: 0
+  hasSpawned: 0
+--- !u!114 &-868171224467054674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7211091867698511724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb803efbe62c34d7baece46c9ffebad9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror.Components::Mirror.NetworkRigidbodyReliable
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  target: {fileID: 2952597351373841437}
+  syncPosition: 1
+  syncRotation: 1
+  syncScale: 0
+  onlySyncOnChange: 1
+  compressRotation: 1
+  interpolatePosition: 1
+  interpolateRotation: 1
+  interpolateScale: 1
+  coordinateSpace: 1
+  timelineOffset: 1
+  showGizmos: 0
+  showOverlay: 0
+  overlayColor: {r: 0, g: 0, b: 0, a: 0.5}
+  onlySyncOnChangeCorrectionMultiplier: 2
+  useFixedUpdate: 0
+  rotationSensitivity: 0.01
+  positionPrecision: 0.01
+  scalePrecision: 0.01
 --- !u!1001 &7223703457592897632
 PrefabInstance:
   m_ObjectHideFlags: 0

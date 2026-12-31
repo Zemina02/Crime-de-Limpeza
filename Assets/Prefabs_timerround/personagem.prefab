@@ -554,6 +554,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 420776b722f3f5a4cbc5364e24730a6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::StarterAssets.PickItemsScript
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   interactLayer:
     serializedVersion: 2
     m_Bits: 840
@@ -607,6 +610,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59e2e701c72efe7479f5c92c03e8d9c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::StarterAssets.Dismebrar
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   interactLayer:
     serializedVersion: 2
     m_Bits: 577
@@ -630,12 +636,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 286288ce64fa30e45b828cf53e2b5ebb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::StarterAssets.PlayerInventory
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   slotCount: 2
   slots: []
   itemHolder: {fileID: 8662522324716487862}
   startingItem: {fileID: 11400000, guid: f351a12b49215534b8e2694581a47d48, type: 2}
-  playerInteraction: {fileID: 0}
+  playerInteraction: {fileID: 5741489913134800114}
   quickbarSlotUI: {fileID: 0}
+  maxPickupDistance: 5
 --- !u!114 &1533286656754488995
 MonoBehaviour:
   m_ObjectHideFlags: 0

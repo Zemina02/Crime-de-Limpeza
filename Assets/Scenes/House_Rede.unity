@@ -11540,6 +11540,50 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 145931132}
   m_Mesh: {fileID: 4300000, guid: 61da1afafe7ba6d4d87fd529947cb422, type: 3}
+--- !u!1 &153218217
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 153218219}
+  - component: {fileID: 153218218}
+  m_Layer: 0
+  m_Name: DroneSpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &153218218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 153218217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41f84591ce72545258ea98cb7518d8b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkStartPosition
+--- !u!4 &153218219
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 153218217}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.68, y: 5.14, z: -3.93}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &157658199
 GameObject:
   m_ObjectHideFlags: 0
@@ -35720,7 +35764,7 @@ Transform:
   m_GameObject: {fileID: 570074473}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.82283, y: 5.05, z: 4.1}
+  m_LocalPosition: {x: -5.3, y: 5.05, z: 1.29}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -46506,6 +46550,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 255910964}
   door2: {fileID: 255910964}
   mode: 0
@@ -48069,6 +48116,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 962303936}
   door2: {fileID: 53530512}
   mode: 0
@@ -49343,6 +49393,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f826c4e3adc0724097cb9dc304c9171, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::CrateOpen
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   topFace: {fileID: 1716143866}
 --- !u!1 &837955533
 GameObject:
@@ -59806,6 +59859,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f826c4e3adc0724097cb9dc304c9171, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::CrateOpen
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   topFace: {fileID: 2052839338}
 --- !u!4 &961213359
 Transform:
@@ -81381,6 +81437,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 850be204cc6d44e43a114ac23fa1f671, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   pointsPerPiece: 100
   pointsPerStainCleaned: 10
   timeInterval: 20
@@ -81391,6 +81450,8 @@ MonoBehaviour:
   cleanupScoreText: {fileID: 0}
   detectiveLabel: Detetives
   cleanupLabel: Cleanup Crew
+  winScreen: {fileID: 2280447224561623115}
+  winText: {fileID: 7164720418916336183}
   detectiveWinText: Detetive venceu!
   cleanupWinText: Cleanup Crew venceu!
   drawText: Empate!
@@ -81406,6 +81467,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e99372bd69e16e43a7c5730280ade9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BodyPartTracker
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   counterText: {fileID: 4588002390327663852}
   label: Partes
   bodyRoot: {fileID: 9184525264767233861}
@@ -81461,8 +81525,9 @@ MonoBehaviour:
   syncInterval: 0
   dronePrefab: {fileID: 5931799878569573878, guid: de5eb23c0cfa1194a8c8b9c0080cc1da, type: 3}
   timerUI: {fileID: 2329467700100289564}
-  cleanupDuration: 90
-  investigationDuration: 90
+  droneSpawnHeight: 1
+  cleanupDuration: 20
+  investigationDuration: 20
   phase: 0
   timer: 0
   detectivesWon: 0
@@ -86125,6 +86190,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 1975384639}
   door2: {fileID: 286399822}
   mode: 0
@@ -86977,6 +87045,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f826c4e3adc0724097cb9dc304c9171, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::CrateOpen
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   topFace: {fileID: 601625512}
 --- !u!43 &1587878846
 Mesh:
@@ -90964,7 +91035,7 @@ Camera:
     height: 1
   near clip plane: 0.2
   far clip plane: 500
-  field of view: 50
+  field of view: 60.000004
   orthographic: 0
   orthographic size: 10
   m_Depth: 0
@@ -91005,7 +91076,7 @@ MonoBehaviour:
     Enabled: 0
     DefaultMode: 2
   DefaultBlend:
-    Style: 1
+    Style: 0
     Time: 2
     CustomCurve:
       serializedVersion: 2
@@ -91022,8 +91093,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1673635815}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.400989, y: 6.7587, z: -2.5620623}
+  m_LocalRotation: {x: 0.000000021855694, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.83914614, y: 5.1500006, z: -2.5022967}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -120687,6 +120758,7 @@ GameObject:
   - component: {fileID: 615437641476367958}
   - component: {fileID: 3417825365979730589}
   - component: {fileID: 3417825365979730590}
+  - component: {fileID: 3417825365979730591}
   m_Layer: 8
   m_Name: Kitchen_D_10
   m_TagString: Untagged
@@ -120727,7 +120799,7 @@ GameObject:
   - component: {fileID: 615437641760913131}
   - component: {fileID: 3417825365123449378}
   - component: {fileID: 3417825365123449379}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_10 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -121906,6 +121978,7 @@ GameObject:
   - component: {fileID: 9200175068251073705}
   - component: {fileID: 7113092074281116634}
   - component: {fileID: 1641132200}
+  - component: {fileID: 9200175068251073706}
   m_Layer: 6
   m_Name: machadoinventario
   m_TagString: Untagged
@@ -126863,6 +126936,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 4190865867671842338}
   door2: {fileID: 4190865867671842338}
   mode: 0
@@ -126997,6 +127073,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 6808452878549265726}
   door2: {fileID: 9151436209380561835}
   mode: 0
@@ -127050,6 +127129,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 6808452876619251075}
   door2: {fileID: 9151436207552250646}
   mode: 0
@@ -127061,6 +127143,23 @@ MonoBehaviour:
   slideSpeed: 0.6
   blockWhenObstructed: 1
   tolerance: 0.004
+--- !u!114 &3417825365979730591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1408084300602394499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
+  sceneId: 668400291
+  _assetId: 0
+  serverOnly: 0
+  visibility: 0
+  hasSpawned: 0
 --- !u!33 &3417825366550693265
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -127103,6 +127202,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 6808452877124119182}
   door2: {fileID: 9151436207988970523}
   mode: 0
@@ -127156,6 +127258,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 4603298270748496003}
   door2: {fileID: 6026717266855376552}
   mode: 0
@@ -127895,6 +128000,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 2212249857048989277}
   door2: {fileID: 2212249857048989277}
   mode: 0
@@ -127989,6 +128097,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 2212249858549033403}
   door2: {fileID: 2212249858549033403}
   mode: 0
@@ -136797,7 +136908,7 @@ GameObject:
   - component: {fileID: 7104552554504484897}
   - component: {fileID: 5007026014665411819}
   - component: {fileID: 7104552554504484898}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_10_Door_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -138595,6 +138706,7 @@ GameObject:
   - component: {fileID: 9004525514106248769}
   - component: {fileID: 9004525514106248770}
   - component: {fileID: 9004525514106248771}
+  - component: {fileID: 9004525514106248772}
   m_Layer: 8
   m_Name: Toilet_03_Cover
   m_TagString: Untagged
@@ -138616,6 +138728,7 @@ GameObject:
   - component: {fileID: 9004525513472015836}
   - component: {fileID: 9004525513472015837}
   - component: {fileID: 9004525513472015838}
+  - component: {fileID: 9004525513472015839}
   m_Layer: 8
   m_Name: Toilet_03_Cover
   m_TagString: Untagged
@@ -140961,6 +141074,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 3824367783711536805}
   door2: {fileID: 8155851766032032108}
   mode: 0
@@ -141014,6 +141130,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 3824367783185799259}
   door2: {fileID: 8155851765489258386}
   mode: 0
@@ -141067,6 +141186,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 3824367784830712567}
   door2: {fileID: 8155851767000476990}
   mode: 0
@@ -141673,6 +141795,9 @@ GameObject:
   - component: {fileID: 2996531773412799807}
   - component: {fileID: 2060906416297682445}
   - component: {fileID: 1089385259865807650}
+  - component: {fileID: 9184525264767233863}
+  - component: {fileID: 9184525264767233862}
+  - component: {fileID: 9184525264767233864}
   m_Layer: 0
   m_Name: personagemPraaOJogoComarmatureDesmembrada 1
   m_TagString: Untagged
@@ -142205,6 +142330,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 1648137016590845664}
   door2: {fileID: 2329750493589469694}
   mode: 0
@@ -142299,6 +142427,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 1648137015396522159}
   door2: {fileID: 2329750491568859057}
   mode: 0
@@ -142393,6 +142524,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 1648137015402706417}
   door2: {fileID: 2329750492602764015}
   mode: 0
@@ -142493,6 +142627,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db21892c91c217f46ac3f695cb085e04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CabinetDoor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   door1: {fileID: 6849899745878411500}
   door2: {fileID: 6849899745878411500}
   mode: 0
@@ -143682,6 +143819,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad3b9752144872c4f8830866b1543908, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToiletLid
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   rotationSpeed: 120
   blockWhenObstructed: 1
   tolerance: 0.004
@@ -143706,6 +143846,23 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.3722847, y: 0.04899999, z: 0.44013506}
   m_Center: {x: -0.0000053495182, y: 0.022449775, z: 0.21801563}
+--- !u!114 &9004525513472015839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7491311709724826638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
+  sceneId: 1768077872
+  _assetId: 0
+  serverOnly: 0
+  visibility: 0
+  hasSpawned: 0
 --- !u!23 &9004525514106248769
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -143789,9 +143946,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad3b9752144872c4f8830866b1543908, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToiletLid
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   rotationSpeed: 120
   blockWhenObstructed: 1
   tolerance: 0.004
+--- !u!114 &9004525514106248772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7491311709082173332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
+  sceneId: 1464660883
+  _assetId: 0
+  serverOnly: 0
+  visibility: 0
+  hasSpawned: 0
 --- !u!1 &9009250175834752695
 GameObject:
   m_ObjectHideFlags: 0
@@ -144118,7 +144295,7 @@ GameObject:
   - component: {fileID: 4892146726271043252}
   - component: {fileID: 7205920820649603710}
   - component: {fileID: 9151436209380561836}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Kitchen_D_10_Door_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144220,6 +144397,61 @@ Transform:
   - {fileID: 4973009791219710402}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9184525264767233862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8376182649273546239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf2a321b609390f49a732dfb070bf434, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.StarterAssets::NetworkBodyDismember
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  bodyParts:
+  - {fileID: 8130753618067423740}
+  - {fileID: 4935555648352702291}
+  - {fileID: 7878545060301326070}
+  - {fileID: 6234662071957166566}
+  - {fileID: 1767890883305808378}
+--- !u!114 &9184525264767233863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8376182649273546239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
+  sceneId: 157291399
+  _assetId: 0
+  serverOnly: 0
+  visibility: 0
+  hasSpawned: 0
+--- !u!114 &9184525264767233864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8376182649273546239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26532a949497a9947a182f17a26bd282, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.StarterAssets::NetworkRagdollSync
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  sendInterval: 0.05
+  smoothing: 20
 --- !u!114 &9200175068251073705
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144232,8 +144464,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15ef45eb85aaeb3479b0062962bff989, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::StarterAssets.InventoryItem
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   itemData: {fileID: 11400000, guid: d78bf8a7495fb2f4ca40adfd25425d69, type: 2}
   quantity: 1
+--- !u!114 &9200175068251073706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1913641639836643469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ff3ba0becae47b8b9381191598957c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror.Components::Mirror.NetworkTransformReliable
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  target: {fileID: 2838546917325158175}
+  syncPosition: 1
+  syncRotation: 1
+  syncScale: 0
+  onlySyncOnChange: 1
+  compressRotation: 1
+  interpolatePosition: 1
+  interpolateRotation: 1
+  interpolateScale: 1
+  coordinateSpace: 0
+  timelineOffset: 1
+  showGizmos: 0
+  showOverlay: 0
+  overlayColor: {r: 0, g: 0, b: 0, a: 0.5}
+  onlySyncOnChangeCorrectionMultiplier: 2
+  useFixedUpdate: 0
+  rotationSensitivity: 0.01
+  positionPrecision: 0.01
+  scalePrecision: 0.01
 --- !u!4 &9206294643352003157
 Transform:
   m_ObjectHideFlags: 0
@@ -144350,3 +144619,4 @@ SceneRoots:
   - {fileID: 119333490}
   - {fileID: 570074475}
   - {fileID: 1673635819}
+  - {fileID: 153218219}

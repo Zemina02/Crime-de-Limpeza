@@ -363,8 +363,7 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 7251459169059617267, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -892,6 +891,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 420776b722f3f5a4cbc5364e24730a6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::StarterAssets.PickItemsScript
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   interactLayer:
     serializedVersion: 2
     m_Bits: 840
@@ -904,9 +906,9 @@ MonoBehaviour:
   softRotation: 1
   rotationStiffness: 0.6
   maxRotationSpeed: 10
-  ragdollSpring: 200
-  ragdollDamper: 50
-  ragdollMaxDistance: 0.05
+  ragdollSpring: 800
+  ragdollDamper: 80
+  ragdollMaxDistance: 0.01
 --- !u!114 &7695135447468803055
 MonoBehaviour:
   m_ObjectHideFlags: 0
